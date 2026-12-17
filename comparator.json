@@ -1,0 +1,31 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Abrazo.raw_monotone",
+    "Abrazo.raw_not_horn",
+    "Abrazo.raw_optimum",
+    "Abrazo.thm_main",
+    "Abrazo.monotone_optimum",
+    "Abrazo.horn_optimum",
+    "Abrazo.monotone_gap_separation",
+    "Abrazo.gap_separation",
+    "Abrazo.shared_nae_clause",
+    "Abrazo.shared_nae_weighted_score",
+    "Abrazo.shared_nae_optimum",
+    "Abrazo.shared_nae_from_three",
+    "Abrazo.cyclic_min_score",
+    "Abrazo.cyclic_min_from_three",
+    "Abrazo.cyclic_min_ratio",
+    "Abrazo.cyclic_nae_ratio",
+    "Abrazo.cyclic_min_gap",
+    "Abrazo.cyclic_monotone_min_gap"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

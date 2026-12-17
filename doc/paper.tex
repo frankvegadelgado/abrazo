@@ -1,0 +1,196 @@
+\documentclass[11pt]{amsart}
+\IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\OPT}{OPT}
+\title{A clause reduction from monotone MAX-3SAT to MAX-2SAT}
+\author{Frank Vega}
+\address{Information Physics Institute, 840 W 67th St, Hialeah, FL 33012, USA}
+\email{vega.frank@gmail.com}
+\date{December 17, 2026}
+\subjclass[2020]{68Q25, 68W25}
+\keywords{monotone MAX-3SAT, weighted MAX-2SAT, MAX-NAE-3SAT, MIN-2SAT, approximation hardness, Lean 4}
+\begin{document}
+\begin{abstract}
+We reduce weighted monotone MAX-3SAT to weighted MAX-2SAT using the strict gadget of Trevisan et al., then transfer the optimum exactly to MAX-NAE-3SAT by appending one shared variable. The resulting ordered family has approximation threshold $27/28$ without UGC, and the variant using a monotone MAX-2SAT target has threshold $35/36$. Replacing each NAE clause by three cyclic implications gives a weighted MIN-2SAT instance, where the objective is to minimise satisfied clause weight. The corresponding minimisation thresholds on the two ordered families are $69/68$ and $85/84$. We distinguish these family-specific results from the general approximation guarantees and from empirical solver results.
+\end{abstract}
+\maketitle
+
+\section{Source problem}
+An instance $F$ of weighted monotone MAX-3SAT is a list of $m$ clauses, each a disjunction of three distinct variables with all literals positive or all literals negative and a nonnegative rational weight. Write $M$ for the total source weight and $\OPT(F)$ for the maximum satisfied source weight. Independent fair bits satisfy every clause with probability $7/8$, and conditional expectations give a deterministic $7/8$ approximation. Guruswami and Khot~\cite[Theorem~3.1]{GuruswamiKhot2005} prove that for every fixed $\varepsilon>0$ it is NP-hard to distinguish $\OPT(F)=M$ from $\OPT(F)\le (7/8+\varepsilon)M$ even for unit source weights. Weighted MAX-2SAT allows units and binary clauses of either polarity, including mixed clauses. Its monotone restriction allows both polarities of units and binary clauses of the form $x\lor y$ or $\neg x\lor\neg y$~\cite{AustrinStankovic2019}. Repeated clauses contribute their weights separately.
+
+\section{The weighted MAX-2SAT reduction}\label{sec:general}
+For a positive source clause $x\lor y\lor z$ of weight $W$, introduce a private variable $b$ and use the following form of the strict gadget of Trevisan et al.~\cite[Lemma~6.5]{TrevisanEtAl2000}. It results from negating their auxiliary variable and permuting the source literals. For a negative source clause complement every literal, including those on $b$, and retain the weights.
+\[
+\begin{array}{c|l}
+\text{Weight}&\text{Clauses}\\ \hline
+W/2 & (x\lor y),\;(\neg x\lor\neg y),\;(x\lor b),\;(\neg x\lor\neg b),\;(y\lor b),\;(\neg y\lor\neg b)\\
+W   & (z\lor\neg b)
+\end{array}
+\]
+Let $G(F)$ concatenate these blocks.
+
+\begin{theorem}\label{thm-main}
+From a weighted monotone MAX-3SAT instance $F$ with $m$ clauses and total weight $M$, the reduction constructs a weighted MAX-2SAT instance $G(F)$ in polynomial time with $7m$ weighted clause entries and $m$ fresh variables, and
+\[
+                 \OPT(G(F))=\frac52 M+\OPT(F).
+\]
+For any fixed $\rho>27/28$, a deterministic polynomial-time $\rho$-approximation on the family $\{G(F)\}$ would imply $\mathrm{P}=\mathrm{NP}$ without the Unique Games Conjecture.
+\end{theorem}
+\begin{proof}
+The six clauses of weight $W/2$ contribute $3W/2$ if $x,y,b$ are all equal and $5W/2$ otherwise. If $x=y=z=0$, either value of $b$ gives $5W/2$ in total. If $x$ or $y$ is true, set $b=0$. If only $z$ is true, set $b=1$. In each true case the six clauses contribute $5W/2$ and the last clause adds $W$, achieving the upper bound of $7W/2$. Each clause has its own auxiliary variable, so the block optima can be attained independently once the source assignment is fixed. Summing gives the identity, and computing the rational weights requires only division by two.
+
+Choose a fixed rational $\varepsilon>0$ with $27/8+\varepsilon<(7/2)\rho$. The target optimum is $(7/2)M$ on the satisfiable cases of the Guruswami--Khot promise, and at most $(27/8+\varepsilon)M$ on the soundness cases. For $M>0$ the two bounds separate the returned scores of a $\rho$-approximation. For unit-weight sources, doubling all target weights and expanding weight two into two identical clauses gives the same inapproximability for the unweighted target family.
+\end{proof}
+
+Our exhaustive search over attaining assignments and nonnegative weights found a minimum normalized baseline $5/2$ with one private variable, and the same baseline with up to three private variables. The global strict-gadget optimality result is due to Trevisan et al.~\cite[Lemma~6.5]{TrevisanEtAl2000}. The threshold $27/28$ describes this transfer of the Guruswami--Khot gap.
+
+\section{The ten-clause monotone MAX-2SAT gadget}\label{sec:raw}
+For a source clause $(\ell_1\lor\ell_2\lor\ell_3)$, introduce a variable $w$ private to that clause. Let $\eta=w$ for an all-positive source clause and $\eta=\neg w$ for an all-negative source clause. The classical MAX-2SAT gadget~\cite{GareyJohnsonStockmeyer1976,TrevisanEtAl2000} is the list
+\[
+\begin{gathered}
+(\ell_1),\quad(\ell_2),\quad(\ell_3),\quad(\neg\eta),\\
+(\neg\ell_1\lor\neg\ell_2),\quad
+(\neg\ell_2\lor\neg\ell_3),\quad
+(\neg\ell_1\lor\neg\ell_3),\\
+(\ell_1\lor\eta),\quad(\ell_2\lor\eta),\quad(\ell_3\lor\eta).
+\end{gathered}
+\]
+With $t$ true source literals, the scores for $\eta=0$ and $\eta=1$ are, respectively, $4+2t-\binom{t}{2}$ and $6+t-\binom{t}{2}$. These give the following exact maxima:
+\[
+\begin{array}{c|rrrr}
+t&0&1&2&3\\ \hline
+\eta=0&4&6&7&7\\
+\eta=1&6&7&7&6\\ \hline
+\max&6&7&7&7
+\end{array}
+\]
+For either source polarity the two literals in each binary clause have matching signs. For an all-positive source clause the last row has three positive binary clauses. For an all-negative source clause the middle row has three positive binary clauses. These prevent either block from being Horn. Let $T(F)$ concatenate the ten-clause blocks.
+
+Giving every clause of the classical block the corresponding source weight gives $\OPT(T(F))=6M+\OPT(F)$ because the private variables can be maximised independently. The transferred hardness threshold for this construction is $55/56$.
+
+\section{The improved weighted monotone gadget}\label{sec:weighted}
+The six-clause construction with three units of weight $W/3$ and three negated-literal pairs of weight $W/6$ scores $W/2$, $5W/6$, $W$, and $W$ when zero, one, two, and three source literals are true, respectively. This follows from the score formula $tW/3+(3-\binom{t}{2})W/6$. The different scores of true inputs prevent an exact optimum identity of the form $BM+\Delta\OPT(F)$ for this construction.
+
+For a positive clause $x\lor y\lor z$ of weight $W$, introduce private variables $a,b$. The following list defines a weighted monotone block. For a negative source clause complement every literal, including those on $a,b$, and retain the weights.
+\[
+\begin{array}{c|l}
+\text{Weight}&\text{Clauses}\\ \hline
+W/2 & (x\lor y),\;(\neg x\lor\neg y),\;(x\lor b),\;(\neg x\lor\neg b),\;(y\lor b),\;(\neg y\lor\neg b)\\
+W   & (z\lor a),\;(\neg a\lor\neg b)
+\end{array}
+\]
+Let $R(F)$ concatenate these blocks.
+
+\begin{theorem}\label{thm-monotone}
+From a weighted monotone MAX-3SAT instance $F$ with $m$ clauses and total weight $M$, the reduction constructs a weighted monotone MAX-2SAT instance $R(F)$ in polynomial time with $8m$ weighted clause entries and $2m$ fresh variables, and
+\[
+                 \OPT(R(F))=\frac72 M+\OPT(F).
+\]
+For any fixed $\rho>35/36$, a deterministic polynomial-time $\rho$-approximation on the family $\{R(F)\}$ would imply $\mathrm{P}=\mathrm{NP}$ without the Unique Games Conjecture.
+\end{theorem}
+\begin{proof}
+The first six clauses contribute $3W/2$ when $x,y,b$ are all equal and $5W/2$ otherwise. Maximising over $a$ gives $2W$ from the last two clauses if $z\lor\neg b$ is true and $W$ otherwise. If all three source literals are false, both choices of $b$ therefore give $7W/2$. If either $x$ or $y$ is true, setting $b=0$ gives both maxima. If only $z$ is true, setting $b=1$ gives both maxima. Thus the true-input score is $9W/2$. Complementation proves the same statement for the negative block. The auxiliary variables are private to each source clause, so every source assignment attains the sum of its own block maxima. Indexing the two new variables by source clause positions and dividing weights by two takes polynomial time.
+
+Choose a fixed rational $\varepsilon>0$ with $35/8+\varepsilon<(9/2)\rho$. The satisfiable cases of the Guruswami--Khot promise have target optimum $(9/2)M$, and the soundness cases have target optimum at most $(35/8+\varepsilon)M$. The promised cases have strictly separated returned scores under a $\rho$-approximation when $M>0$. Numbering the target clauses with multiplicity also gives the same ratio for an unweighted target on unit-weight source instances, by replacing the weight-one entries with two copies and treating each resulting occurrence as a unit-weight clause.
+\end{proof}
+
+\subsection{Optimality of the strict weighted gadget}
+A strict gadget has a maximum satisfied weight $B$ on $000$ and exactly $B+\Delta$ on every satisfying source assignment, for some $\Delta>0$. We searched over nonnegative clause weights using linear programming with attaining auxiliary assignments as the discrete choices, following the gadget-search method of Trevisan et al.~\cite{TrevisanEtAl2000}. Exhaustive branch search through three private variables found no gadget without auxiliaries, a normalized baseline of $4$ with one auxiliary, and $7/2$ with two or three auxiliaries. The following integer certificate removes the bound on the number of auxiliary variables.
+
+Choose attaining witnesses on the inputs $100$, $010$, $001$, and $111$. Identify variables having the same four witness bits. The identification preserves the four witnessed scores and can only restrict the assignments used for other inputs. There are at most $16$ types and $272$ allowable clause types, counting the two polarities of every unordered pair with repetition. The script \texttt{scripts/verify-monotone-gadget.mjs} checks that a nonnegative integer combination of the four witnessed scores is bounded above by a combination of target assignment scores, clause by clause. The total witness multiplier is $375$. The upper combination gives multiplier $135$ to assignments over $000$ and multiplier $270$ to assignments over satisfying inputs. Nonnegative clause weights therefore give
+\[
+               375(B+\Delta)\le 135B+270(B+\Delta),
+               \qquad B\ge\frac72\Delta.
+\]
+Our gadget attains equality, so $35/36$ is the strongest threshold obtained by transferring the $7/8$ gap through a strict weighted monotone gadget of this form.
+
+\section{A shared-variable reduction to MAX-NAE-3SAT}\label{sec:nae}
+For a weighted MAX-2SAT instance $I$ with binary clauses on distinct variables, introduce one fresh variable $p$ shared by every target clause. Replace each clause $\ell_1\lor\ell_2$ by $\operatorname{NAE}(p,\ell_1,\ell_2)$ with the same weight. Here $\operatorname{NAE}$ is satisfied exactly when its three literal values are not all equal. The fresh variable makes each target clause use three distinct variables. If repeated variables are allowed in the target, the same construction handles a unit $(\ell)$ by using $\operatorname{NAE}(p,\ell,\ell)$.
+
+\begin{theorem}\label{thm:nae}
+The shared-variable construction preserves the optimum satisfied weight and multiplicative approximation ratios. Applied to $G(F)$ of Theorem~\ref{thm-main}, it gives a weighted MAX-NAE-3SAT family with optimum $(5/2)M+\OPT(F)$ for which a deterministic polynomial-time approximation ratio strictly above $27/28$ would imply $\mathrm{P}=\mathrm{NP}$ without UGC. Applied to $R(F)$ of Theorem~\ref{thm-monotone}, it gives a weighted MAX-NAE-3SAT family with optimum $(7/2)M+\OPT(F)$ and the corresponding implication above $35/36$.
+\end{theorem}
+\begin{proof}
+An assignment of the variables of $I$ extends by setting $p=0$. Then $\operatorname{NAE}(0,\ell_1,\ell_2)$ has the same truth value as $\ell_1\lor\ell_2$. Conversely, given an assignment to the NAE instance, restrict it to the original variables when $p=0$ and complement every original variable when $p=1$. Complementing every variable complements the value of every literal, including negative ones. When $p=1$, this replaces the three literal values by their simultaneous complements, which leaves the NAE predicate invariant and changes the anchor value to zero. Thus each clause has the same truth value as its decoded disjunction and its weight is preserved. Both directions take polynomial time. All clauses of $G(F)$ and $R(F)$ are binary on distinct variables, so both compositions use exact-width NAE clauses. Their hardness implications follow from the respective MAX-2SAT theorems and the score-preserving decoder.
+\end{proof}
+
+On the full shared-variable family, deleting the positive occurrence of $p$ in each clause gives the inverse instance translation. The approximation guarantee $\beta^\star\approx0.94016567$ for weighted MAX-2SAT thus applies to this family. The matching UG-hardness already uses only the predicates $x\lor y$ and $\neg x\lor\neg y$, so the same UGC threshold holds when those are the only allowed pairs of remaining literals~\cite[Section~1.1]{BrakensiekHuangZwick2024}.
+
+For the two narrower families of Theorem~\ref{thm:nae}, retain the displayed order of the clauses in each gadget block. The source literals and weight are recoverable from each block, by removing the anchor and reading the first pair and the clause containing the third source literal. Conditional expectations on the recovered source instance find an assignment satisfying at least $7M/8$. Optimising the private variables and setting $p=0$ yields a satisfied weight of at least $(B+7/8)M$, where $B=5/2$ or $7/2$. The optimum is at most $(B+1)M$. This gives deterministic ratios $27/28$ and $35/36$ on the two ordered families, respectively. Together with Theorem~\ref{thm:nae}, these ratios give the respective polynomial-time approximation thresholds assuming $\mathrm P\ne\mathrm{NP}$.
+
+\section{Cyclic clauses for weighted MIN-2SAT}\label{sec:min2sat}
+We use MIN-2SAT for the objective of minimising the total weight of satisfied clauses~\cite{KohliKrishnamurtiMirchandani1994}. For every weighted NAE clause $(\ell_1,\ell_2,\ell_3)$ of weight $w$, replace it by the following three binary clauses, each of weight $w$:
+\[
+(\neg\ell_1\lor\ell_2),\qquad(\neg\ell_2\lor\ell_3),\qquad(\neg\ell_3\lor\ell_1).
+\]
+An implication is false exactly at a cyclic transition from true to false. There are no such transitions when all three literal values are equal and exactly one otherwise. Thus the block costs $3w$ on a false NAE clause and $2w$ on a true NAE clause. Write $C(I)$ for the resulting cyclic instance from a NAE instance $I$ of total weight $Q$, and write $\operatorname{minval}$ for the satisfied weight in a MIN-2SAT instance and $\operatorname{minopt}$ for its minimum. For every assignment $a$ we have
+\[
+\operatorname{minval}(C(I),a)=3Q-\operatorname{val}(I,a),\qquad
+\operatorname{minopt}(C(I))=3Q-\OPT(I).
+\]
+
+\begin{theorem}\label{thm:min2sat}
+For the two ordered families of Theorem~\ref{thm:nae}, the respective cyclic MIN-2SAT instances have optima
+\[
+\operatorname{minopt}=\frac{19}{2}M-\OPT(F)
+\qquad\text{and}\qquad
+\operatorname{minopt}=\frac{23}{2}M-\OPT(F).
+\]
+There are deterministic polynomial-time approximation factors $69/68$ and $85/84$, respectively, on these ordered cyclic families. A strictly smaller factor on either family would imply $\mathrm P=\mathrm{NP}$ without UGC.
+\end{theorem}
+\begin{proof}
+The NAE total clause weights in the two families are $4M$ and $5M$, respectively. The optimum formulas follow by subtracting the NAE optima in Theorem~\ref{thm:nae} from three times these totals. The source can be recovered from the displayed order by reading the three literals in each cyclic block and then undoing the shared-variable and private-variable steps. A deterministic source assignment of value at least $7M/8$ extends to a MIN-2SAT assignment of cost at most $69M/8$ or $85M/8$. The respective optima are at least $68M/8$ and $84M/8$, since $\OPT(F)\le M$. On the satisfiable source instances these lower bounds are attained. In the soundness cases the optima are at least $(69/8-\varepsilon)M$ and $(85/8-\varepsilon)M$. Any fixed factor below the stated threshold separates these cases for sufficiently small positive $\varepsilon$ and $M>0$.
+\end{proof}
+
+For general cyclic images, a NAE approximation of ratio $\rho$ gives a minimisation factor at most $1+(1-\rho)/2$, since $\OPT(I)\le Q$ and $\operatorname{minopt}(C(I))\ge2Q$. In the other direction, an $\alpha$-approximation for weighted MIN-2SAT yields NAE value at least $\alpha\OPT(I)-3(\alpha-1)Q$. For clauses on three distinct variables, $\OPT(I)\ge3Q/4$ by random assignment, so this bound gives a maximisation guarantee of at least $4-3\alpha$ whenever that quantity is positive. The change of objective therefore requires tracking the additive term $3Q$.
+
+\section{Directed cuts}\label{sec:dicut}
+In MAX DICUT a cut scores arcs directed from the true side to the false side. Introduce terminals $s,t$ representing true and false. For a binary monotone clause on $x,y$, add both arcs $x\to y$ and $y\to x$. For a positive clause also add $x\to t$ and $y\to t$. For a negative clause also add $s\to x$ and $s\to y$. Positive units contribute two copies of $x\to t$ and negative units two copies of $s\to x$.
+
+With $s$ true and $t$ false the positive binary block contributes $[x\ne y]+[x]+[y]=2[x\lor y]$. The negative block contributes $[x\ne y]+[\neg x]+[\neg y]=2[\neg x\lor\neg y]$. Units also contribute twice their truth value. Here brackets denote an indicator. Since $s$ has only outgoing arcs and $t$ only incoming arcs, moving either terminal to its prescribed side cannot decrease any cut score. Giving each arc its corresponding clause weight preserves multiplicative approximation ratios from weighted MAX DICUT to weighted monotone MAX-2SAT. Applied to $R(F)$ this gives a graph of optimum $7M+2\OPT(F)$, so the same $35/36$ consequence holds for the resulting weighted directed graphs.
+
+In the reverse direction an arc $u\to v$ gives the four clauses $(u\lor v)$, $(\neg u\lor\neg v)$, $(u)$ and $(\neg v)$, whose sum is $2+2[u\wedge\neg v]$. The reverse map preserves exact maximisers and adds $2$ per arc to the scaled directed-cut objective. That additive term changes multiplicative approximation ratios.
+
+\section{A Horn variant of the classical score}
+For each source clause introduce three private variables $s_1,s_2,s_3$ and use the nine clauses
+\begin{equation}\label{eq:horn}
+(s_j)\quad(1\le j\le3),\qquad
+(\neg s_j\lor\neg s_k)\quad(1\le j<k\le3),\qquad
+(\neg s_j\lor\ell_j)\quad(1\le j\le3).
+\end{equation}
+Every clause is Horn for either source polarity. Let $H(F)$ be the clause list formed by concatenating the blocks~\eqref{eq:horn}.
+
+\begin{lemma}\label{lem:local}
+For any fixed assignment to the source variables, the best extension to the three selectors satisfies exactly six clauses if the source clause is false and seven if it is true.
+\end{lemma}
+\begin{proof}
+Let $d$ be the number of true selectors and let $b$ be the number of those selectors whose corresponding source literal is false. The unit clauses contribute $d$, the pair clauses contribute $3-\binom{d}{2}$, and the implications contribute $3-b$. The score is $6+d-\binom{d}{2}-b$. For $d\in\{0,1,2,3\}$ this is at most seven. If all source literals are false then $b=d$, and choosing no selectors attains the upper bound of six. Otherwise, choosing precisely one selector for a true literal attains seven.
+\end{proof}
+
+Assigning weight $W$ to each clause in a block gives $\OPT(H(F))=6M+\OPT(F)$ by Lemma~\ref{lem:local}. This construction uses $9m$ clauses and $3m$ fresh variables and gives the same $55/56$ threshold as the classical construction.
+
+\section{Relation to known approximation guarantees}
+\paragraph{General weighted MAX-NAE-3SAT.} Brakensiek, Huang, Potechin, and Zwick~\cite[Theorem~1.2]{BrakensiekHuangPotechinZwick2025} give a randomized SDP approximation ratio of approximately $0.9089$ in expectation for weighted MAX-NAE-3SAT and prove optimality under UGC. Even without UGC, the perfect-completeness gap with soundness $15/16+\varepsilon$ is NP-hard for unweighted instances~\cite[Theorem~10]{BennettLy2026}. Unit weights embed that hardness into the weighted problem. Since $15/16<27/28$, a deterministic polynomial-time guarantee above $27/28$ on general weighted MAX-NAE-3SAT would already imply $\mathrm P=\mathrm{NP}$. On the ordered shared-anchor family constructed in this paper, the argument of Section~\ref{sec:nae} attains $27/28$, and Theorem~\ref{thm:nae} rules out any fixed improvement unless $\mathrm P=\mathrm{NP}$.
+
+\paragraph{Empirical results and related families.} Sonobe~\cite[Sections~3 and~4.2, Table~4]{Sonobe2026} reports at least $99.869\%$ of certified optimum on a collection of MAXCUT benchmarks derived from community-structured NAE-3SAT instances, retaining instances for which Kissat found a satisfying assignment. The reported percentage is for the derived benchmark objective. In Vega's related construction~\cite{Vega2026XOROR}, the factor $0.977$ is an approximation guarantee on the MAX-XOROR image obtained from a MAX-NAE-3SAT algorithm by adding a baseline to the objective. These results concern different input families and objectives from the worst-case guarantees in Theorem~\ref{thm:nae}.
+
+\paragraph{Weighted MIN-2SAT.} The $k$-MINSAT approximation of Arif et al.~\cite{ArifEtAl2022} gives $2(1-2^{-k})$, which is $3/2$ for $k=2$. The same half-integral LP argument applies to nonnegative clause weights. To see this, minimise the weighted sum of variables bounding the fractional truth value of each literal in its clause. Rounding each fractional variable to $0$, $1/2$, or $1$ using a shared pair of symmetric thresholds preserves the expected fractional maximum in each clause, because the map is monotone and commutes with complementation. Some such threshold choice therefore gives a half-integral optimum. Independently rounding the remaining half-valued variables satisfies each half-valued binary clause with probability at most $3/4$. Clauses with LP value zero remain false, and clauses with LP value one have cost at most their weight. Conditional expectations derandomise the final step. On cyclic images, the general $0.9089$ NAE guarantee instead gives about $1.04555$ in expectation by Section~\ref{sec:min2sat}. The perfect-completeness NAE gap above transfers to NP-hardness below $33/32$ for general cyclic images, since the YES minimum is $2Q$ and the NO minimum is at least $(33/16-\varepsilon)Q$. The narrower families constructed from monotone MAX-3SAT have the separate thresholds $69/68$ and $85/84$.
+
+Brakensiek, Huang, and Zwick~\cite[Section~5]{BrakensiekHuangZwick2024} give a ratio $\alpha^\star\approx0.94615981$ for weighted MAX-HORN-2SAT and matching hardness under the Unique Games Conjecture. Complementing all variables translates their convention to standard Horn while preserving every clause weight. For monotone MAX-2SAT, the general MAX-2SAT algorithm gives $\beta^\star\approx0.94016567$, optimal under the Unique Games Conjecture even when the only binary clauses are $x\lor y$ and $\neg x\lor\neg y$~\cite[Section~1.1]{BrakensiekHuangZwick2024}. For the improved monotone reduction, a target assignment with ratio $\rho$ restricts to a source assignment of satisfied weight $S$ with
+\[
+               S\ \ge\ \rho\,\OPT(F)-\frac72(1-\rho)M .
+\]
+For satisfiable $F$, this is $((9/2)\rho-7/2)M$, approximately $0.730745515M$ at the MAX-2SAT ratio. For the unrestricted construction Theorem~\ref{thm-main} gives $S\ge\rho\OPT(F)-(5/2)(1-\rho)M$, or $((7/2)\rho-5/2)M$ on satisfiable instances, approximately $0.790579845M$ at the same ratio. If the target ratio holds in expectation, both bounds hold in expectation. The known ratio remains below $27/28$ and $35/36$.
+
+\section{Lean formalization}
+The standalone \texttt{Challenge.lean} defines the clause lists and states the compared results. The statement \texttt{Abrazo.thm\_main} proves the weighted optimum identity of Theorem~\ref{thm-main}. The statement \texttt{Abrazo.monotone\_optimum} proves the clause type and optimum identity of Theorem~\ref{thm-monotone}. Both represent a weight-$W$ clause by two copies of weight $W/2$. The shared-anchor Lean statements establish clause truth preservation, weighted score preservation, and the two optimum identities of Theorem~\ref{thm:nae}. The cyclic MIN-2SAT statements formalize the score and optimum identities and ratio inequalities of Section~\ref{sec:min2sat}. The ordered-instance recovery algorithms, polynomial running time, and complexity consequences are given in the manuscript.
+
+\section*{Acknowledgments}
+The author thanks Royce Ortiz for support that made access to AI tools possible. OpenAI Codex assisted with the Horn construction, Lean formalization and manuscript revision.
+
+\bibliographystyle{plainurl}
+\bibliography{biblio}
+\end{document}

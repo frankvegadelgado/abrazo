@@ -1,0 +1,90 @@
+version: v0.4
+project:
+  name: "Abrazo: A clause reduction from monotone MAX-3SAT to MAX-2SAT"
+  description: "Formalizes weighted MAX-2SAT and shared-anchor MAX-NAE-3SAT optimum identities and the cyclic MIN-2SAT score complement, composed minima, and ratio inequalities."
+  authors:
+    - name: "Frank Vega"
+      orcid: "0000-0001-8210-4126"
+      email: "vega.frank@gmail.com"
+      affiliation: "Information Physics Institute"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - name: "Frank Vega"
+      github: "frankvegadelgado"
+      email: "vega.frank@gmail.com"
+
+classification:
+  arxiv: ["cs.CC", "cs.DS"]
+  msc: ["68Q25", "68W25"]
+
+paper: doc/paper.tex
+lean_toolchain_file: lean-toolchain
+
+sources:
+  - title: "A clause reduction from monotone MAX-3SAT to MAX-2SAT"
+    type: manuscript
+    relationship: formalizes
+    authors: ["Frank Vega"]
+  - title: "Hardness of Max 3SAT with No Mixed Clauses"
+    relationship: background
+    authors: ["Venkatesan Guruswami", "Subhash Khot"]
+    url: "https://www.cs.cmu.edu/~venkatg/pubs/papers/nm-sat.pdf"
+  - title: "Tight Approximability of MAX 2-SAT and Relatives, under UGC"
+    relationship: background
+    authors: ["Joshua Brakensiek", "Neng Huang", "Uri Zwick"]
+    url: "https://arxiv.org/abs/2310.12911"
+  - title: "Global Cardinality Constraints Make Approximating Some Max-2-CSPs Harder"
+    relationship: background
+    authors: ["Per Austrin", "Aleksa Stanković"]
+    url: "https://arxiv.org/abs/1907.04165"
+  - title: "Gadgets, Approximation, and Linear Programming"
+    relationship: background
+    authors: ["Luca Trevisan", "Gregory B. Sorkin", "Madhu Sudan", "David P. Williamson"]
+    url: "https://doi.org/10.1137/S0097539797328847"
+
+automation:
+  methods:
+    - method: manual
+      notes: "The author supplied the ten-clause construction and the intended hardness question."
+    - method: other
+      notes: "OpenAI Codex assisted with the Horn construction, Lean proofs, and manuscript revision."
+
+review:
+  status: "self-assessed"
+  notes: "Independent review of this revision is pending."
+
+repository:
+  role: substantive-development
+
+related_formalizations: []
+
+main_result:
+  name: Abrazo.thm_main
+  paper_theorem: thm-main
+  statement: "The weighted MAX-2SAT instance has optimum (5/2)M + OPT(F) for nonnegative rational source weights of total M. Together with gap_separation and the Guruswami--Khot promise hardness, this implies P = NP from a deterministic polynomial-time approximation ratio strictly above 27/28 on the constructed instances, independently of UGC."
+  lean_modules: [Abrazo.Reduction, Abrazo.SharedNAE, Abrazo.CyclicMin, Solution]
+  cited_not_formalized: ["Guruswami--Khot perfect-completeness NP-hardness", "Brakensiek--Huang--Zwick approximation and UG-hardness"]
+
+modules:
+  - name: Abrazo.Reduction
+    path: Abrazo/Reduction.lean
+    status: formalized
+    notes: "Clause semantics, gadgets, per-block upper bounds and attaining extensions, summed optimum identities, and rational gap separation."
+  - name: Abrazo.SharedNAE
+    path: Abrazo/SharedNAE.lean
+    status: formalized
+    notes: "Shared-anchor clause semantics, weighted score preservation, and both composed optimum identities."
+  - name: Abrazo.CyclicMin
+    path: Abrazo/CyclicMin.lean
+    status: formalized
+    notes: "Cyclic MIN-2SAT truth tables, weighted score complement, composed minima, and maximisation/minimisation ratio arithmetic."
+  - name: Solution
+    path: Solution.lean
+    status: formalized
+    notes: "Public theorem statements and proofs for the Comparator configuration."
+
+unformalized_in_lean:
+  - Strict gadget optimality for the unrestricted target is cited, and strict monotone gadget optimality is checked by an integer verifier
+  - Polynomial-time encoding and the complexity-class implication using the cited NP-hard promise problem
+  - Directed-cut representation and its approximation-ratio transfer
+  - The approximation algorithm and hardness results from the literature
