@@ -1,3 +1,3 @@
 module
 
-public import Abrazo.CyclicMin
+public import Abrazo.Varela

@@ -1,195 +1,263 @@
 \documentclass[11pt]{amsart}
 \IfFileExists{lmodern.sty}{\usepackage[T1]{fontenc}\usepackage{lmodern}}{}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
 \DeclareMathOperator{\OPT}{OPT}
-\title{A clause reduction from monotone MAX-3SAT to MAX-2SAT}
+\DeclareMathOperator{\sat}{sat}
+\newcommand{\E}{\mathbb{E}}
+\title{Varela: an approximate vertex cover algorithm through 2-MINSAT}
 \author{Frank Vega}
 \address{Information Physics Institute, 840 W 67th St, Hialeah, FL 33012, USA}
 \email{vega.frank@gmail.com}
 \date{December 17, 2026}
-\subjclass[2020]{68Q25, 68W25}
-\keywords{monotone MAX-3SAT, weighted MAX-2SAT, MAX-NAE-3SAT, MIN-2SAT, approximation hardness, Lean 4}
+\subjclass[2020]{68W25, 68Q25, 05C69, 05C85}
+\keywords{vertex cover, 2-MINSAT, semidefinite programming, randomized rounding, approximation algorithm, Lean 4}
 \begin{document}
 \begin{abstract}
-We reduce weighted monotone MAX-3SAT to weighted MAX-2SAT using the strict gadget of Trevisan et al., then transfer the optimum exactly to MAX-NAE-3SAT by appending one shared variable. The resulting ordered family has approximation threshold $27/28$ without UGC, and the variant using a monotone MAX-2SAT target has threshold $35/36$. Replacing each NAE clause by three cyclic implications gives a weighted MIN-2SAT instance, where the objective is to minimise satisfied clause weight. The corresponding minimisation thresholds on the two ordered families are $69/68$ and $85/84$. We distinguish these family-specific results from the general approximation guarantees and from empirical solver results.
+We describe the algorithm of version 0.3.3 of the Varela package for the Minimum Vertex Cover problem. A variable $x_u$ is created for each vertex $u$ and the clauses $(\neg x_u\lor x_v)$ and $(\neg x_v\lor x_u)$ for each edge $(u,v)$; the conjunction of these clauses is given to the semidefinite relaxation and random hyperplane rounding for 2-MINSAT, the vertices whose variable is true are selected, the uncovered edges are repaired in polynomial time, and redundant vertices are removed. We prove that the output $C$ is a vertex cover whose complement is a maximal independent set, that $|C|\le\Delta\cdot\tau(G)$ for a graph of maximum degree $\Delta$ and minimum vertex cover size $\tau(G)$, that $|C|\le |S|+2\,\tau(G[V\setminus S])$ for the selected set $S$, and that the running time is $O(m\sqrt{n})$ for $n$ vertices and $m$ edges. The bound $\Delta\cdot\tau(G)$ for covers with this minimality property is attained by a star. We report the computed data of the experiments of the package. The combinatorial statements are formalized in Lean~4.
 \end{abstract}
 \maketitle
 
-\section{Source problem}
-An instance $F$ of weighted monotone MAX-3SAT is a list of $m$ clauses, each a disjunction of three distinct variables with all literals positive or all literals negative and a nonnegative rational weight. Write $M$ for the total source weight and $\OPT(F)$ for the maximum satisfied source weight. Independent fair bits satisfy every clause with probability $7/8$, and conditional expectations give a deterministic $7/8$ approximation. Guruswami and Khot~\cite[Theorem~3.1]{GuruswamiKhot2005} prove that for every fixed $\varepsilon>0$ it is NP-hard to distinguish $\OPT(F)=M$ from $\OPT(F)\le (7/8+\varepsilon)M$ even for unit source weights. Weighted MAX-2SAT allows units and binary clauses of either polarity, including mixed clauses. Its monotone restriction allows both polarities of units and binary clauses of the form $x\lor y$ or $\neg x\lor\neg y$~\cite{AustrinStankovic2019}. Repeated clauses contribute their weights separately.
+\section{Introduction}
+Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|$ vertices and $m=|E|$ edges. A set $C\subseteq V$ is a \emph{vertex cover} when every edge has an endpoint in $C$, and $\tau(G)$ denotes the minimum size of a vertex cover. Computing $\tau(G)$ is NP-hard~\cite{Karp1972}, and approximating it within any constant factor smaller than $2$ is hard under the Unique Games Conjecture~\cite{KhotRegev2008}.
 
-\section{The weighted MAX-2SAT reduction}\label{sec:general}
-For a positive source clause $x\lor y\lor z$ of weight $W$, introduce a private variable $b$ and use the following form of the strict gadget of Trevisan et al.~\cite[Lemma~6.5]{TrevisanEtAl2000}. It results from negating their auxiliary variable and permuting the source literals. For a negative source clause complement every literal, including those on $b$, and retain the weights.
+The 2-MINSAT problem asks for a truth assignment that minimizes the number of satisfied clauses of a CNF formula with at most two literals per clause. Avidor and Zwick~\cite{AvidorZwick2005} obtained a $1.1037$-approximation algorithm for 2-MINSAT through a semidefinite programming relaxation and randomized rounding.
+
+{\sloppy This paper describes the algorithm implemented by the function \texttt{find\_vertex\_cover} of version 0.3.3 of the Varela package~\cite{Varela2026} and proves its properties. Section~\ref{sec:minsat} gives the 2-MINSAT instance of a graph and its relaxation. Section~\ref{sec:algorithm} states the algorithm. Section~\ref{sec:ratio} proves the correctness and the approximation ratio, Section~\ref{sec:time} the running time. Section~\ref{sec:data} reports computed data, and Section~\ref{sec:lean} describes the Lean formalization.\par}
+
+Throughout, isolated vertices and self-loops are removed before the algorithm starts, so every vertex has at least one neighbour and $n\le 2m$. The maximum degree is $\Delta$, and $G[X]$ is the subgraph induced by $X\subseteq V$.
+
+\section{The 2-MINSAT instance of a graph}\label{sec:minsat}
+\begin{definition}\label{def:instance}
+The instance $\varphi(G)$ has a Boolean variable $x_u$ for each vertex $u\in V$ and, for each edge $(u,v)\in E$, the two clauses
 \[
-\begin{array}{c|l}
-\text{Weight}&\text{Clauses}\\ \hline
-W/2 & (x\lor y),\;(\neg x\lor\neg y),\;(x\lor b),\;(\neg x\lor\neg b),\;(y\lor b),\;(\neg y\lor\neg b)\\
-W   & (z\lor\neg b)
-\end{array}
+(\neg x_u\lor x_v)\qquad\text{and}\qquad(\neg x_v\lor x_u).
 \]
-Let $G(F)$ concatenate these blocks.
+For an assignment $a\colon V\to\{0,1\}$, $\sat(a)$ is the number of satisfied clauses of $\varphi(G)$.
+\end{definition}
 
-\begin{theorem}\label{thm-main}
-From a weighted monotone MAX-3SAT instance $F$ with $m$ clauses and total weight $M$, the reduction constructs a weighted MAX-2SAT instance $G(F)$ in polynomial time with $7m$ weighted clause entries and $m$ fresh variables, and
+\begin{lemma}\label{lem:score}
+For every assignment $a$,
 \[
-                 \OPT(G(F))=\frac52 M+\OPT(F).
+\sat(a)=m+\bigl|\{(u,v)\in E : a(u)=a(v)\}\bigr|.
 \]
-For any fixed $\rho>27/28$, a deterministic polynomial-time $\rho$-approximation on the family $\{G(F)\}$ would imply $\mathrm{P}=\mathrm{NP}$ without the Unique Games Conjecture.
-\end{theorem}
-\begin{proof}
-The six clauses of weight $W/2$ contribute $3W/2$ if $x,y,b$ are all equal and $5W/2$ otherwise. If $x=y=z=0$, either value of $b$ gives $5W/2$ in total. If $x$ or $y$ is true, set $b=0$. If only $z$ is true, set $b=1$. In each true case the six clauses contribute $5W/2$ and the last clause adds $W$, achieving the upper bound of $7W/2$. Each clause has its own auxiliary variable, so the block optima can be attained independently once the source assignment is fixed. Summing gives the identity, and computing the rational weights requires only division by two.
-
-Choose a fixed rational $\varepsilon>0$ with $27/8+\varepsilon<(7/2)\rho$. The target optimum is $(7/2)M$ on the satisfiable cases of the Guruswami--Khot promise, and at most $(27/8+\varepsilon)M$ on the soundness cases. For $M>0$ the two bounds separate the returned scores of a $\rho$-approximation. For unit-weight sources, doubling all target weights and expanding weight two into two identical clauses gives the same inapproximability for the unweighted target family.
-\end{proof}
-
-Our exhaustive search over attaining assignments and nonnegative weights found a minimum normalized baseline $5/2$ with one private variable, and the same baseline with up to three private variables. The global strict-gadget optimality result is due to Trevisan et al.~\cite[Lemma~6.5]{TrevisanEtAl2000}. The threshold $27/28$ describes this transfer of the Guruswami--Khot gap.
-
-\section{The ten-clause monotone MAX-2SAT gadget}\label{sec:raw}
-For a source clause $(\ell_1\lor\ell_2\lor\ell_3)$, introduce a variable $w$ private to that clause. Let $\eta=w$ for an all-positive source clause and $\eta=\neg w$ for an all-negative source clause. The classical MAX-2SAT gadget~\cite{GareyJohnsonStockmeyer1976,TrevisanEtAl2000} is the list
-\[
-\begin{gathered}
-(\ell_1),\quad(\ell_2),\quad(\ell_3),\quad(\neg\eta),\\
-(\neg\ell_1\lor\neg\ell_2),\quad
-(\neg\ell_2\lor\neg\ell_3),\quad
-(\neg\ell_1\lor\neg\ell_3),\\
-(\ell_1\lor\eta),\quad(\ell_2\lor\eta),\quad(\ell_3\lor\eta).
-\end{gathered}
-\]
-With $t$ true source literals, the scores for $\eta=0$ and $\eta=1$ are, respectively, $4+2t-\binom{t}{2}$ and $6+t-\binom{t}{2}$. These give the following exact maxima:
-\[
-\begin{array}{c|rrrr}
-t&0&1&2&3\\ \hline
-\eta=0&4&6&7&7\\
-\eta=1&6&7&7&6\\ \hline
-\max&6&7&7&7
-\end{array}
-\]
-For either source polarity the two literals in each binary clause have matching signs. For an all-positive source clause the last row has three positive binary clauses. For an all-negative source clause the middle row has three positive binary clauses. These prevent either block from being Horn. Let $T(F)$ concatenate the ten-clause blocks.
-
-Giving every clause of the classical block the corresponding source weight gives $\OPT(T(F))=6M+\OPT(F)$ because the private variables can be maximised independently. The transferred hardness threshold for this construction is $55/56$.
-
-\section{The improved weighted monotone gadget}\label{sec:weighted}
-The six-clause construction with three units of weight $W/3$ and three negated-literal pairs of weight $W/6$ scores $W/2$, $5W/6$, $W$, and $W$ when zero, one, two, and three source literals are true, respectively. This follows from the score formula $tW/3+(3-\binom{t}{2})W/6$. The different scores of true inputs prevent an exact optimum identity of the form $BM+\Delta\OPT(F)$ for this construction.
-
-For a positive clause $x\lor y\lor z$ of weight $W$, introduce private variables $a,b$. The following list defines a weighted monotone block. For a negative source clause complement every literal, including those on $a,b$, and retain the weights.
-\[
-\begin{array}{c|l}
-\text{Weight}&\text{Clauses}\\ \hline
-W/2 & (x\lor y),\;(\neg x\lor\neg y),\;(x\lor b),\;(\neg x\lor\neg b),\;(y\lor b),\;(\neg y\lor\neg b)\\
-W   & (z\lor a),\;(\neg a\lor\neg b)
-\end{array}
-\]
-Let $R(F)$ concatenate these blocks.
-
-\begin{theorem}\label{thm-monotone}
-From a weighted monotone MAX-3SAT instance $F$ with $m$ clauses and total weight $M$, the reduction constructs a weighted monotone MAX-2SAT instance $R(F)$ in polynomial time with $8m$ weighted clause entries and $2m$ fresh variables, and
-\[
-                 \OPT(R(F))=\frac72 M+\OPT(F).
-\]
-For any fixed $\rho>35/36$, a deterministic polynomial-time $\rho$-approximation on the family $\{R(F)\}$ would imply $\mathrm{P}=\mathrm{NP}$ without the Unique Games Conjecture.
-\end{theorem}
-\begin{proof}
-The first six clauses contribute $3W/2$ when $x,y,b$ are all equal and $5W/2$ otherwise. Maximising over $a$ gives $2W$ from the last two clauses if $z\lor\neg b$ is true and $W$ otherwise. If all three source literals are false, both choices of $b$ therefore give $7W/2$. If either $x$ or $y$ is true, setting $b=0$ gives both maxima. If only $z$ is true, setting $b=1$ gives both maxima. Thus the true-input score is $9W/2$. Complementation proves the same statement for the negative block. The auxiliary variables are private to each source clause, so every source assignment attains the sum of its own block maxima. Indexing the two new variables by source clause positions and dividing weights by two takes polynomial time.
-
-Choose a fixed rational $\varepsilon>0$ with $35/8+\varepsilon<(9/2)\rho$. The satisfiable cases of the Guruswami--Khot promise have target optimum $(9/2)M$, and the soundness cases have target optimum at most $(35/8+\varepsilon)M$. The promised cases have strictly separated returned scores under a $\rho$-approximation when $M>0$. Numbering the target clauses with multiplicity also gives the same ratio for an unweighted target on unit-weight source instances, by replacing the weight-one entries with two copies and treating each resulting occurrence as a unit-weight clause.
-\end{proof}
-
-\subsection{Optimality of the strict weighted gadget}
-A strict gadget has a maximum satisfied weight $B$ on $000$ and exactly $B+\Delta$ on every satisfying source assignment, for some $\Delta>0$. We searched over nonnegative clause weights using linear programming with attaining auxiliary assignments as the discrete choices, following the gadget-search method of Trevisan et al.~\cite{TrevisanEtAl2000}. Exhaustive branch search through three private variables found no gadget without auxiliaries, a normalized baseline of $4$ with one auxiliary, and $7/2$ with two or three auxiliaries. The following integer certificate removes the bound on the number of auxiliary variables.
-
-Choose attaining witnesses on the inputs $100$, $010$, $001$, and $111$. Identify variables having the same four witness bits. The identification preserves the four witnessed scores and can only restrict the assignments used for other inputs. There are at most $16$ types and $272$ allowable clause types, counting the two polarities of every unordered pair with repetition. The script \texttt{scripts/verify-monotone-gadget.mjs} checks that a nonnegative integer combination of the four witnessed scores is bounded above by a combination of target assignment scores, clause by clause. The total witness multiplier is $375$. The upper combination gives multiplier $135$ to assignments over $000$ and multiplier $270$ to assignments over satisfying inputs. Nonnegative clause weights therefore give
-\[
-               375(B+\Delta)\le 135B+270(B+\Delta),
-               \qquad B\ge\frac72\Delta.
-\]
-Our gadget attains equality, so $35/36$ is the strongest threshold obtained by transferring the $7/8$ gap through a strict weighted monotone gadget of this form.
-
-\section{A shared-variable reduction to MAX-NAE-3SAT}\label{sec:nae}
-For a weighted MAX-2SAT instance $I$ with binary clauses on distinct variables, introduce one fresh variable $p$ shared by every target clause. Replace each clause $\ell_1\lor\ell_2$ by $\operatorname{NAE}(p,\ell_1,\ell_2)$ with the same weight. Here $\operatorname{NAE}$ is satisfied exactly when its three literal values are not all equal. The fresh variable makes each target clause use three distinct variables. If repeated variables are allowed in the target, the same construction handles a unit $(\ell)$ by using $\operatorname{NAE}(p,\ell,\ell)$.
-
-\begin{theorem}\label{thm:nae}
-The shared-variable construction preserves the optimum satisfied weight and multiplicative approximation ratios. Applied to $G(F)$ of Theorem~\ref{thm-main}, it gives a weighted MAX-NAE-3SAT family with optimum $(5/2)M+\OPT(F)$ for which a deterministic polynomial-time approximation ratio strictly above $27/28$ would imply $\mathrm{P}=\mathrm{NP}$ without UGC. Applied to $R(F)$ of Theorem~\ref{thm-monotone}, it gives a weighted MAX-NAE-3SAT family with optimum $(7/2)M+\OPT(F)$ and the corresponding implication above $35/36$.
-\end{theorem}
-\begin{proof}
-An assignment of the variables of $I$ extends by setting $p=0$. Then $\operatorname{NAE}(0,\ell_1,\ell_2)$ has the same truth value as $\ell_1\lor\ell_2$. Conversely, given an assignment to the NAE instance, restrict it to the original variables when $p=0$ and complement every original variable when $p=1$. Complementing every variable complements the value of every literal, including negative ones. When $p=1$, this replaces the three literal values by their simultaneous complements, which leaves the NAE predicate invariant and changes the anchor value to zero. Thus each clause has the same truth value as its decoded disjunction and its weight is preserved. Both directions take polynomial time. All clauses of $G(F)$ and $R(F)$ are binary on distinct variables, so both compositions use exact-width NAE clauses. Their hardness implications follow from the respective MAX-2SAT theorems and the score-preserving decoder.
-\end{proof}
-
-On the full shared-variable family, deleting the positive occurrence of $p$ in each clause gives the inverse instance translation. The approximation guarantee $\beta^\star\approx0.94016567$ for weighted MAX-2SAT thus applies to this family. The matching UG-hardness already uses only the predicates $x\lor y$ and $\neg x\lor\neg y$, so the same UGC threshold holds when those are the only allowed pairs of remaining literals~\cite[Section~1.1]{BrakensiekHuangZwick2024}.
-
-For the two narrower families of Theorem~\ref{thm:nae}, retain the displayed order of the clauses in each gadget block. The source literals and weight are recoverable from each block, by removing the anchor and reading the first pair and the clause containing the third source literal. Conditional expectations on the recovered source instance find an assignment satisfying at least $7M/8$. Optimising the private variables and setting $p=0$ yields a satisfied weight of at least $(B+7/8)M$, where $B=5/2$ or $7/2$. The optimum is at most $(B+1)M$. This gives deterministic ratios $27/28$ and $35/36$ on the two ordered families, respectively. Together with Theorem~\ref{thm:nae}, these ratios give the respective polynomial-time approximation thresholds assuming $\mathrm P\ne\mathrm{NP}$.
-
-\section{Cyclic clauses for weighted MIN-2SAT}\label{sec:min2sat}
-We use MIN-2SAT for the objective of minimising the total weight of satisfied clauses~\cite{KohliKrishnamurtiMirchandani1994}. For every weighted NAE clause $(\ell_1,\ell_2,\ell_3)$ of weight $w$, replace it by the following three binary clauses, each of weight $w$:
-\[
-(\neg\ell_1\lor\ell_2),\qquad(\neg\ell_2\lor\ell_3),\qquad(\neg\ell_3\lor\ell_1).
-\]
-An implication is false exactly at a cyclic transition from true to false. There are no such transitions when all three literal values are equal and exactly one otherwise. Thus the block costs $3w$ on a false NAE clause and $2w$ on a true NAE clause. Write $C(I)$ for the resulting cyclic instance from a NAE instance $I$ of total weight $Q$, and write $\operatorname{minval}$ for the satisfied weight in a MIN-2SAT instance and $\operatorname{minopt}$ for its minimum. For every assignment $a$ we have
-\[
-\operatorname{minval}(C(I),a)=3Q-\operatorname{val}(I,a),\qquad
-\operatorname{minopt}(C(I))=3Q-\OPT(I).
-\]
-
-\begin{theorem}\label{thm:min2sat}
-For the two ordered families of Theorem~\ref{thm:nae}, the respective cyclic MIN-2SAT instances have optima
-\[
-\operatorname{minopt}=\frac{19}{2}M-\OPT(F)
-\qquad\text{and}\qquad
-\operatorname{minopt}=\frac{23}{2}M-\OPT(F).
-\]
-There are deterministic polynomial-time approximation factors $69/68$ and $85/84$, respectively, on these ordered cyclic families. A strictly smaller factor on either family would imply $\mathrm P=\mathrm{NP}$ without UGC.
-\end{theorem}
-\begin{proof}
-The NAE total clause weights in the two families are $4M$ and $5M$, respectively. The optimum formulas follow by subtracting the NAE optima in Theorem~\ref{thm:nae} from three times these totals. The source can be recovered from the displayed order by reading the three literals in each cyclic block and then undoing the shared-variable and private-variable steps. A deterministic source assignment of value at least $7M/8$ extends to a MIN-2SAT assignment of cost at most $69M/8$ or $85M/8$. The respective optima are at least $68M/8$ and $84M/8$, since $\OPT(F)\le M$. On the satisfiable source instances these lower bounds are attained. In the soundness cases the optima are at least $(69/8-\varepsilon)M$ and $(85/8-\varepsilon)M$. Any fixed factor below the stated threshold separates these cases for sufficiently small positive $\varepsilon$ and $M>0$.
-\end{proof}
-
-For general cyclic images, a NAE approximation of ratio $\rho$ gives a minimisation factor at most $1+(1-\rho)/2$, since $\OPT(I)\le Q$ and $\operatorname{minopt}(C(I))\ge2Q$. In the other direction, an $\alpha$-approximation for weighted MIN-2SAT yields NAE value at least $\alpha\OPT(I)-3(\alpha-1)Q$. For clauses on three distinct variables, $\OPT(I)\ge3Q/4$ by random assignment, so this bound gives a maximisation guarantee of at least $4-3\alpha$ whenever that quantity is positive. The change of objective therefore requires tracking the additive term $3Q$.
-
-\section{Directed cuts}\label{sec:dicut}
-In MAX DICUT a cut scores arcs directed from the true side to the false side. Introduce terminals $s,t$ representing true and false. For a binary monotone clause on $x,y$, add both arcs $x\to y$ and $y\to x$. For a positive clause also add $x\to t$ and $y\to t$. For a negative clause also add $s\to x$ and $s\to y$. Positive units contribute two copies of $x\to t$ and negative units two copies of $s\to x$.
-
-With $s$ true and $t$ false the positive binary block contributes $[x\ne y]+[x]+[y]=2[x\lor y]$. The negative block contributes $[x\ne y]+[\neg x]+[\neg y]=2[\neg x\lor\neg y]$. Units also contribute twice their truth value. Here brackets denote an indicator. Since $s$ has only outgoing arcs and $t$ only incoming arcs, moving either terminal to its prescribed side cannot decrease any cut score. Giving each arc its corresponding clause weight preserves multiplicative approximation ratios from weighted MAX DICUT to weighted monotone MAX-2SAT. Applied to $R(F)$ this gives a graph of optimum $7M+2\OPT(F)$, so the same $35/36$ consequence holds for the resulting weighted directed graphs.
-
-In the reverse direction an arc $u\to v$ gives the four clauses $(u\lor v)$, $(\neg u\lor\neg v)$, $(u)$ and $(\neg v)$, whose sum is $2+2[u\wedge\neg v]$. The reverse map preserves exact maximisers and adds $2$ per arc to the scaled directed-cut objective. That additive term changes multiplicative approximation ratios.
-
-\section{A Horn variant of the classical score}
-For each source clause introduce three private variables $s_1,s_2,s_3$ and use the nine clauses
-\begin{equation}\label{eq:horn}
-(s_j)\quad(1\le j\le3),\qquad
-(\neg s_j\lor\neg s_k)\quad(1\le j<k\le3),\qquad
-(\neg s_j\lor\ell_j)\quad(1\le j\le3).
-\end{equation}
-Every clause is Horn for either source polarity. Let $H(F)$ be the clause list formed by concatenating the blocks~\eqref{eq:horn}.
-
-\begin{lemma}\label{lem:local}
-For any fixed assignment to the source variables, the best extension to the three selectors satisfies exactly six clauses if the source clause is false and seven if it is true.
 \end{lemma}
 \begin{proof}
-Let $d$ be the number of true selectors and let $b$ be the number of those selectors whose corresponding source literal is false. The unit clauses contribute $d$, the pair clauses contribute $3-\binom{d}{2}$, and the implications contribute $3-b$. The score is $6+d-\binom{d}{2}-b$. For $d\in\{0,1,2,3\}$ this is at most seven. If all source literals are false then $b=d$, and choosing no selectors attains the upper bound of six. Otherwise, choosing precisely one selector for a true literal attains seven.
+If $a(u)=a(v)$ both clauses of the edge $(u,v)$ are satisfied. If $a(u)\ne a(v)$, exactly one of $x_u$, $x_v$ is true, and exactly one of the two implications $x_u\to x_v$, $x_v\to x_u$ holds. Summing over the edges gives the identity.
+\end{proof}
+Consequently an assignment and its complement satisfy the same number of clauses, and $\min_a\sat(a)=2m-\mathrm{mc}(G)$, where $\mathrm{mc}(G)$ is the maximum number of edges of a cut of $G$.
+
+\subsection*{Semidefinite relaxation}
+In the relaxation of 2-MINSAT with a reference vector~\cite{AvidorZwick2005,GoemansWilliamson1995}, unit vectors $v_0$ and $v_u$ ($u\in V$) are used; the literal $x_u$ is represented by $v_u$, the literal $\neg x_u$ by $-v_u$, and a literal is true when its vector equals $v_0$. A clause $(\ell_1\lor\ell_2)$ with literal vectors $w_1,w_2$ contributes
+\[
+\frac{3+v_0\cdot w_1+v_0\cdot w_2-w_1\cdot w_2}{4},
+\]
+which is $1$ when one of $w_1,w_2$ equals $v_0$ and $0$ when $w_1=w_2=-v_0$.
+
+\begin{proposition}\label{prop:relaxation}
+For the instance $\varphi(G)$, the two clauses of an edge $(u,v)$ contribute together
+\[
+\frac{3-v_0\cdot v_u+v_0\cdot v_v+v_u\cdot v_v}{4}+\frac{3+v_0\cdot v_u-v_0\cdot v_v+v_u\cdot v_v}{4}=\frac{3+v_u\cdot v_v}{2}.
+\]
+The objective of the relaxation is therefore
+\[
+\Phi(v)=\sum_{(u,v)\in E}\frac{3+v_u\cdot v_v}{2},\qquad |v_u|=1\ (u\in V),
+\]
+which does not depend on $v_0$, and $\min_v\Phi(v)\le\min_a\sat(a)$.
+\end{proposition}
+\begin{proof}
+The clause $(\neg x_u\lor x_v)$ has literal vectors $-v_u$ and $v_v$, and the clause $(\neg x_v\lor x_u)$ has literal vectors $-v_v$ and $v_u$. Adding the two contributions cancels the terms in $v_0$. Given an assignment $a$, the vectors $v_u=(2a(u)-1)e$ for a fixed unit vector $e$ give $\Phi(v)=\sat(a)$ by Lemma~\ref{lem:score}.
 \end{proof}
 
-Assigning weight $W$ to each clause in a block gives $\OPT(H(F))=6M+\OPT(F)$ by Lemma~\ref{lem:local}. This construction uses $9m$ clauses and $3m$ fresh variables and gives the same $55/56$ threshold as the classical construction.
+\begin{lemma}[Random hyperplane rounding~\cite{GoemansWilliamson1995}]\label{lem:hyperplane}
+Let $g$ be a standard Gaussian vector and let unit vectors $v_u,v_v$ form the angle $\theta\in[0,\pi]$. The signs of $g\cdot v_u$ and $g\cdot v_v$ differ with probability $\theta/\pi$.
+\end{lemma}
 
-\section{Relation to known approximation guarantees}
-\paragraph{General weighted MAX-NAE-3SAT.} Brakensiek, Huang, Potechin, and Zwick~\cite[Theorem~1.2]{BrakensiekHuangPotechinZwick2025} give a randomized SDP approximation ratio of approximately $0.9089$ in expectation for weighted MAX-NAE-3SAT and prove optimality under UGC. Even without UGC, the perfect-completeness gap with soundness $15/16+\varepsilon$ is NP-hard for unweighted instances~\cite[Theorem~10]{BennettLy2026}. Unit weights embed that hardness into the weighted problem. Since $15/16<27/28$, a deterministic polynomial-time guarantee above $27/28$ on general weighted MAX-NAE-3SAT would already imply $\mathrm P=\mathrm{NP}$. On the ordered shared-anchor family constructed in this paper, the argument of Section~\ref{sec:nae} attains $27/28$, and Theorem~\ref{thm:nae} rules out any fixed improvement unless $\mathrm P=\mathrm{NP}$.
-
-\paragraph{Empirical results and related families.} Sonobe~\cite[Sections~3 and~4.2, Table~4]{Sonobe2026} reports at least $99.869\%$ of certified optimum on a collection of MAXCUT benchmarks derived from community-structured NAE-3SAT instances, retaining instances for which Kissat found a satisfying assignment. The reported percentage is for the derived benchmark objective. In Vega's related construction~\cite{Vega2026XOROR}, the factor $0.977$ is an approximation guarantee on the MAX-XOROR image obtained from a MAX-NAE-3SAT algorithm by adding a baseline to the objective. These results concern different input families and objectives from the worst-case guarantees in Theorem~\ref{thm:nae}.
-
-\paragraph{Weighted MIN-2SAT.} The $k$-MINSAT approximation of Arif et al.~\cite{ArifEtAl2022} gives $2(1-2^{-k})$, which is $3/2$ for $k=2$. The same half-integral LP argument applies to nonnegative clause weights. To see this, minimise the weighted sum of variables bounding the fractional truth value of each literal in its clause. Rounding each fractional variable to $0$, $1/2$, or $1$ using a shared pair of symmetric thresholds preserves the expected fractional maximum in each clause, because the map is monotone and commutes with complementation. Some such threshold choice therefore gives a half-integral optimum. Independently rounding the remaining half-valued variables satisfies each half-valued binary clause with probability at most $3/4$. Clauses with LP value zero remain false, and clauses with LP value one have cost at most their weight. Conditional expectations derandomise the final step. On cyclic images, the general $0.9089$ NAE guarantee instead gives about $1.04555$ in expectation by Section~\ref{sec:min2sat}. The perfect-completeness NAE gap above transfers to NP-hardness below $33/32$ for general cyclic images, since the YES minimum is $2Q$ and the NO minimum is at least $(33/16-\varepsilon)Q$. The narrower families constructed from monotone MAX-3SAT have the separate thresholds $69/68$ and $85/84$.
-
-Brakensiek, Huang, and Zwick~\cite[Section~5]{BrakensiekHuangZwick2024} give a ratio $\alpha^\star\approx0.94615981$ for weighted MAX-HORN-2SAT and matching hardness under the Unique Games Conjecture. Complementing all variables translates their convention to standard Horn while preserving every clause weight. For monotone MAX-2SAT, the general MAX-2SAT algorithm gives $\beta^\star\approx0.94016567$, optimal under the Unique Games Conjecture even when the only binary clauses are $x\lor y$ and $\neg x\lor\neg y$~\cite[Section~1.1]{BrakensiekHuangZwick2024}. For the improved monotone reduction, a target assignment with ratio $\rho$ restricts to a source assignment of satisfied weight $S$ with
+\begin{proposition}\label{prop:rounding}
+Let $v$ be any family of unit vectors and let $a(u)=1$ exactly when $g\cdot v_u\ge 0$, for a standard Gaussian vector $g$. Then
 \[
-               S\ \ge\ \rho\,\OPT(F)-\frac72(1-\rho)M .
+\E[\sat(a)]\le\rho^\ast\,\Phi(v),\qquad
+\rho^\ast=\max_{0\le\theta\le\pi}\frac{2\,(2\pi-\theta)}{\pi\,(3+\cos\theta)}.
 \]
-For satisfiable $F$, this is $((9/2)\rho-7/2)M$, approximately $0.730745515M$ at the MAX-2SAT ratio. For the unrestricted construction Theorem~\ref{thm-main} gives $S\ge\rho\OPT(F)-(5/2)(1-\rho)M$, or $((7/2)\rho-5/2)M$ on satisfiable instances, approximately $0.790579845M$ at the same ratio. If the target ratio holds in expectation, both bounds hold in expectation. The known ratio remains below $27/28$ and $35/36$.
+The numerical value is $\rho^\ast=1.09541\ldots$, attained at $\theta=2.52143\ldots$; in particular $\rho^\ast<1.1037$.
+\end{proposition}
+\begin{proof}
+By Lemmas~\ref{lem:score} and~\ref{lem:hyperplane}, an edge whose vectors form the angle $\theta$ contributes $1+(1-\theta/\pi)=(2\pi-\theta)/\pi$ to $\E[\sat(a)]$ and $(3+\cos\theta)/2$ to $\Phi(v)$. The ratio of the two is at most $\rho^\ast$ for every edge, and the claim follows by linearity of expectation.
+\end{proof}
 
-\section{Lean formalization}
-The standalone \texttt{Challenge.lean} defines the clause lists and states the compared results. The statement \texttt{Abrazo.thm\_main} proves the weighted optimum identity of Theorem~\ref{thm-main}. The statement \texttt{Abrazo.monotone\_optimum} proves the clause type and optimum identity of Theorem~\ref{thm-monotone}. Both represent a weight-$W$ clause by two copies of weight $W/2$. The shared-anchor Lean statements establish clause truth preservation, weighted score preservation, and the two optimum identities of Theorem~\ref{thm:nae}. The cyclic MIN-2SAT statements formalize the score and optimum identities and ratio inequalities of Section~\ref{sec:min2sat}. The ordered-instance recovery algorithms, polynomial running time, and complexity consequences are given in the manuscript.
+\section{The algorithm}\label{sec:algorithm}
+The constants of version 0.3.3 are $T=100$ rounding trials, at most $L=500$ sweeps of the relaxation solver with tolerance $10^{-7}$, and a fixed seed of the pseudo-random generator.
 
-\section*{Acknowledgments}
-The author thanks Royce Ortiz for support that made access to AI tools possible. OpenAI Codex assisted with the Horn construction, Lean formalization and manuscript revision.
+\medskip\noindent\textbf{Algorithm Varela.} Input: a graph $G$ without isolated vertices and self-loops. Output: a vertex cover $C$.
+\begin{enumerate}
+\item \emph{Instance.} Form $\varphi(G)$ of Definition~\ref{def:instance}.
+\item \emph{Relaxation.} Let $k=\min\{n,\lceil\sqrt{2n}\rceil+1\}$. Start from random unit vectors $v_u\in\mathbb{R}^k$ and repeat the sweep
+\[
+v_u\leftarrow-\frac{\sum_{w\in N(u)}v_w}{\bigl|\sum_{w\in N(u)}v_w\bigr|}
+\]
+for each $u\in V$ in order, when the sum is non-zero, until the decrease of $\sum_{(u,v)\in E}v_u\cdot v_v$ in a sweep is at most $10^{-7}\max\{1,m\}$, or $L$ sweeps have been made. This is coordinate descent on the low-rank form~\cite{BurerMonteiro2003} of the relaxation of Proposition~\ref{prop:relaxation}.
+\item \emph{Rounding.} Draw $T$ standard Gaussian vectors $g_1,\dots,g_T\in\mathbb{R}^k$, let $a_t(u)=1$ exactly when $g_t\cdot v_u\ge0$, and keep the assignment $a$ with the smallest $\sat(a_t)$.
+\item \emph{Selection.} Let $S_1=\{u : a(u)=1\}$ and $S_2=V\setminus S_1$; by Lemma~\ref{lem:score} both assignments satisfy the same number of clauses.
+\item \emph{Repair.} For $i\in\{1,2\}$ let $H_i=G[V\setminus S_i]$, the graph of the uncovered edges. For each connected component $K$ of $H_i$ with at least one edge:
+  \begin{enumerate}
+  \item if $K$ is bipartite, take a minimum vertex cover of $K$ from a maximum matching (Hopcroft--Karp~\cite{HopcroftKarp1973} and K\H{o}nig's theorem);
+  \item otherwise compute, from a minimum vertex cover of the bipartite double cover of $K$, an optimal half-integral solution of the vertex cover linear program~\cite{NemhauserTrotter1975}; take the vertices of value $1$, discard those of value $0$, and for each connected component $K'$ of the subgraph induced by the vertices of value $1/2$ take a minimum vertex cover when $K'$ is bipartite and otherwise the smaller of the maximum-degree greedy cover and the set of endpoints of a maximal matching.
+  \end{enumerate}
+  Let $R_i$ be the union of the sets taken.
+\item \emph{Pruning.} For $i\in\{1,2\}$ let $C_i$ be obtained from $S_i\cup R_i$ by visiting its vertices once, in increasing degree order, and removing a vertex when all its neighbours are in the current set.
+\item Return the smaller of $C_1$ and $C_2$.
+\end{enumerate}
+
+\section{Correctness and approximation ratio}\label{sec:ratio}
+\begin{lemma}\label{lem:repair}
+If $R$ is a vertex cover of $G[V\setminus S]$, then $S\cup R$ is a vertex cover of $G$.
+\end{lemma}
+\begin{proof}
+An edge with an endpoint in $S$ is covered by $S$; any other edge is an edge of $G[V\setminus S]$ and is covered by $R$.
+\end{proof}
+
+\begin{lemma}\label{lem:prune}
+Let $C_0$ be a vertex cover of $G$ and let $C$ be obtained from $C_0$ by one pruning pass that visits every vertex of $C_0$. Then $C\subseteq C_0$, $C$ is a vertex cover, and every vertex of $C$ has a neighbour outside $C$.
+\end{lemma}
+\begin{proof}
+The current set only shrinks. Removing a vertex $v$ whose neighbours are all in the current set keeps every edge at $v$ covered by its other endpoint, and the other edges are unaffected, so the set stays a vertex cover. A vertex $v$ that is kept when visited has, at that moment, a neighbour outside the current set, and this neighbour is outside the final set $C$.
+\end{proof}
+
+\begin{lemma}\label{lem:minimal}
+Let $C$ be a vertex cover of $G$ in which every vertex has a neighbour outside $C$, and let $D$ be any vertex cover of $G$. Then $|C|\le\Delta\,|D|$.
+\end{lemma}
+\begin{proof}
+Let $v\in C\setminus D$ and let $w\notin C$ be a neighbour of $v$. The edge $(v,w)$ is covered by $D$ and $v\notin D$, so $w\in D\setminus C$. Hence $C\setminus D$ is contained in the union of the neighbourhoods of the vertices of $D\setminus C$, and $|C\setminus D|\le\Delta\,|D\setminus C|$. Every vertex of $C$ has a neighbour, so $\Delta\ge1$ when $C\cap D\neq\emptyset$ and $|C\cap D|\le\Delta\,|C\cap D|$. Adding the two inequalities gives $|C|\le\Delta\,(|D\setminus C|+|D\cap C|)=\Delta\,|D|$.
+\end{proof}
+
+\begin{lemma}\label{lem:repairsize}
+In step~5, $R_i$ is a vertex cover of $H_i$ with $|R_i|\le2\,\tau(H_i)$, and $|R_i\cap K|=\tau(K)$ for every bipartite component $K$ of $H_i$.
+\end{lemma}
+\begin{proof}
+For a bipartite component the set taken is a minimum vertex cover by K\H{o}nig's theorem. Let $K$ be a non-bipartite component, and let $P_1$, $P_{1/2}$, $P_0$ be the vertices of value $1$, $1/2$, $0$. By the theorem of Nemhauser and Trotter~\cite{NemhauserTrotter1975}, $\tau(K)=|P_1|+\tau(K[P_{1/2}])$, every edge with an endpoint in $P_0$ has its other endpoint in $P_1$, and so $P_1$ together with a vertex cover of $K[P_{1/2}]$ is a vertex cover of $K$. On each component $K'$ of $K[P_{1/2}]$ the set taken is a vertex cover of size at most $2\,\tau(K')$: it is either a minimum vertex cover, or no larger than the set of endpoints of a maximal matching $M$, and $2|M|\le2\,\tau(K')$. Summing, the set taken on $K$ has size at most $|P_1|+2\,\tau(K[P_{1/2}])\le2\,\tau(K)$.
+\end{proof}
+
+\begin{theorem}\label{thm-main}
+Let $G$ be a graph without isolated vertices, with maximum degree $\Delta$. The output $C$ of Algorithm Varela satisfies:
+\begin{enumerate}
+\item $C$ is a vertex cover of $G$, every vertex of $C$ has a neighbour outside $C$, and $V\setminus C$ is a maximal independent set of $G$;
+\item $|C|\le\Delta\cdot\tau(G)$;
+\item $|C|\le\min_{i\in\{1,2\}}\bigl(|S_i|+2\,\tau(G[V\setminus S_i])\bigr)$, and $|C|\le|S_i|+\tau(G[V\setminus S_i])$ whenever $G[V\setminus S_i]$ is bipartite.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Lemmas~\ref{lem:repairsize} and~\ref{lem:repair}, $S_i\cup R_i$ is a vertex cover. The pruning pass visits every vertex of $S_i\cup R_i$, so by Lemma~\ref{lem:prune} each $C_i$ is a vertex cover contained in $S_i\cup R_i$ in which every vertex has a neighbour outside $C_i$. The complement of a vertex cover is an independent set, and a vertex of $C_i$ cannot be added to it because it has a neighbour there; this proves~(1). Statement~(2) is Lemma~\ref{lem:minimal} applied to a minimum vertex cover $D$. Statement~(3) follows from $|C|\le|C_i|\le|S_i|+|R_i|$ and Lemma~\ref{lem:repairsize}.
+\end{proof}
+
+\begin{proposition}\label{prop:tight}
+For every $\Delta\ge1$ the star $K_{1,\Delta}$ has a vertex cover $C$ in which every vertex has a neighbour outside $C$ and $|C|=\Delta\cdot\tau(K_{1,\Delta})$. Hence the bound of Lemma~\ref{lem:minimal} cannot be lowered for covers with this property.
+\end{proposition}
+\begin{proof}
+The set $C$ of the $\Delta$ leaves covers every edge, each leaf has the centre as a neighbour outside $C$, and $\tau(K_{1,\Delta})=1$.
+\end{proof}
+
+\begin{remark}\label{rem:minsat}
+By Proposition~\ref{prop:rounding}, for the vectors $v$ computed in step~2 each of the $T$ assignments of step~3 satisfies $\E[\sat(a_t)]\le\rho^\ast\,\Phi(v)$, and the retained assignment satisfies $\sat(a)\le\sat(a_t)$ for every $t$. By Lemma~\ref{lem:score}, the number of uncovered edges of the two selections satisfies $|E(H_1)|+|E(H_2)|=\sat(a)-m$.
+\end{remark}
+
+\section{Running time}\label{sec:time}
+\begin{theorem}\label{thm:time}
+With the constants $T$ and $L$ of version 0.3.3, Algorithm Varela runs in $O(m\sqrt{n})$ arithmetic operations and $O(n\sqrt{n}+m)$ space.
+\end{theorem}
+\begin{proof}
+The vectors have dimension $k=O(\sqrt{n})$ and occupy $O(nk)$ space. One sweep of step~2 adds, for each vertex $u$, the $\deg(u)$ vectors of its neighbours, so it costs $O((n+m)k)$ operations; at most $L$ sweeps are made, and $n\le2m$, which gives $O(m\sqrt{n})$. Step~3 computes $T$ times $n$ inner products of dimension $k$ and counts the edges with equal values, for $O(T(nk+m))=O(n\sqrt{n}+m)$ operations. In step~5, the connected components and the bipartiteness tests take $O(n+m)$; the Hopcroft--Karp algorithm takes $O(m'\sqrt{n'})$ on a graph with $n'$ vertices and $m'$ edges~\cite{HopcroftKarp1973}, and it is applied to vertex-disjoint components, to their double covers with $2n'$ vertices and $2m'$ edges, and to vertex-disjoint parts of the components, for $O(m\sqrt{n})$ in total; extracting the covers from the matchings is linear; the maximum-degree greedy cover with a heap takes $O(m\log n)$ and the maximal matching $O(n+m)$. Step~6 sorts the vertices in $O(n\log n)$ and inspects each adjacency list once. The sum is $O(m\sqrt{n})$.
+\end{proof}
+
+\section{Computed data}\label{sec:data}
+The data of this section were produced by the scripts of the \texttt{car} folder of the package repository~\cite{Varela2026} (medium profile, per-instance time limit $120$\,s, total elapsed time $262.1$\,s) with Python~3.12.3 and NetworkX~3.7 on Windows~11. Every reported cover was verified to be a vertex cover.
+
+Table~\ref{tab:small} gives the exact ratio $|C|/\tau(G)$ on $298$ small instances with known optimum. Table~\ref{tab:large} gives, for graphs with up to $200$ vertices, the certified upper bound $|C|/\mathrm{LB}$ with $\mathrm{LB}\le\tau(G)$ the best of a bipartite maximum matching (exact), a maximal matching, a Karp--Sipser matching, a clique packing and a spectral bound. On the double star with a bridge with $n=102$ and $m=101$ the lower bound is exact, $\tau(G)=2$, $\Delta=51$ and $|C|=51$. Table~\ref{tab:scaling} gives the least-squares slope of $\log(\text{seconds})$ against $\log(n+m)$ and the microseconds per unit of $n+m$ at the smallest and largest size. Table~\ref{tab:other} gives the totals of the remaining studies.
+
+\begin{table}[ht]
+\centering\small
+\caption{Exact ratios on small instances.}\label{tab:small}
+\begin{tabular}{lrrr}
+\toprule
+Group & Instances & Mean ratio & Max ratio \\
+\midrule
+Bipartite hill-climb & 12 & 1.1319 & 1.5000 \\
+Bipartite obstruction & 1 & 1.0000 & 1.0000 \\
+Graph atlas $n\le7$ & 202 & 1.0066 & 1.5000 \\
+Grids, bipartite & 16 & 1.0000 & 1.0000 \\
+Random bipartite & 25 & 1.0080 & 1.2000 \\
+Random general, $n\le12$ & 30 & 1.0122 & 1.2000 \\
+Relabel / order stress & 12 & 1.0000 & 1.0000 \\
+\midrule
+All & 298 & 1.0117 & 1.5000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Certified upper bounds on the ratio, graphs with up to $200$ vertices.}\label{tab:large}
+\begin{tabular}{lrrrr}
+\toprule
+Group & Instances & Max bound & Mean bound & Max $n$ \\
+\midrule
+Barab\'asi--Albert & 3 & 1.1753 & 1.1561 & 200 \\
+Complete bipartite & 2 & 1.0000 & 1.0000 & 100 \\
+Crown graph & 2 & 1.0000 & 1.0000 & 100 \\
+Double star with a bridge & 2 & 25.5000 & 19.2500 & 102 \\
+Random 12-regular & 3 & 1.1742 & 1.1716 & 200 \\
+Random 3-regular & 3 & 1.0962 & 1.0856 & 200 \\
+Random 6-regular & 3 & 1.1624 & 1.1383 & 200 \\
+Erd\H{o}s--R\'enyi, avg.\ degree 4 & 3 & 1.2083 & 1.1662 & 200 \\
+Watts--Strogatz & 3 & 1.0896 & 1.0658 & 200 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Running time against $n+m$; three sizes per family.}\label{tab:scaling}
+\begin{tabular}{lrrrr}
+\toprule
+Family & Max $n$ & Slope & $R^2$ & $\mu$s/$(n+m)$ \\
+\midrule
+Random 3-regular & 200 & 1.790 & 0.994 & 199.9 / 597.2 \\
+Random 6-regular & 200 & 1.722 & 0.997 & 106.7 / 290.5 \\
+Random 12-regular & 200 & 1.756 & 0.996 & 83.0 / 236.6 \\
+Erd\H{o}s--R\'enyi, avg.\ degree 4 & 196 & 1.174 & 0.951 & 338.9 / 420.8 \\
+Erd\H{o}s--R\'enyi, avg.\ degree 16 & 200 & 1.643 & 0.994 & 81.0 / 189.9 \\
+Barab\'asi--Albert, 3 edges/vertex & 200 & 1.244 & 1.000 & 159.6 / 225.7 \\
+Watts--Strogatz, $k=6$, $p=0.1$ & 200 & 0.983 & 0.987 & 292.9 / 286.1 \\
+2D grid & 196 & 1.775 & 1.000 & 122.0 / 371.9 \\
+Random tree & 200 & 1.529 & 1.000 & 515.2 / 1077.1 \\
+Random bipartite, avg.\ degree 6 & 200 & 1.022 & 1.000 & 26.8 / 27.6 \\
+Triangle-free process, avg.\ degree 4 & 195 & 1.962 & 0.929 & 67.8 / 256.2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Totals of the remaining studies. ``Exact'' counts the instances with known $\tau(G)$, ``Optimal'' those with $|C|=\tau(G)$; the last column is the largest exact ratio.}\label{tab:other}
+\begin{tabular}{lrrrr}
+\toprule
+Study & Instances & Exact & Optimal & Max exact ratio \\
+\midrule
+Bipartite families & 25 & 25 & 23 & 1.0435 \\
+Triangle-free families & 195 & 171 & 117 & 2.0000 \\
+Mechanism study & 60 & 30 & 18 & 1.1724 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Lean formalization}\label{sec:lean}
+{\sloppy The repository contains a Lean~4 formalization, with Mathlib, in the Challenge/Solution structure. The formalized statements are Lemma~\ref{lem:score} (\texttt{Abrazo.minsat\_score}), Lemma~\ref{lem:repair} (\texttt{Abrazo.repair\_cover}), the independence of the complement of a vertex cover (\texttt{Abrazo.cover\_compl\_independent}), Lemma~\ref{lem:prune} (\texttt{Abrazo.prune\_minimal}), Lemma~\ref{lem:minimal} (\texttt{Abrazo.minimal\_cover\_ratio}), and statements~(1) and~(2) of Theorem~\ref{thm-main} for an arbitrary selected set $S$, an arbitrary repair set $R$ covering the edges with both endpoints outside $S$, and one pruning pass over a list containing every vertex (\texttt{Abrazo.thm\_main}). Proposition~\ref{prop:relaxation}, Proposition~\ref{prop:rounding}, Lemma~\ref{lem:repairsize}, statement~(3) of Theorem~\ref{thm-main}, Proposition~\ref{prop:tight} and Theorem~\ref{thm:time} are not formalized.\par}
 
 \bibliographystyle{plainurl}
 \bibliography{biblio}
