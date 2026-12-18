@@ -2,12 +2,11 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Abrazo.minsat_score",
-    "Abrazo.repair_cover",
     "Abrazo.cover_compl_independent",
-    "Abrazo.prune_minimal",
+    "Abrazo.prune_subset",
+    "Abrazo.prune_cover",
     "Abrazo.minimal_cover_ratio",
-    "Abrazo.thm_main"
+    "Abrazo.varela_cover_ratio"
   ],
   "definition_names": [],
   "permitted_axioms": [

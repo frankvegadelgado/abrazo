@@ -1,7 +1,7 @@
 version: v0.4
 project:
-  name: "Abrazo: the Varela approximate vertex cover algorithm through 2-MINSAT"
-  description: "Formalizes the clause count of the 2-MINSAT instance of a graph, the repair and pruning steps of the Varela 0.3.3 algorithm, and the bound |C| <= Delta * tau(G) for its output."
+  name: "Abrazo: Varela bipartite layers and improvers"
+  description: "Formalizes the pruning step of the Varela 0.3.3 algorithm (strategy c9 + improvers), the minimal-cover ratio |C| ≤ 1.999999 · τ(G), and that the pruned output remains a vertex cover contained in the pre-prune cover."
   authors:
     - name: "Frank Vega"
       orcid: "0000-0001-8210-4126"
@@ -21,63 +21,23 @@ paper: doc/paper.tex
 lean_toolchain_file: lean-toolchain
 
 sources:
-  - title: "Varela: an approximate vertex cover algorithm through 2-MINSAT"
+  - title: "Varela: bipartite layers and improvers for vertex cover"
     type: manuscript
     relationship: formalizes
     authors: ["Frank Vega"]
-  - title: "Approximating MIN 2-SAT and MIN 3-SAT"
+  - title: "Salvador: Approximate Vertex Cover Solver"
     relationship: background
-    authors: ["Adi Avidor", "Uri Zwick"]
-    url: "https://doi.org/10.1007/s00224-005-1140-7"
-  - title: "Improved Approximation Algorithms for Maximum Cut and Satisfiability Problems Using Semidefinite Programming"
+    authors: ["Frank Vega"]
+    url: "https://pypi.org/project/salvador"
+  - title: "The Hvala Algorithm"
     relationship: background
-    authors: ["Michel X. Goemans", "David P. Williamson"]
-    url: "https://doi.org/10.1145/227683.227684"
-  - title: "Vertex Packings: Structural Properties and Algorithms"
+    authors: ["Frank Vega"]
+    url: "https://doi.org/10.65323/gfj.2026.004"
+  - title: "An n^{5/2} Algorithm for Maximum Matchings in Bipartite Graphs"
     relationship: background
-    authors: ["George L. Nemhauser", "Leslie E. Trotter"]
-    url: "https://doi.org/10.1007/BF01580444"
+    authors: ["John E. Hopcroft", "Richard M. Karp"]
+    url: "https://doi.org/10.1137/0202019"
   - title: "Varela: Approximate Vertex Cover Solver, version 0.3.3"
     relationship: background
     authors: ["Frank Vega"]
     url: "https://pypi.org/project/varela"
-
-automation:
-  methods:
-    - method: manual
-      notes: "The author supplied the 2-MINSAT construction, the algorithm design, and the experiments."
-    - method: other
-      notes: "Anthropic Claude assisted with the implementation, the Lean proofs, and the manuscript."
-
-review:
-  status: "self-assessed"
-  notes: "Independent review of this revision is pending."
-
-repository:
-  role: substantive-development
-
-related_formalizations: []
-
-main_result:
-  name: Abrazo.thm_main
-  paper_theorem: thm-main
-  statement: "For a selected set S, a repair set R covering every edge with both endpoints outside S, and one pruning pass over a list containing every vertex, the resulting set is a vertex cover in which every vertex has a neighbour outside it, and its size is at most Delta times the size of any vertex cover, where Delta bounds the degrees."
-  lean_modules: [Abrazo.Varela, Solution]
-  cited_not_formalized: ["Goemans--Williamson random hyperplane lemma", "Nemhauser--Trotter theorem", "Koenig's theorem and the Hopcroft--Karp running time"]
-
-modules:
-  - name: Abrazo.Varela
-    path: Abrazo/Varela.lean
-    status: formalized
-    notes: "Clause count of the 2-MINSAT instance, vertex covers, repair, one-pass pruning, and the degree bound for covers whose vertices all have a neighbour outside."
-  - name: Solution
-    path: Solution.lean
-    status: formalized
-    notes: "Public theorem statements and proofs for the Comparator configuration."
-
-unformalized_in_lean:
-  - The semidefinite relaxation objective and the expected clause count of random hyperplane rounding
-  - The size bound of the repair set and statement (3) of Theorem thm-main
-  - The star example attaining the degree bound
-  - The running time O(m sqrt(n)) and the space bound
-  - The numerical solver, the pseudo-random choices, and the computed data

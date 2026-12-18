@@ -9,6 +9,7 @@ rev = "v4.35.0-rc2"
 
 [[lean_lib]]
 name = "Abrazo"
+roots = ["Abrazo", "Abrazo.Predictions"]
 
 [[lean_lib]]
 name = "Challenge"

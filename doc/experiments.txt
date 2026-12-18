@@ -1,0 +1,1277 @@
+PS D:\Work\NP\varela> python .\car\run_all.py
+
+=== ratio: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_ratio.py --quick --max-n 200 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+{
+  "part": "A (small, exact ratio)",
+  "instances": 298,
+  "max_ratio": 1.0,
+  "all_valid": true,
+  "worst_instance": "bipartite_obstruction"
+}
+  [ratio] crown_25: n=50 m=600 ...
+  [ratio] crown_25: cover=25 LB=25 (bipartite-maximum-matching (exact tau)) ratio<=1.0000 [0.0s]
+  [ratio] complete_bipartite_25: n=50 m=625 ...
+  [ratio] complete_bipartite_25: cover=25 LB=25 (bipartite-maximum-matching (exact tau)) ratio<=1.0000 [0.0s]
+  [ratio] crown_50: n=100 m=2,450 ...
+  [ratio] crown_50: cover=50 LB=50 (bipartite-maximum-matching (exact tau)) ratio<=1.0000 [0.1s]
+  [ratio] complete_bipartite_50: n=100 m=2,500 ...
+  [ratio] complete_bipartite_50: cover=50 LB=50 (bipartite-maximum-matching (exact tau)) ratio<=1.0000 [0.1s]
+  [ratio] double_star_25: n=52 m=51 ...
+  [ratio] double_star_25: cover=2 LB=2 (bipartite-maximum-matching (exact tau)) ratio<=1.0000 [0.0s]
+  [ratio] double_star_50: n=102 m=101 ...
+  [ratio] double_star_50: cover=2 LB=2 (bipartite-maximum-matching (exact tau)) ratio<=1.0000 [0.0s]
+  [ratio] regular_n50_d3: n=50 m=75 ...
+  [ratio] regular_n50_d3: cover=29 LB=27 (spectral_laplacian_hoffman) ratio<=1.0741 [0.0s]
+  [ratio] regular_n50_d6: n=50 m=150 ...
+  [ratio] regular_n50_d6: cover=33 LB=30 (spectral_laplacian_hoffman) ratio<=1.1000 [0.0s]
+  [ratio] regular_n50_d12: n=50 m=300 ...
+  [ratio] regular_n50_d12: cover=39 LB=35 (spectral_laplacian_hoffman) ratio<=1.1143 [0.0s]
+  [ratio] regular_n100_d3: n=100 m=150 ...
+  [ratio] regular_n100_d3: cover=56 LB=52 (spectral_laplacian_hoffman) ratio<=1.0769 [0.0s]
+  [ratio] regular_n100_d6: n=100 m=300 ...
+  [ratio] regular_n100_d6: cover=67 LB=59 (spectral_laplacian_hoffman) ratio<=1.1356 [0.0s]
+  [ratio] regular_n100_d12: n=100 m=600 ...
+  [ratio] regular_n100_d12: cover=76 LB=65 (spectral_laplacian_hoffman) ratio<=1.1692 [0.0s]
+  [ratio] regular_n200_d3: n=200 m=300 ...
+  [ratio] regular_n200_d3: cover=111 LB=104 (spectral_laplacian_hoffman) ratio<=1.0673 [0.0s]
+  [ratio] regular_n200_d6: n=200 m=600 ...
+  [ratio] regular_n200_d6: cover=134 LB=117 (spectral_laplacian_hoffman) ratio<=1.1453 [0.1s]
+  [ratio] regular_n200_d12: n=200 m=1,200 ...
+  [ratio] regular_n200_d12: cover=152 LB=132 (spectral_laplacian_hoffman) ratio<=1.1515 [0.1s]
+  [ratio] barabasi_albert_n50: n=50 m=141 ...
+  [ratio] barabasi_albert_n50: cover=27 LB=25 (karp_sipser_matching) ratio<=1.0800 [0.0s]
+  [ratio] barabasi_albert_n100: n=100 m=291 ...
+  [ratio] barabasi_albert_n100: cover=56 LB=52 (clique_packing) ratio<=1.0769 [0.0s]
+  [ratio] barabasi_albert_n200: n=200 m=591 ...
+  [ratio] barabasi_albert_n200: cover=100 LB=97 (karp_sipser_matching) ratio<=1.0309 [0.1s]
+  [ratio] gnp_n50: n=50 m=104 ...
+  [ratio] gnp_n50: cover=27 LB=24 (karp_sipser_matching) ratio<=1.1250 [0.0s]
+  [ratio] gnp_n100: n=100 m=197 ...
+  [ratio] gnp_n100: cover=50 LB=48 (karp_sipser_matching) ratio<=1.0417 [0.0s]
+  [ratio] gnp_n200: n=200 m=399 ...
+  [ratio] gnp_n200: cover=102 LB=97 (karp_sipser_matching) ratio<=1.0515 [0.0s]
+  [ratio] ws_n50: n=50 m=150 ...
+  [ratio] ws_n50: cover=36 LB=35 (clique_packing) ratio<=1.0286 [0.0s]
+  [ratio] ws_n100: n=100 m=300 ...
+  [ratio] ws_n100: cover=71 LB=67 (clique_packing) ratio<=1.0597 [0.0s]
+  [ratio] ws_n200: n=200 m=600 ...
+  [ratio] ws_n200: cover=142 LB=138 (clique_packing) ratio<=1.0290 [0.1s]
+{
+  "part": "B (large adversarial graphs)",
+  "max_n_requested": 200,
+  "instances": 24,
+  "skipped_instances": [],
+  "overall_max_ratio_upper_bound": 1.1692307692307693,
+  "overall_worst_instance": "regular_n100_d12",
+  "overall_max_ratio_upper_bound_legacy": 1.625,
+  "overall_all_valid": true
+}
+=== ratio: ok in 8.5 s
+
+=== scaling: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_scaling.py --quick --min-n 50 --max-n 200 --reps 1 --no-breakdown --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [scaling] Random 3-regular                         n=       50 m=        75 t=    0.01s   86.34 us/elem  build=0.00s
+  [scaling] Random 3-regular                         n=      100 m=       150 t=    0.02s   78.87 us/elem  build=0.00s
+  [scaling] Random 3-regular                         n=      200 m=       300 t=    0.04s   80.10 us/elem  build=0.00s
+  [scaling] Random 6-regular                         n=       50 m=       150 t=    0.01s   50.74 us/elem  build=0.00s
+  [scaling] Random 6-regular                         n=      100 m=       300 t=    0.03s   70.90 us/elem  build=0.00s
+  [scaling] Random 6-regular                         n=      200 m=       600 t=    0.05s   65.92 us/elem  build=0.00s
+  [scaling] Random 12-regular                        n=       50 m=       300 t=    0.01s   41.64 us/elem  build=0.00s
+  [scaling] Random 12-regular                        n=      100 m=       600 t=    0.04s   53.07 us/elem  build=0.00s
+  [scaling] Random 12-regular                        n=      200 m=     1,200 t=    0.08s   55.08 us/elem  build=0.00s
+  [scaling] Sparse Erdos-Renyi, avg degree 4         n=       48 m=       103 t=    0.01s   74.02 us/elem  build=0.00s
+  [scaling] Sparse Erdos-Renyi, avg degree 4         n=       98 m=       181 t=    0.02s   56.66 us/elem  build=0.00s
+  [scaling] Sparse Erdos-Renyi, avg degree 4         n=      196 m=       379 t=    0.04s   73.26 us/elem  build=0.00s
+  [scaling] Erdos-Renyi, avg degree 16               n=       50 m=       424 t=    0.02s   39.24 us/elem  build=0.00s
+  [scaling] Erdos-Renyi, avg degree 16               n=      100 m=       798 t=    0.04s   48.06 us/elem  build=0.00s
+  [scaling] Erdos-Renyi, avg degree 16               n=      200 m=     1,573 t=    0.09s   49.36 us/elem  build=0.00s
+  [scaling] Barabasi-Albert, m = 3                   n=       50 m=       141 t=    0.01s   59.30 us/elem  build=0.00s
+  [scaling] Barabasi-Albert, m = 3                   n=      100 m=       291 t=    0.03s   73.76 us/elem  build=0.00s
+  [scaling] Barabasi-Albert, m = 3                   n=      200 m=       591 t=    0.06s   72.13 us/elem  build=0.00s
+  [scaling] Watts-Strogatz, k = 6, p = 0.1           n=       50 m=       150 t=    0.01s   56.08 us/elem  build=0.00s
+  [scaling] Watts-Strogatz, k = 6, p = 0.1           n=      100 m=       300 t=    0.03s   63.77 us/elem  build=0.00s
+  [scaling] Watts-Strogatz, k = 6, p = 0.1           n=      200 m=       600 t=    0.05s   65.91 us/elem  build=0.00s
+  [scaling] 2D grid                                  n=       49 m=        84 t=    0.01s   82.73 us/elem  build=0.00s
+  [scaling] 2D grid                                  n=      100 m=       180 t=    0.02s   59.56 us/elem  build=0.00s
+  [scaling] 2D grid                                  n=      196 m=       364 t=    0.04s   73.04 us/elem  build=0.00s
+  [scaling] Random tree                              n=       50 m=        49 t=    0.01s  140.71 us/elem  build=0.00s
+  [scaling] Random tree                              n=      100 m=        99 t=    0.01s   71.82 us/elem  build=0.00s
+  [scaling] Random tree                              n=      200 m=       199 t=    0.03s   86.00 us/elem  build=0.00s
+  [scaling] Random bipartite, avg degree 6           n=       50 m=       150 t=    0.01s   44.24 us/elem  build=0.00s
+  [scaling] Random bipartite, avg degree 6           n=      100 m=       300 t=    0.02s   43.94 us/elem  build=0.00s
+  [scaling] Random bipartite, avg degree 6           n=      200 m=       600 t=    0.04s   53.55 us/elem  build=0.02s
+  [scaling] Random triangle-free process, avg degree n=       49 m=       100 t=    0.01s   80.65 us/elem  build=0.00s
+  [scaling] Random triangle-free process, avg degree n=       99 m=       200 t=    0.02s   51.71 us/elem  build=0.00s
+  [scaling] Random triangle-free process, avg degree n=      195 m=       400 t=    0.04s   67.29 us/elem  build=0.01s
+
+Scaling of find_vertex_cover (seconds vs n + m, log-log least squares)
+family                                       sizes    max n  slope     R2 slope* us/elem first us/elem last doubling ratios
+---------------------------------------------------------------------------------------------------------------------------
+Random 3-regular                                 3      200 0.946 0.998 0.946         86.34        80.10 1.83 2.03
+Random 6-regular                                 3      200 1.189 0.980 1.189         50.74        65.92 2.79 1.86
+Random 12-regular                                3      200 1.202 0.995 1.202         41.64        55.08 2.55 2.08
+Sparse Erdos-Renyi, avg degree 4                 3      196 1.003 0.952 1.003         74.02        73.26 1.41 2.66
+Erdos-Renyi, avg degree 16                       3      200 1.172 0.995 1.172         39.24        49.36 2.32 2.03
+Barabasi-Albert, m = 3                           3      200 1.138 0.993 1.138         59.30        72.13 2.55 1.98
+Watts-Strogatz, k = 6, p = 0.1                   3      200 1.116 0.999 1.116         56.08        65.91 2.27 2.07
+2D grid                                          3      196 0.909 0.948 0.909         82.73        73.04 1.52 2.45
+Random tree                                      3      200 0.646 0.770 0.646        140.71        86.00 1.03 2.40
+Random bipartite, avg degree 6                   3      200 1.138 0.994 1.138         44.24        53.55 1.99 2.44
+Random triangle-free process, avg degree 4       3      195 0.868 0.897 0.868         80.65        67.29 1.29 2.59
+slope  = exponent b in seconds ~ (n + m)^b over all sizes (1 = linear, 2 = quadratic);
+slope* = the same over the larger half of the sizes; us/elem = microseconds per (n + m).
+
+Per-step slopes (steps taking at least 1 ms at some size):
+family                                        solve   rest
+Random 3-regular                                  -      -
+Random 6-regular                                  -      -
+Random 12-regular                                 -      -
+Sparse Erdos-Renyi, avg degree 4                  -      -
+Erdos-Renyi, avg degree 16                        -      -
+Barabasi-Albert, m = 3                            -      -
+Watts-Strogatz, k = 6, p = 0.1                    -      -
+2D grid                                           -      -
+Random tree                                       -      -
+Random bipartite, avg degree 6                    -      -
+Random triangle-free process, avg degree 4        -      -
+
+Note: timings include Python overhead and cache effects, which raise the time per element slowly with size. The fit measures the instances run; it does not establish a worst-case bound.
+=== scaling: ok in 3.5 s
+
+=== strategies: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_strategies.py --quick --max-n 200 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [strategies] Bipartite obstruction (exact bipartite_obstruction        best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_0                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_1                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_2                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_3                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_4                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_5                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_6                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_7                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_8                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_9                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_10                   best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Relabel / order stress (exac relabel_11                   best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_4_3                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_4_5                  best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_3_2                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_7_6                  best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_2_7                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_4_2                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_2_2                  best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_7_2                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_6_3                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_6_6                  best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_3_4                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_4_6                  best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_6_6                  best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_2_3                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_3_5                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_5_3                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_5_7                  best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_2_4                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_2_7                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_7_6                  best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_4_3                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_2_6                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_7_6                  best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_3_5                  best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random bipartite (exact)     randbip_5_2                  best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_2x2                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_2x3                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_2x4                     best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_2x5                     best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_3x2                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_3x3                     best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_3x4                     best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_3x5                     best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_4x2                     best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_4x3                     best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_4x4                     best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_4x5                     best base=     10 by c0           final=     10 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_5x2                     best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_5x3                     best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_5x4                     best base=     10 by c0           final=     10 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Grids, bipartite (exact)     grid_5x5                     best base=     12 by c0           final=     12 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_3                      best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_5                      best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_6                      best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_7                      best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_9                      best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_10                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_11                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_12                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_13                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_14                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_15                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_16                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_17                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_18                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_20                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_21                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_22                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_23                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_24                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_25                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_26                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_27                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_28                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_29                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_30                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_31                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_32                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_33                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_34                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_35                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_36                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_37                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_38                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_39                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_40                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_41                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_42                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_43                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_44                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_45                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_46                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_47                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_48                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_49                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_50                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_51                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_52                     best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_54                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_55                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_56                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_57                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_58                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_59                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_60                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_61                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_62                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_63                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_64                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_65                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_66                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_67                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_68                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_69                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_70                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_71                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_72                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_73                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_74                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_75                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_76                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_77                     best base=      1 by c0           final=      1 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_78                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_79                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_80                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_81                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_82                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_83                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_84                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_85                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_86                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_87                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_88                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_89                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_90                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_91                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_92                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_93                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_94                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_95                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_96                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_97                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_98                     best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_99                     best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_100                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_101                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_102                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_103                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_104                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_105                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_106                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_107                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_108                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_109                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_110                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_111                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_112                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_113                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_114                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_115                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_116                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_117                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_118                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_119                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_120                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_121                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_122                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_123                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_124                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_125                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_126                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_127                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_128                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_129                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_130                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_131                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_132                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_133                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_134                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_135                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_136                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_137                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_138                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_139                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_140                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_141                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_142                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_143                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_144                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_145                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_146                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_147                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_148                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_149                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_150                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_151                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_152                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_153                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_154                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_155                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_156                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_157                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_158                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_159                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_160                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_161                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_162                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_163                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_164                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_165                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_166                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_167                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_168                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_169                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_170                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_171                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_172                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_173                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_174                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_175                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_176                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_177                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_178                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_179                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_180                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_181                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_182                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_183                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_184                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_185                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_186                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_187                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_188                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_189                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_190                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_191                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_192                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_193                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_194                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_195                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_196                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_197                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_198                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_199                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_200                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_201                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_202                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_203                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_204                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_205                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_206                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_207                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Graph atlas n<=7             atlas_208                    best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_11                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_10                   best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_8                    best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_8                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_10                   best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_7                    best base=      3 by c0           final=      3 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_7                    best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_11                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_10                   best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_11                   best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_11                   best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_8                    best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_8                    best base=      5 by c0           final=      5 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_9                    best base=      4 by c0           final=      4 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_12                   best base=      8 by c0           final=      8 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_10                   best base=      6 by c0           final=      6 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random general (exact, n<=12 randgen_10                   best base=      7 by c0           final=      7 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Crown graph K_{h,h} minus pe crown_25                     best base=     25 by c0           final=     25 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Complete bipartite (dense)   complete_bipartite_25        best base=     25 by c0           final=     25 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Crown graph K_{h,h} minus pe crown_50                     best base=     50 by c0           final=     50 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Complete bipartite (dense)   complete_bipartite_50        best base=     50 by c0           final=     50 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Double star + bridge (matchi double_star_25               best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Double star + bridge (matchi double_star_50               best base=      2 by c0           final=      2 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 3-regular (bounded-de regular_n50_d3               best base=     29 by c0           final=     29 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 6-regular (bounded-de regular_n50_d6               best base=     33 by c0           final=     33 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 12-regular (bounded-d regular_n50_d12              best base=     39 by c0           final=     39 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 3-regular (bounded-de regular_n100_d3              best base=     56 by c0           final=     56 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 6-regular (bounded-de regular_n100_d6              best base=     67 by c0           final=     67 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 12-regular (bounded-d regular_n100_d12             best base=     76 by c0           final=     76 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 3-regular (bounded-de regular_n200_d3              best base=    111 by c0           final=    111 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 6-regular (bounded-de regular_n200_d6              best base=    134 by c0           final=    134 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Random 12-regular (bounded-d regular_n200_d12             best base=    152 by c0           final=    152 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Barabasi-Albert scale-free h barabasi_albert_n50          best base=     27 by c0           final=     27 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Barabasi-Albert scale-free h barabasi_albert_n100         best base=     56 by c0           final=     56 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Barabasi-Albert scale-free h barabasi_albert_n200         best base=    100 by c0           final=    100 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Sparse Erdos-Renyi, avg degr gnp_n50                      best base=     27 by c0           final=     27 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Sparse Erdos-Renyi, avg degr gnp_n100                     best base=     50 by c0           final=     50 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Sparse Erdos-Renyi, avg degr gnp_n200                     best base=    102 by c0           final=    102 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Watts-Strogatz small-world   ws_n50                       best base=     36 by c0           final=     36 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Watts-Strogatz small-world   ws_n100                      best base=     71 by c0           final=     71 from c0 gains  c6 |C|/L=0.0000
+  [strategies] Watts-Strogatz small-world   ws_n200                      best base=    142 by c0           final=    142 from c0 gains  c6 |C|/L=0.0000
+
+Wins among the base candidates c0..c3 (ties credit every tied candidate; [sole wins] in the second line)
+family                                        inst    c0
+--------------------------------------------------------
+Barabasi-Albert scale-free hub graph             3     3
+                                                     [3]
+Bipartite obstruction (exact)                    1     1
+                                                     [1]
+Complete bipartite (dense)                       2     2
+                                                     [2]
+Crown graph K_{h,h} minus perfect matching (     2     2
+                                                     [2]
+Double star + bridge (matching-heuristic str     2     2
+                                                     [2]
+Graph atlas n<=7                               202   202
+                                                   [202]
+Grids, bipartite (exact)                        16    16
+                                                    [16]
+Random 12-regular (bounded-degree adversaria     3     3
+                                                     [3]
+Random 3-regular (bounded-degree adversarial     3     3
+                                                     [3]
+Random 6-regular (bounded-degree adversarial     3     3
+                                                     [3]
+Random bipartite (exact)                        25    25
+                                                    [25]
+Random general (exact, n<=12)                   30    30
+                                                    [30]
+Relabel / order stress (exact)                  12    12
+                                                    [12]
+Sparse Erdos-Renyi, avg degree 4                 3     3
+                                                     [3]
+Watts-Strogatz small-world                       3     3
+                                                     [3]
+ALL                                            310   310
+                                                   [310]
+
+Improvers: instances on which each one is strictly smaller than the best of the candidates before it [total vertices saved]
+family                                        inst   max|C|/L
+-------------------------------------------------------------
+Barabasi-Albert scale-free hub graph             3      0.0000
+Bipartite obstruction (exact)                    1      0.0000
+Complete bipartite (dense)                       2      0.0000
+Crown graph K_{h,h} minus perfect matching (     2      0.0000
+Double star + bridge (matching-heuristic str     2      0.0000
+Graph atlas n<=7                               202      0.0000
+Grids, bipartite (exact)                        16      0.0000
+Random 12-regular (bounded-degree adversaria     3      0.0000
+Random 3-regular (bounded-degree adversarial     3      0.0000
+Random 6-regular (bounded-degree adversarial     3      0.0000
+Random bipartite (exact)                        25      0.0000
+Random general (exact, n<=12)                   30      0.0000
+Relabel / order stress (exact)                  12      0.0000
+Sparse Erdos-Renyi, avg degree 4                 3      0.0000
+Watts-Strogatz small-world                       3      0.0000
+ALL                                            310      0.0000
+
+Source of the final cover c0 (number of instances on which the refinement of each candidate attains its size; ties credit every source)
+family                                        inst    c0
+--------------------------------------------------------
+Barabasi-Albert scale-free hub graph             3     3
+Bipartite obstruction (exact)                    1     1
+Complete bipartite (dense)                       2     2
+Crown graph K_{h,h} minus perfect matching (     2     2
+Double star + bridge (matching-heuristic str     2     2
+Graph atlas n<=7                               202   202
+Grids, bipartite (exact)                        16    16
+Random 12-regular (bounded-degree adversaria     3     3
+Random 3-regular (bounded-degree adversarial     3     3
+Random 6-regular (bounded-degree adversarial     3     3
+Random bipartite (exact)                        25    25
+Random general (exact, n<=12)                   30    30
+Relabel / order stress (exact)                  12    12
+Sparse Erdos-Renyi, avg degree 4                 3     3
+Watts-Strogatz small-world                       3     3
+ALL                                            310   310
+
+Legend: c0 = varela.algorithm.find_vertex_cover
+=== strategies: ok in 6.6 s
+
+=== regular: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_regular.py --sizes 50 100 200 --degrees 3 4 6 8 --reps 1 --exact-n 0 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+Regular graphs: 24 instances, degrees [3, 4, 6, 8], families ['general', 'bipartite'], time limit 120 s per instance
+  [regular] general_reg_n50_d3_r0          n=    50 d=  3 m=      75 LB =    26 cover=    27 ratio<=1.0385 winners=c0 [0.01s]
+  [regular] general_reg_n50_d4_r0          n=    50 d=  4 m=     100 LB =    27 cover=    30 ratio<=1.1111 winners=c0 [0.01s]
+  [regular] general_reg_n50_d6_r0          n=    50 d=  6 m=     150 LB =    31 cover=    34 ratio<=1.0968 winners=c0 [0.01s]
+  [regular] general_reg_n50_d8_r0          n=    50 d=  8 m=     200 LB =    32 cover=    36 ratio<=1.1250 winners=c0 [0.01s]
+  [regular] general_reg_n100_d3_r0         n=   100 d=  3 m=     150 LB =    52 cover=    56 ratio<=1.0769 winners=c0 [0.02s]
+  [regular] general_reg_n100_d4_r0         n=   100 d=  4 m=     200 LB =    55 cover=    61 ratio<=1.1091 winners=c0 [0.02s]
+  [regular] general_reg_n100_d6_r0         n=   100 d=  6 m=     300 LB =    59 cover=    67 ratio<=1.1356 winners=c0 [0.03s]
+  [regular] general_reg_n100_d8_r0         n=   100 d=  8 m=     400 LB =    61 cover=    70 ratio<=1.1475 winners=c0 [0.03s]
+  [regular] general_reg_n200_d3_r0         n=   200 d=  3 m=     300 LB =   104 cover=   111 ratio<=1.0673 winners=c0 [0.04s]
+  [regular] general_reg_n200_d4_r0         n=   200 d=  4 m=     400 LB =   107 cover=   119 ratio<=1.1121 winners=c0 [0.04s]
+  [regular] general_reg_n200_d6_r0         n=   200 d=  6 m=     600 LB =   116 cover=   131 ratio<=1.1293 winners=c0 [0.05s]
+  [regular] general_reg_n200_d8_r0         n=   200 d=  8 m=     800 LB =   121 cover=   140 ratio<=1.1570 winners=c0 [0.06s]
+  [regular] bipartite_reg_n50_d3_r0        n=    50 d=  3 m=      75 tau=    25 cover=    25 ratio=1.0000 winners=c0 [0.01s]
+  [regular] bipartite_reg_n50_d4_r0        n=    50 d=  4 m=     100 tau=    25 cover=    25 ratio=1.0000 winners=c0 [0.01s]
+  [regular] bipartite_reg_n50_d6_r0        n=    50 d=  6 m=     150 tau=    25 cover=    25 ratio=1.0000 winners=c0 [0.01s]
+  [regular] bipartite_reg_n50_d8_r0        n=    50 d=  8 m=     200 tau=    25 cover=    25 ratio=1.0000 winners=c0 [0.01s]
+  [regular] bipartite_reg_n100_d3_r0       n=   100 d=  3 m=     150 tau=    50 cover=    50 ratio=1.0000 winners=c0 [0.01s]
+  [regular] bipartite_reg_n100_d4_r0       n=   100 d=  4 m=     200 tau=    50 cover=    50 ratio=1.0000 winners=c0 [0.01s]
+  [regular] bipartite_reg_n100_d6_r0       n=   100 d=  6 m=     300 tau=    50 cover=    50 ratio=1.0000 winners=c0 [0.02s]
+  [regular] bipartite_reg_n100_d8_r0       n=   100 d=  8 m=     400 tau=    50 cover=    50 ratio=1.0000 winners=c0 [0.02s]
+  [regular] bipartite_reg_n200_d3_r0       n=   200 d=  3 m=     300 tau=   100 cover=   100 ratio=1.0000 winners=c0 [0.03s]
+  [regular] bipartite_reg_n200_d4_r0       n=   200 d=  4 m=     400 tau=   100 cover=   100 ratio=1.0000 winners=c0 [0.04s]
+  [regular] bipartite_reg_n200_d6_r0       n=   200 d=  6 m=     600 tau=   100 cover=   100 ratio=1.0000 winners=c0 [0.04s]
+  [regular] bipartite_reg_n200_d8_r0       n=   200 d=  8 m=     800 tau=   100 cover=   100 ratio=1.0000 winners=c0 [0.06s]
+
+Summary per family, n and degree (ratio is exact when 'exact', else |C| / certified LB)
+family          n    d   N exact mean ratio max ratio  opt   |C|/n   vs FL  winner  c7 gain c6 |C|/L  mean s
+general        50    3   1 False     1.0385    1.0385    0  0.5400  2.0180      c0      0.0   0.0000   0.011
+general        50    4   1 False     1.1111    1.1111    0  0.6000  1.9553      c0      0.0   0.0000    0.01
+general        50    6   1 False     1.0968    1.0968    0  0.6800  1.6884      c0      0.0   0.0000   0.011
+general        50    8   1 False     1.1250    1.1250    0  0.7200  1.4996      c0      0.0   0.0000   0.013
+general       100    3   1 False     1.0769    1.0769    0  0.5600  2.0927      c0      0.0   0.0000   0.019
+general       100    4   1 False     1.1091    1.1091    0  0.6100  1.9879      c0      0.0   0.0000    0.02
+general       100    6   1 False     1.1356    1.1356    0  0.6700  1.6636      c0      0.0   0.0000   0.027
+general       100    8   1 False     1.1475    1.1475    0  0.7000  1.4579      c0      0.0   0.0000   0.029
+general       200    3   1 False     1.0673    1.0673    0  0.5550  2.0741      c0      0.0   0.0000   0.036
+general       200    4   1 False     1.1121    1.1121    0  0.5950  1.9390      c0      0.0   0.0000   0.038
+general       200    6   1 False     1.1293    1.1293    0  0.6550  1.6263      c0      0.0   0.0000   0.051
+general       200    8   1 False     1.1570    1.1570    0  0.7000  1.4579      c0      0.0   0.0000   0.058
+bipartite      50    3   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.011
+bipartite      50    4   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.011
+bipartite      50    6   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.009
+bipartite      50    8   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000    0.01
+bipartite     100    3   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.015
+bipartite     100    4   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.015
+bipartite     100    6   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.019
+bipartite     100    8   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.022
+bipartite     200    3   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.034
+bipartite     200    4   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.037
+bipartite     200    6   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.044
+bipartite     200    8   1  True     1.0000    1.0000    1  0.5000              c0      0.0   0.0000   0.061
+
+24 instances in 1.5 s; skipped (time limit): 0
+=== regular: ok in 2.3 s
+
+=== bipartite: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_bipartite.py --medium --max-n 200 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [bipartite] paths                      path_50                        n=  50 m=    49 tau=  25 final=  25 ratio=1.0000 gain=  0   0.01s
+  [bipartite] even cycles                cycle_50                       n=  50 m=    50 tau=  25 final=  25 ratio=1.0000 gain=  0   0.01s
+  [bipartite] grids                      grid_7x7                       n=  49 m=    84 tau=  24 final=  24 ratio=1.0000 gain=  0   0.01s
+  [bipartite] complete bipartite         complete_bipartite_25          n=  50 m=   625 tau=  25 final=  25 ratio=1.0000 gain=  0   0.02s
+  [bipartite] crown graphs               crown_25                       n=  50 m=   600 tau=  25 final=  25 ratio=1.0000 gain=  0   0.02s
+  [bipartite] random sparse bipartite    random_sparse_50_0             n=  50 m=    75 tau=  25 final=  25 ratio=1.0000 gain=  0   0.01s
+  [bipartite] random dense bipartite     random_dense_50_0              n=  50 m=   146 tau=  25 final=  25 ratio=1.0000 gain=  0   0.01s
+  [bipartite] paths                      path_100                       n= 100 m=    99 tau=  50 final=  50 ratio=1.0000 gain=  0   0.01s
+  [bipartite] even cycles                cycle_100                      n= 100 m=   100 tau=  50 final=  50 ratio=1.0000 gain=  0   0.01s
+  [bipartite] grids                      grid_10x10                     n= 100 m=   180 tau=  50 final=  50 ratio=1.0000 gain=  0   0.02s
+  [bipartite] complete bipartite         complete_bipartite_50          n= 100 m=  2500 tau=  50 final=  50 ratio=1.0000 gain=  0   0.07s
+  [bipartite] crown graphs               crown_50                       n= 100 m=  2450 tau=  50 final=  50 ratio=1.0000 gain=  0   0.07s
+  [bipartite] random sparse bipartite    random_sparse_100_0            n=  97 m=   153 tau=  46 final=  46 ratio=1.0000 gain=  0   0.01s
+  [bipartite] random dense bipartite     random_dense_100_0             n= 100 m=   648 tau=  50 final=  50 ratio=1.0000 gain=  0   0.03s
+  [bipartite] paths                      path_200                       n= 200 m=   199 tau= 100 final= 100 ratio=1.0000 gain=  0   0.03s
+  [bipartite] even cycles                cycle_200                      n= 200 m=   200 tau= 100 final= 100 ratio=1.0000 gain=  0   0.03s
+  [bipartite] grids                      grid_14x14                     n= 196 m=   364 tau=  98 final=  98 ratio=1.0000 gain=  0   0.04s
+  [bipartite] complete bipartite         complete_bipartite_100         n= 200 m= 10000 tau= 100 final= 100 ratio=1.0000 gain=  0   0.31s
+  [bipartite] crown graphs               crown_100                      n= 200 m=  9900 tau= 100 final= 100 ratio=1.0000 gain=  0   0.31s
+  [bipartite] random sparse bipartite    random_sparse_200_0            n= 190 m=   304 tau=  94 final=  94 ratio=1.0000 gain=  0   0.03s
+  [bipartite] hypercubes                 hypercube_3                    n=   8 m=    12 tau=   4 final=   4 ratio=1.0000 gain=  0   0.01s
+  [bipartite] hypercubes                 hypercube_4                    n=  16 m=    32 tau=   8 final=   8 ratio=1.0000 gain=  0   0.01s
+  [bipartite] hypercubes                 hypercube_5                    n=  32 m=    80 tau=  16 final=  16 ratio=1.0000 gain=  0   0.01s
+  [bipartite] hypercubes                 hypercube_6                    n=  64 m=   192 tau=  32 final=  32 ratio=1.0000 gain=  0   0.01s
+  [bipartite] hypercubes                 hypercube_7                    n= 128 m=   448 tau=  64 final=  64 ratio=1.0000 gain=  0   0.03s
+{
+  "instances": 25,
+  "optimal": 25,
+  "max_ratio": 1.0,
+  "certified_two_minus_epsilon": 0,
+  "max_ratio_bound_n": 2.0,
+  "total_c0_gain": 0,
+  "seconds": 1.1500662000034936
+}
+=== bipartite: ok in 2.8 s
+
+=== near_bipartite: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_near_bipartite.py --medium --max-n 200 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [near-bipartite] planted_d3_n50_eps0.01             n=  49 m=    74 eps=0.031 |C|/n=0.490 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d6_n50_eps0.01             n=  50 m=   163 eps=0.020 |C|/n=0.500 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_dense_n50_eps0.01          n=  50 m=   179 eps=0.020 |C|/n=0.520 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] x_clique_n50_eps0.01               n=  50 m=   151 eps=0.020 |C|/n=0.520 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] x_complete_n50_eps0.01             n=  50 m=   161 eps=0.020 |C|/n=0.460 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] noise_n50_eps0.01                  n=  50 m=   164 eps=0.020 |C|/n=0.500 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] double_stars_n50_eps0.01           n=  49 m=    47 eps=0.010 |C|/n=0.184 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d3_n50_eps0.02             n=  47 m=    67 eps=0.032 |C|/n=0.511 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d6_n50_eps0.02             n=  50 m=   165 eps=0.020 |C|/n=0.520 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_dense_n50_eps0.02          n=  50 m=   167 eps=0.020 |C|/n=0.520 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] x_clique_n50_eps0.02               n=  50 m=   170 eps=0.020 |C|/n=0.520 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] x_complete_n50_eps0.02             n=  50 m=   171 eps=0.020 |C|/n=0.500 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] noise_n50_eps0.02                  n=  50 m=   171 eps=0.040 |C|/n=0.500 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] double_stars_n50_eps0.02           n=  50 m=    50 eps=0.020 |C|/n=0.200 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d3_n50_eps0.05             n=  50 m=    85 eps=0.060 |C|/n=0.500 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] planted_d6_n50_eps0.05             n=  50 m=   149 eps=0.060 |C|/n=0.560 ratio<=1.037 P3-P4=Y-   0.01s
+  [near-bipartite] planted_dense_n50_eps0.05          n=  50 m=   191 eps=0.060 |C|/n=0.540 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] x_clique_n50_eps0.05               n=  50 m=   177 eps=0.060 |C|/n=0.560 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] x_complete_n50_eps0.05             n=  50 m=   336 eps=0.060 |C|/n=0.540 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] noise_n50_eps0.05                  n=  50 m=   149 eps=0.060 |C|/n=0.520 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] double_stars_n50_eps0.05           n=  41 m=    48 eps=0.061 |C|/n=0.268 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] planted_d3_n50_eps0.1              n=  46 m=    67 eps=0.109 |C|/n=0.478 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] planted_d6_n50_eps0.1              n=  50 m=   182 eps=0.100 |C|/n=0.560 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] planted_dense_n50_eps0.1           n=  50 m=   203 eps=0.100 |C|/n=0.600 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] x_clique_n50_eps0.1                n=  50 m=   221 eps=0.100 |C|/n=0.580 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] x_complete_n50_eps0.1              n=  50 m=   454 eps=0.100 |C|/n=0.580 ratio<=1.000 P3-P4=Y-   0.02s
+  [near-bipartite] noise_n50_eps0.1                   n=  50 m=   153 eps=0.080 |C|/n=0.540 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] double_stars_n50_eps0.1            n=  46 m=    63 eps=0.109 |C|/n=0.348 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] odd_cycle_blowup_k2_t10            n=  50 m=   500 eps=0.100 |C|/n=0.600 ratio<=1.000 P3-P4=Y-   0.02s
+  [near-bipartite] odd_cycle_blowup_k5_t4             n=  44 m=   176 eps=0.045 |C|/n=0.545 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] odd_cycle_blowup_k10_t2            n=  42 m=    84 eps=0.024 |C|/n=0.524 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d3_n100_eps0.01            n=  98 m=   170 eps=0.010 |C|/n=0.500 ratio<=1.021 P3-P4=YY   0.01s
+  [near-bipartite] planted_d6_n100_eps0.01            n= 100 m=   296 eps=0.010 |C|/n=0.510 ratio<=1.041 P3-P4=YY   0.02s
+  [near-bipartite] planted_dense_n100_eps0.01         n= 100 m=   672 eps=0.010 |C|/n=0.510 ratio<=1.020 P3-P4=YY   0.03s
+  [near-bipartite] x_clique_n100_eps0.01              n= 100 m=   292 eps=0.010 |C|/n=0.510 ratio<=1.041 P3-P4=YY   0.02s
+  [near-bipartite] x_complete_n100_eps0.01            n= 100 m=   347 eps=0.010 |C|/n=0.470 ratio<=1.022 P3-P4=YY   0.02s
+  [near-bipartite] noise_n100_eps0.01                 n=  99 m=   272 eps=0.015 |C|/n=0.505 ratio<=1.020 P3-P4=YY   0.02s
+  [near-bipartite] double_stars_n100_eps0.01          n=  98 m=    94 eps=0.010 |C|/n=0.184 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d3_n100_eps0.02            n=  94 m=   157 eps=0.032 |C|/n=0.457 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d6_n100_eps0.02            n= 100 m=   306 eps=0.020 |C|/n=0.520 ratio<=1.061 P3-P4=YY   0.02s
+  [near-bipartite] planted_dense_n100_eps0.02         n= 100 m=   684 eps=0.020 |C|/n=0.520 ratio<=1.000 P3-P4=YY   0.04s
+  [near-bipartite] x_clique_n100_eps0.02              n= 100 m=   343 eps=0.020 |C|/n=0.520 ratio<=1.040 P3-P4=YY   0.03s
+  [near-bipartite] x_complete_n100_eps0.02            n= 100 m=   528 eps=0.020 |C|/n=0.470 ratio<=1.022 P3-P4=YY   0.02s
+  [near-bipartite] noise_n100_eps0.02                 n= 100 m=   289 eps=0.020 |C|/n=0.520 ratio<=1.040 P3-P4=YY   0.02s
+  [near-bipartite] double_stars_n100_eps0.02          n= 100 m=   100 eps=0.020 |C|/n=0.200 ratio<=1.000 P3-P4=YY   0.01s
+  [near-bipartite] planted_d3_n100_eps0.05            n=  94 m=   172 eps=0.064 |C|/n=0.511 ratio<=1.043 P3-P4=Y-   0.01s
+  [near-bipartite] planted_d6_n100_eps0.05            n= 100 m=   323 eps=0.050 |C|/n=0.550 ratio<=1.100 P3-P4=YY   0.02s
+  [near-bipartite] planted_dense_n100_eps0.05         n= 100 m=   763 eps=0.050 |C|/n=0.550 ratio<=1.000 P3-P4=YY   0.04s
+  [near-bipartite] x_clique_n100_eps0.05              n= 100 m=   384 eps=0.050 |C|/n=0.540 ratio<=1.038 P3-P4=YY   0.03s
+  [near-bipartite] x_complete_n100_eps0.05            n= 100 m=  1040 eps=0.050 |C|/n=0.520 ratio<=1.020 P3-P4=YY   0.05s
+  [near-bipartite] noise_n100_eps0.05                 n= 100 m=   321 eps=0.070 |C|/n=0.520 ratio<=1.061 P3-P4=Y-   0.02s
+  [near-bipartite] double_stars_n100_eps0.05          n=  94 m=   107 eps=0.053 |C|/n=0.245 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] planted_d3_n100_eps0.1             n=  95 m=   163 eps=0.111 |C|/n=0.526 ratio<=1.064 P3-P4=Y-   0.01s
+  [near-bipartite] planted_d6_n100_eps0.1             n= 100 m=   322 eps=0.100 |C|/n=0.560 ratio<=1.057 P3-P4=Y-   0.03s
+  [near-bipartite] planted_dense_n100_eps0.1          n= 100 m=   858 eps=0.100 |C|/n=0.600 ratio<=1.017 P3-P4=Y-   0.04s
+  [near-bipartite] x_clique_n100_eps0.1               n= 100 m=   529 eps=0.100 |C|/n=0.590 ratio<=1.035 P3-P4=Y-   0.03s
+  [near-bipartite] x_complete_n100_eps0.1             n= 100 m=  1730 eps=0.100 |C|/n=0.580 ratio<=1.036 P3-P4=Y-   0.08s
+  [near-bipartite] noise_n100_eps0.1                  n= 100 m=   330 eps=0.070 |C|/n=0.550 ratio<=1.058 P3-P4=Y-   0.03s
+  [near-bipartite] double_stars_n100_eps0.1           n=  92 m=   126 eps=0.109 |C|/n=0.348 ratio<=1.000 P3-P4=Y-   0.01s
+  [near-bipartite] odd_cycle_blowup_k2_t20            n= 100 m=  2000 eps=0.100 |C|/n=0.600 ratio<=1.071 P3-P4=Y-   0.07s
+  [near-bipartite] odd_cycle_blowup_k5_t9             n=  99 m=   891 eps=0.045 |C|/n=0.545 ratio<=1.059 P3-P4=YY   0.04s
+  [near-bipartite] odd_cycle_blowup_k10_t4            n=  84 m=   336 eps=0.024 |C|/n=0.524 ratio<=1.023 P3-P4=YY   0.02s
+  [near-bipartite] planted_d3_n200_eps0.01            n= 191 m=   319 eps=0.013 |C|/n=0.492 ratio<=1.011 P3-P4=YY   0.04s
+  [near-bipartite] planted_d6_n200_eps0.01            n= 200 m=   612 eps=0.010 |C|/n=0.505 ratio<=1.020 P3-P4=YY   0.05s
+  [near-bipartite] planted_dense_n200_eps0.01         n= 200 m=  2593 eps=0.010 |C|/n=0.510 ratio<=1.010 P3-P4=YY   0.12s
+  [near-bipartite] x_clique_n200_eps0.01              n= 198 m=   574 eps=0.010 |C|/n=0.510 ratio<=1.041 P3-P4=YY   0.06s
+  [near-bipartite] x_complete_n200_eps0.01            n= 200 m=  1074 eps=0.010 |C|/n=0.475 ratio<=1.022 P3-P4=YY   0.06s
+  [near-bipartite] noise_n200_eps0.01                 n= 199 m=   623 eps=0.013 |C|/n=0.508 ratio<=1.020 P3-P4=YY   0.05s
+  [near-bipartite] double_stars_n200_eps0.01          n= 196 m=   188 eps=0.010 |C|/n=0.184 ratio<=1.000 P3-P4=YY   0.02s
+  [near-bipartite] planted_d3_n200_eps0.02            n= 190 m=   289 eps=0.021 |C|/n=0.453 ratio<=1.000 P3-P4=YY   0.03s
+  [near-bipartite] planted_d6_n200_eps0.02            n= 200 m=   587 eps=0.020 |C|/n=0.515 ratio<=1.040 P3-P4=YY   0.05s
+  [near-bipartite] planted_dense_n200_eps0.02         n= 200 m=  2663 eps=0.020 |C|/n=0.520 ratio<=1.020 P3-P4=YY   0.12s
+  [near-bipartite] x_clique_n200_eps0.02              n= 200 m=   647 eps=0.020 |C|/n=0.515 ratio<=1.040 P3-P4=YY   0.05s
+  [near-bipartite] x_complete_n200_eps0.02            n= 200 m=  1829 eps=0.020 |C|/n=0.490 ratio<=1.043 P3-P4=YY   0.10s
+  [near-bipartite] noise_n200_eps0.02                 n= 200 m=   584 eps=0.030 |C|/n=0.510 ratio<=1.020 P3-P4=YY   0.05s
+  [near-bipartite] double_stars_n200_eps0.02          n= 200 m=   200 eps=0.020 |C|/n=0.200 ratio<=1.000 P3-P4=YY   0.02s
+  [near-bipartite] planted_d3_n200_eps0.05            n= 193 m=   333 eps=0.054 |C|/n=0.492 ratio<=1.022 P3-P4=Y-   0.04s
+  [near-bipartite] planted_d6_n200_eps0.05            n= 200 m=   720 eps=0.050 |C|/n=0.535 ratio<=1.070 P3-P4=YY   0.05s
+  [near-bipartite] planted_dense_n200_eps0.05         n= 200 m=  2905 eps=0.050 |C|/n=0.550 ratio<=1.000 P3-P4=YY   0.13s
+  [near-bipartite] x_clique_n200_eps0.05              n= 200 m=   859 eps=0.050 |C|/n=0.545 ratio<=1.038 P3-P4=YY   0.06s
+  [near-bipartite] x_complete_n200_eps0.05            n= 200 m=  3878 eps=0.050 |C|/n=0.520 ratio<=1.040 P3-P4=YY   0.15s
+  [near-bipartite] noise_n200_eps0.05                 n= 200 m=   619 eps=0.060 |C|/n=0.525 ratio<=1.050 P3-P4=Y-   0.05s
+  [near-bipartite] double_stars_n200_eps0.05          n= 200 m=   225 eps=0.050 |C|/n=0.250 ratio<=1.000 P3-P4=YY   0.02s
+  [near-bipartite] planted_d3_n200_eps0.1             n= 193 m=   329 eps=0.101 |C|/n=0.487 ratio<=1.022 P3-P4=Y-   0.04s
+  [near-bipartite] planted_d6_n200_eps0.1             n= 200 m=   695 eps=0.100 |C|/n=0.590 ratio<=1.168 P3-P4=Y-   0.05s
+  [near-bipartite] planted_dense_n200_eps0.1          n= 200 m=  3499 eps=0.100 |C|/n=0.600 ratio<=1.008 P3-P4=Y-   0.16s
+  [near-bipartite] x_clique_n200_eps0.1               n= 200 m=  1479 eps=0.100 |C|/n=0.595 ratio<=1.053 P3-P4=Y-   0.08s
+  [near-bipartite] x_complete_n200_eps0.1             n= 200 m=  6637 eps=0.100 |C|/n=0.575 ratio<=1.027 P3-P4=Y-   0.23s
+  [near-bipartite] noise_n200_eps0.1                  n= 200 m=   634 eps=0.110 |C|/n=0.560 ratio<=1.098 P3-P4=Y-   0.05s
+  [near-bipartite] double_stars_n200_eps0.1           n= 196 m=   263 eps=0.102 |C|/n=0.337 ratio<=1.000 P3-P4=Y-   0.03s
+  [near-bipartite] odd_cycle_blowup_k2_t40            n= 200 m=  8000 eps=0.100 |C|/n=0.600 ratio<=1.081 P3-P4=Y-   0.24s
+  [near-bipartite] odd_cycle_blowup_k5_t18            n= 198 m=  3564 eps=0.045 |C|/n=0.545 ratio<=1.059 P3-P4=YY   0.13s
+  [near-bipartite] odd_cycle_blowup_k10_t9            n= 189 m=  1701 eps=0.024 |C|/n=0.524 ratio<=1.031 P3-P4=YY   0.08s
+{
+  "instances": 93,
+  "max_cover_fraction": 0.6,
+  "mean_cover_fraction": 0.49203237623867735,
+  "min_independent_fraction": 0.4,
+  "max_ratio_upper_bound": 1.1683168316831682,
+  "max_exact_ratio": 1.037037037037037,
+  "seconds": 3.5975160999951186,
+  "T1_cover_violations": 0,
+  "T2_minimal_violations": 0,
+  "T3_tau_violations": 0,
+  "P3_cover_tested": 93,
+  "P3_cover_held": 93,
+  "P4_fraction_tested": 57,
+  "P4_fraction_held": 57
+}
+=== near_bipartite: ok in 6.3 s
+
+=== tripartite: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_tripartite.py --max-n 150 --ilp-time 10 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d3_r0                n=    60 m=      90 tau in [    29,     29] proven c7=    29 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.3s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d3_r0              n=    60 m=      90 tau in [    27,     27] proven c7=    27 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d4.5_r0              n=    60 m=     135 tau in [    33,     33] proven c7=    33 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d4.5_r0            n=    60 m=     135 tau in [    29,     29] proven c7=    29 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d7_r0                n=    60 m=     210 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d7_r0              n=    60 m=     210 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.02s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k2_r0                    n=    60 m=     119 tau in [    36,     36] proven c7=    36 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k3_r0                    n=    60 m=     170 tau in [    39,     39] proven c7=    39 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.3s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k4_r0                    n=    60 m=     219 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.01s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n60_e1.0_r0         n=    60 m=      90 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n60_e3.0_r0         n=    60 m=     150 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t2_r0            n=    57 m=     114 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t3_r0            n=    57 m=     171 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t4_r0            n=    57 m=     228 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n60_k5_r0            n=    60 m=     161 tau in [    36,     36] proven c7=    36 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n60_k11_r0           n=    55 m=     127 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] planted independent set            planted_is_n60_r0                    n=    60 m=     179 tau in [    34,     34] proven c7=    34 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] power-law tripartite               powerlaw_tri_n60_r0                  n=    60 m=     120 tau in [    28,     28] proven c7=    28 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] triangular lattice, 80% edges kept tri_lattice_thinned_7x7_r0           n=    49 m=      92 tau in [    28,     28] proven c7=    28 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d3_r1                n=    60 m=      90 tau in [    26,     26] proven c7=    26 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d3_r1              n=    60 m=      90 tau in [    27,     27] proven c7=    27 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d4.5_r1              n=    60 m=     135 tau in [    34,     34] proven c7=    34 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d4.5_r1            n=    60 m=     135 tau in [    29,     29] proven c7=    29 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d7_r1                n=    60 m=     210 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d7_r1              n=    60 m=     210 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k2_r1                    n=    60 m=     118 tau in [    35,     35] proven c7=    35 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k3_r1                    n=    60 m=     170 tau in [    39,     39] proven c7=    39 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k4_r1                    n=    60 m=     220 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n60_e1.0_r1         n=    60 m=      90 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n60_e3.0_r1         n=    60 m=     150 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t2_r1            n=    57 m=     114 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t3_r1            n=    57 m=     171 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t4_r1            n=    57 m=     228 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n60_k5_r1            n=    60 m=     164 tau in [    36,     36] proven c7=    36 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n60_k11_r1           n=    55 m=     139 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] planted independent set            planted_is_n60_r1                    n=    60 m=     179 tau in [    34,     34] proven c7=    34 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] power-law tripartite               powerlaw_tri_n60_r1                  n=    60 m=     120 tau in [    28,     28] proven c7=    28 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] triangular lattice, 80% edges kept tri_lattice_thinned_7x7_r1           n=    49 m=      97 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d3_r2                n=    60 m=      90 tau in [    29,     29] proven c7=    29 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d3_r2              n=    60 m=      90 tau in [    27,     27] proven c7=    27 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d4.5_r2              n=    60 m=     135 tau in [    34,     34] proven c7=    34 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d4.5_r2            n=    60 m=     135 tau in [    29,     29] proven c7=    29 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n60_d7_r2                n=    60 m=     210 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n60_d7_r2              n=    60 m=     210 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k2_r2                    n=    60 m=     116 tau in [    36,     36] proven c7=    36 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k3_r2                    n=    60 m=     170 tau in [    39,     39] proven c7=    40 ratio in [1.0256, 1.0256] c6 |C|/L=0.0000 ilp=optimal 0.3s    0.01s
+  [tripartite] random regular-like tripartite (k  reg_tri_n60_k4_r2                    n=    60 m=     228 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n60_e1.0_r2         n=    60 m=      90 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n60_e3.0_r2         n=    60 m=     150 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t2_r2            n=    57 m=     114 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t3_r2            n=    57 m=     171 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n60_t4_r2            n=    57 m=     228 tau in [    38,     38] proven c7=    38 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n60_k5_r2            n=    60 m=     168 tau in [    36,     36] proven c7=    36 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.01s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n60_k11_r2           n=    55 m=     133 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.01s
+  [tripartite] planted independent set            planted_is_n60_r2                    n=    60 m=     172 tau in [    33,     33] proven c7=    33 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] power-law tripartite               powerlaw_tri_n60_r2                  n=    60 m=     120 tau in [    27,     27] proven c7=    27 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] triangular lattice, 80% edges kept tri_lattice_thinned_7x7_r2           n=    49 m=      88 tau in [    28,     28] proven c7=    28 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] triangular lattice                 tri_lattice_7x7                      n=    49 m=     120 tau in [    32,     32] proven c7=    32 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.01s
+  [tripartite] complete tripartite                K_10_20_30                           n=    60 m=   1,100 tau in [    30,     30] proven c7=    30 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.04s
+  [tripartite] K_{a,a,a} minus triangle factor    K3_minus_triangles_20                n=    60 m=   1,140 tau in [    40,     40] proven c7=    40 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d3_r0               n=   150 m=     225 tau in [    72,     72] proven c7=    72 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d3_r0             n=   150 m=     225 tau in [    68,     68] proven c7=    68 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d4.5_r0             n=   150 m=     337 tau in [    83,     83] proven c7=    83 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 1.5s    0.03s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d4.5_r0           n=   150 m=     337 tau in [    73,     73] proven c7=    73 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d7_r0               n=   150 m=     525 tau in [    94,     94] proven c7=    94 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 4.0s    0.04s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d7_r0             n=   150 m=     525 tau in [    75,     75] proven c7=    75 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.04s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k2_r0                   n=   150 m=     295 tau in [    89,     89] proven c7=    89 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 3.1s    0.03s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k3_r0                   n=   150 m=     438 tau in [    91,     98] c7=    98 ratio in [1.0000, 1.0769] c6 |C|/L=0.0000 ilp=time-limit 10.0s    0.04s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k4_r0                   n=   150 m=     582 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 4.3s    0.04s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n150_e1.0_r0        n=   150 m=     225 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n150_e3.0_r0        n=   150 m=     375 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t2_r0           n=   147 m=     294 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t3_r0           n=   147 m=     441 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t4_r0           n=   147 m=     588 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k5_r0           n=   150 m=     438 tau in [    90,     90] proven c7=    90 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 4.4s    0.04s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k11_r0          n=   143 m=     388 tau in [    78,     78] proven c7=    78 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.4s    0.03s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k25_r0          n=   150 m=     361 tau in [    78,     78] proven c7=    78 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.5s    0.03s
+  [tripartite] planted independent set            planted_is_n150_r0                   n=   150 m=     454 tau in [    87,     87] proven c7=    87 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 1.3s    0.04s
+  [tripartite] power-law tripartite               powerlaw_tri_n150_r0                 n=   150 m=     300 tau in [    71,     71] proven c7=    71 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] triangular lattice, 80% edges kept tri_lattice_thinned_12x12_r0         n=   144 m=     303 tau in [    87,     87] proven c7=    87 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d3_r1               n=   150 m=     225 tau in [    70,     70] proven c7=    70 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d3_r1             n=   150 m=     225 tau in [    69,     69] proven c7=    69 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d4.5_r1             n=   150 m=     337 tau in [    82,     82] proven c7=    82 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.3s    0.04s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d4.5_r1           n=   150 m=     337 tau in [    72,     72] proven c7=    72 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d7_r1               n=   150 m=     525 tau in [    94,     94] proven c7=    94 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 4.8s    0.04s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d7_r1             n=   150 m=     525 tau in [    75,     75] proven c7=    75 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.04s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k2_r1                   n=   150 m=     295 tau in [    89,     89] proven c7=    89 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 2.7s    0.03s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k3_r1                   n=   150 m=     444 tau in [    93,     98] c7=   100 ratio in [1.0204, 1.0753] c6 |C|/L=0.0000 ilp=time-limit 10.0s    0.05s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k4_r1                   n=   150 m=     586 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 9.0s    0.04s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n150_e1.0_r1        n=   150 m=     225 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n150_e3.0_r1        n=   150 m=     375 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.04s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t2_r1           n=   147 m=     294 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t3_r1           n=   147 m=     441 tau in [    98,     98] proven c7=   100 ratio in [1.0204, 1.0204] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.04s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t4_r1           n=   147 m=     588 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k5_r1           n=   150 m=     433 tau in [    90,     90] proven c7=    90 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 6.1s    0.05s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k11_r1          n=   143 m=     395 tau in [    78,     78] proven c7=    78 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 2.7s    0.05s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k25_r1          n=   150 m=     364 tau in [    78,     78] proven c7=    78 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.8s    0.05s
+  [tripartite] planted independent set            planted_is_n150_r1                   n=   150 m=     452 tau in [    85,     85] proven c7=    85 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.3s    0.10s
+  [tripartite] power-law tripartite               powerlaw_tri_n150_r1                 n=   150 m=     300 tau in [    58,     58] proven c7=    58 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.06s
+  [tripartite] triangular lattice, 80% edges kept tri_lattice_thinned_12x12_r1         n=   144 m=     298 tau in [    86,     86] proven c7=    86 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.06s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d3_r2               n=   150 m=     225 tau in [    71,     71] proven c7=    71 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.06s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d3_r2             n=   150 m=     225 tau in [    66,     66] proven c7=    66 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d4.5_r2             n=   150 m=     337 tau in [    82,     82] proven c7=    82 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 1.2s    0.07s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d4.5_r2           n=   150 m=     337 tau in [    72,     72] proven c7=    72 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.05s
+  [tripartite] random tripartite (balanced)       gnp_tri_bal_n150_d7_r2               n=   150 m=     525 tau in [    94,     94] proven c7=    94 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 5.4s    0.05s
+  [tripartite] random tripartite (1:2:3)          gnp_tri_unbal_n150_d7_r2             n=   150 m=     525 tau in [    75,     75] proven c7=    75 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.10s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k2_r2                   n=   150 m=     296 tau in [    85,     90] c7=    90 ratio in [1.0000, 1.0588] c6 |C|/L=0.0000 ilp=time-limit 10.0s    0.07s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k3_r2                   n=   150 m=     444 tau in [    90,    100] c7=   100 ratio in [1.0000, 1.1111] c6 |C|/L=0.0000 ilp=time-limit 10.0s    0.04s
+  [tripartite] random regular-like tripartite (k  reg_tri_n150_k4_r2                   n=   150 m=     584 tau in [    99,    100] c7=   104 ratio in [1.0400, 1.0505] c6 |C|/L=0.0000 ilp=time-limit 10.0s    0.04s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n150_e1.0_r2        n=   150 m=     225 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] hidden triangle factor + random ed hidden_triangles_n150_e3.0_r2        n=   150 m=     375 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t2_r2           n=   147 m=     294 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.03s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t3_r2           n=   147 m=     441 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] Latin-square edge-disjoint triangl latin_triangles_n150_t4_r2           n=   147 m=     588 tau in [    98,     98] proven c7=    98 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.04s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k5_r2           n=   150 m=     437 tau in [    90,     90] proven c7=    90 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 4.3s    0.03s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k11_r2          n=   143 m=     397 tau in [    78,     78] proven c7=    78 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.5s    0.03s
+  [tripartite] sparse odd-cycle blow-up           oddcycle_blowup_n150_k25_r2          n=   150 m=     379 tau in [    78,     78] proven c7=    78 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.5s    0.03s
+  [tripartite] planted independent set            planted_is_n150_r2                   n=   150 m=     454 tau in [    84,     84] proven c7=    84 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.4s    0.04s
+  [tripartite] power-law tripartite               powerlaw_tri_n150_r2                 n=   150 m=     300 tau in [    58,     58] proven c7=    58 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.0s    0.04s
+  [tripartite] triangular lattice, 80% edges kept tri_lattice_thinned_12x12_r2         n=   144 m=     316 tau in [    90,     90] proven c7=    90 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.2s    0.03s
+  [tripartite] triangular lattice                 tri_lattice_12x12                    n=   144 m=     385 tau in [    96,     96] proven c7=    96 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.03s
+  [tripartite] complete tripartite                K_25_50_75                           n=   150 m=   6,875 tau in [    75,     75] proven c7=    75 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 0.1s    0.23s
+  [tripartite] K_{a,a,a} minus triangle factor    K3_minus_triangles_50                n=   150 m=   7,350 tau in [   100,    100] proven c7=   100 ratio in [1.0000, 1.0000] c6 |C|/L=0.0000 ilp=optimal 1.6s    0.23s
+
+Tripartite graphs: final cover c7 against tau (ILP + certified bounds); true ratio in [ratio lb, ratio ub]
+family                                                inst  prov =best   opt  ratio lb  ratio ub  exc lb  exc ub c5 gain  best by strategy (c0)
+-----------------------------------------------------------------------------------------------------------------------------------------------
+K_{a,a,a} minus triangle factor                          2     2     2     2   1.00000   1.00000       0       0       0     2
+Latin-square edge-disjoint triangles                    18    18    17    17   1.02041   1.02041       2       2       0    17
+complete tripartite                                      2     2     2     2   1.00000   1.00000       0       0       0     2
+hidden triangle factor + random edges                   12    12    12    12   1.00000   1.00000       0       0       0    12
+planted independent set                                  6     6     6     6   1.00000   1.00000       0       0       0     6
+power-law tripartite                                     6     6     6     6   1.00000   1.00000       0       0       0     6
+random regular-like tripartite (k matchings per pair    18    13    15    12   1.04000   1.11111       7      35       0    15
+random tripartite (1:2:3)                               18    18    18    18   1.00000   1.00000       0       0       0    18
+random tripartite (balanced)                            18    18    18    18   1.00000   1.00000       0       0       0    18
+sparse odd-cycle blow-up                                15    15    15    15   1.00000   1.00000       0       0       0    15
+triangular lattice                                       2     2     2     2   1.00000   1.00000       0       0       0     2
+triangular lattice, 80% edges kept                       6     6     6     6   1.00000   1.00000       0       0       0     6
+ALL                                                    123   118   119   116   1.04000   1.11111       9      37       0   119
+prov = tau known exactly (lower bound = best cover known); =best = c7 equals the best cover known; opt = proven and equal; exc lb/ub = |c7| - best known / |c7| - certified lower bound
+
+Legend: c0 = varela.algorithm.find_vertex_cover
+=== tripartite: ok in 122.4 s
+
+=== triangle_free: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_triangle_free.py --quick --max-n 200 --max-m 10000 --hill-restarts 4 --hill-steps 50 --exact-max-n 150 --exact-time 15 --lp-max-m 10000 --no-spectral --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [tf] A named triangle-free graphs       petersen                   n=     10 m=       15 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       heawood                    n=     14 m=       21 |C|=      7 tau=      7 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       moebius_kantor             n=     16 m=       24 |C|=      8 tau=      8 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       pappus                     n=     18 m=       27 |C|=      9 tau=      9 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       desargues                  n=     20 m=       30 |C|=     10 tau=     10 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       dodecahedral               n=     20 m=       30 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       chvatal                    n=     12 m=       24 |C|=      8 tau=      8 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       clebsch                    n=     16 m=       40 |C|=     11 tau=     11 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       tutte_8_cage               n=     30 m=       45 |C|=     15 tau=     15 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       hoffman_singleton          n=     50 m=      175 |C|=     35 tau=     35 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.7s]
+  [tf] A named triangle-free graphs       odd_cycle_C5               n=      5 m=        5 |C|=      3 tau=      3 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       odd_cycle_C7               n=      7 m=        7 |C|=      4 tau=      4 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       odd_cycle_C11              n=     11 m=       11 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       odd_cycle_C17              n=     17 m=       17 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       odd_cycle_C25              n=     25 m=       25 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       odd_cycle_C41              n=     41 m=       41 |C|=     21 tau=     21 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       odd_cycle_C51              n=     51 m=       51 |C|=     26 tau=     26 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       hypercube_Q3               n=      8 m=       12 |C|=      4 tau=      4 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       hypercube_Q4               n=     16 m=       32 |C|=      8 tau=      8 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       hypercube_Q5               n=     32 m=       80 |C|=     16 tau=     16 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A named triangle-free graphs       hypercube_Q6               n=     64 m=      192 |C|=     32 tau=     32 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Mycielski graphs                 mycielski_M3               n=      5 m=        5 |C|=      3 tau=      3 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Mycielski graphs                 mycielski_M4               n=     11 m=       20 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Mycielski graphs                 mycielski_M5               n=     23 m=       71 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Mycielski graphs                 mycielski_M6               n=     47 m=      236 |C|=     24 tau=     24 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_2                n=      5 m=        5 |C|=      3 tau=      3 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_3                n=      8 m=       12 |C|=      5 tau=      5 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_4                n=     11 m=       22 |C|=      7 tau=      7 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_5                n=     14 m=       35 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_6                n=     17 m=       51 |C|=     11 tau=     11 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_7                n=     20 m=       70 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_8                n=     23 m=       92 |C|=     15 tau=     15 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_9                n=     26 m=      117 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_10               n=     29 m=      145 |C|=     19 tau=     19 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A Andrasfai graphs                 andrasfai_11               n=     32 m=      176 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A triangle-free Kneser graphs      kneser_5_2                 n=     10 m=       15 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A triangle-free Kneser graphs      kneser_7_3                 n=     35 m=       70 |C|=     20 tau=     20 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A triangle-free Kneser graphs      kneser_8_3                 n=     56 m=      280 |C|=     35 tau=     35 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.1s]
+  [tf] A generalized Petersen GP(n,k)     gp_7_2                     n=     14 m=       21 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_7_3                     n=     14 m=       21 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_9_2                     n=     18 m=       27 |C|=     11 tau=     11 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_9_4                     n=     18 m=       27 |C|=     11 tau=     11 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_11_2                    n=     22 m=       33 |C|=     14 tau=     14 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_11_3                    n=     22 m=       33 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_11_4                    n=     22 m=       33 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_11_5                    n=     22 m=       33 |C|=     14 tau=     14 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_13_2                    n=     26 m=       39 |C|=     16 tau=     16 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_13_3                    n=     26 m=       39 |C|=     15 tau=     15 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_13_4                    n=     26 m=       39 |C|=     15 tau=     15 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_13_5                    n=     26 m=       39 |C|=     16 tau=     16 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_13_6                    n=     26 m=       39 |C|=     16 tau=     16 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_15_2                    n=     30 m=       45 |C|=     18 tau=     18 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_15_3                    n=     30 m=       45 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_15_4                    n=     30 m=       45 |C|=     18 tau=     18 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_15_6                    n=     30 m=       45 |C|=     18 tau=     18 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_15_7                    n=     30 m=       45 |C|=     18 tau=     18 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_2                    n=     34 m=       51 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_3                    n=     34 m=       51 |C|=     19 tau=     19 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_4                    n=     34 m=       51 |C|=     20 tau=     20 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_5                    n=     34 m=       51 |C|=     20 tau=     20 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_6                    n=     34 m=       51 |C|=     19 tau=     19 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_7                    n=     34 m=       51 |C|=     20 tau=     20 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_17_8                    n=     34 m=       51 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_2                    n=     38 m=       57 |C|=     23 tau=     23 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_3                    n=     38 m=       57 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_4                    n=     38 m=       57 |C|=     22 tau=     22 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_5                    n=     38 m=       57 |C|=     22 tau=     22 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_6                    n=     38 m=       57 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_7                    n=     38 m=       57 |C|=     23 tau=     23 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_8                    n=     38 m=       57 |C|=     23 tau=     23 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A generalized Petersen GP(n,k)     gp_19_9                    n=     38 m=       57 |C|=     23 tau=     23 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_10                n=     10 m=       15 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_13                n=     13 m=       26 |C|=      8 tau=      8 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_16                n=     16 m=       40 |C|=     10 tau=     10 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_19                n=     19 m=       57 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_22                n=     22 m=       77 |C|=     14 tau=     14 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_25                n=     25 m=      100 |C|=     16 tau=     16 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_28                n=     28 m=      126 |C|=     18 tau=     18 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_31                n=     31 m=      155 |C|=     20 tau=     20 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_34                n=     34 m=      187 |C|=     22 tau=     22 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A middle-third circulants          midthird_37                n=     37 m=      222 |C|=     24 tau=     24 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d1.5_r0            n=      8 m=        7 |C|=      2 tau=      2 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d1.5_r1            n=      9 m=        7 |C|=      4 tau=      4 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d1.5_r2            n=     10 m=        7 |C|=      5 tau=      5 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d1.5_r3            n=      8 m=        7 |C|=      3 tau=      3 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d2.5_r0            n=     10 m=       12 |C|=      4 tau=      4 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d2.5_r1            n=     10 m=       12 |C|=      4 tau=      4 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d2.5_r2            n=     10 m=       12 |C|=      4 tau=      4 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d2.5_r3            n=     10 m=       12 |C|=      5 tau=      5 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d4.0_r0            n=     10 m=       20 |C|=      5 tau=      5 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d4.0_r1            n=     10 m=       20 |C|=      4 tau=      4 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d4.0_r2            n=     10 m=       19 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n10_d4.0_r3            n=     10 m=       19 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d1.5_r0            n=      9 m=       10 |C|=      5 tau=      5 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d1.5_r1            n=     11 m=       10 |C|=      5 tau=      5 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d1.5_r2            n=     11 m=       10 |C|=      5 tau=      5 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d1.5_r3            n=     12 m=       10 |C|=      4 tau=      4 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d2.5_r0            n=     14 m=       17 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d2.5_r1            n=     14 m=       17 |C|=      7 tau=      7 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d2.5_r2            n=     14 m=       17 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d2.5_r3            n=     13 m=       17 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d4.0_r0            n=     14 m=       28 |C|=      7 tau=      7 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d4.0_r1            n=     14 m=       28 |C|=      7 tau=      7 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d4.0_r2            n=     14 m=       28 |C|=      8 tau=      8 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n14_d4.0_r3            n=     14 m=       28 |C|=      7 tau=      7 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d1.5_r0            n=     14 m=       13 |C|=      7 tau=      7 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d1.5_r1            n=     14 m=       13 |C|=      7 tau=      7 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d1.5_r2            n=     14 m=       13 |C|=      7 tau=      7 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d1.5_r3            n=     14 m=       13 |C|=      6 tau=      6 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d2.5_r0            n=     18 m=       22 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d2.5_r1            n=     18 m=       22 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d2.5_r2            n=     18 m=       22 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d2.5_r3            n=     18 m=       22 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d4.0_r0            n=     18 m=       36 |C|=     10 tau=     10 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d4.0_r1            n=     18 m=       36 |C|=     10 tau=     10 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d4.0_r2            n=     18 m=       36 |C|=     10 tau=     10 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n18_d4.0_r3            n=     18 m=       36 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d1.5_r0            n=     21 m=       18 |C|=     10 tau=     10 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d1.5_r1            n=     20 m=       18 |C|=      8 tau=      8 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d1.5_r2            n=     20 m=       18 |C|=      8 tau=      8 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d1.5_r3            n=     18 m=       18 |C|=      8 tau=      8 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d2.5_r0            n=     24 m=       30 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d2.5_r1            n=     24 m=       30 |C|=     11 tau=     11 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d2.5_r2            n=     23 m=       30 |C|=     11 tau=     11 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d2.5_r3            n=     23 m=       30 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d4.0_r0            n=     24 m=       48 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d4.0_r1            n=     24 m=       48 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d4.0_r2            n=     24 m=       48 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n24_d4.0_r3            n=     24 m=       48 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d1.5_r0            n=     24 m=       22 |C|=     11 tau=     11 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d1.5_r1            n=     25 m=       22 |C|=     11 tau=     11 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d1.5_r2            n=     21 m=       22 |C|=      9 tau=      9 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d1.5_r3            n=     22 m=       22 |C|=     10 tau=     10 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d2.5_r0            n=     28 m=       37 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d2.5_r1            n=     28 m=       37 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d2.5_r2            n=     27 m=       37 |C|=     13 tau=     13 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d2.5_r3            n=     28 m=       37 |C|=     14 tau=     14 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d4.0_r0            n=     30 m=       60 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d4.0_r1            n=     29 m=       60 |C|=     16 tau=     16 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d4.0_r2            n=     30 m=       60 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n30_d4.0_r3            n=     30 m=       60 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d1.5_r0            n=     29 m=       30 |C|=     12 tau=     12 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d1.5_r1            n=     30 m=       30 |C|=     15 tau=     15 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d1.5_r2            n=     32 m=       30 |C|=     15 tau=     15 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d1.5_r3            n=     30 m=       30 |C|=     13 tau=     13 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d2.5_r0            n=     37 m=       50 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d2.5_r1            n=     34 m=       50 |C|=     17 tau=     17 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d2.5_r2            n=     39 m=       50 |C|=     20 tau=     20 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d2.5_r3            n=     39 m=       50 |C|=     18 tau=     18 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d4.0_r0            n=     40 m=       80 |C|=     23 tau=     23 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d4.0_r1            n=     39 m=       80 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d4.0_r2            n=     39 m=       80 |C|=     19 tau=     19 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] A random triangle-free (n<=40)     tfp_n40_d4.0_r3            n=     39 m=       80 |C|=     21 tau=     21 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] H adversarial hill climb (exact)   hill_r0                    n=     11 m=       11 |C|=      5 tau=      5 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] H adversarial hill climb (exact)   hill_r1                    n=      8 m=        8 |C|=      3 tau=      3 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] H adversarial hill climb (exact)   hill_r2                    n=     13 m=       17 |C|=      6 tau=      6 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] H adversarial hill climb (exact)   hill_r3                    n=     13 m=       18 |C|=      7 tau=      7 (exact-branch) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] B KR-TF permutation UG (k=4, p=0.4 krtf_base_N10_r0           n=    160 m=    1,914 |C|=     78 tau=     78 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.1s+0.0s]
+  [tf] B KR-TF label size k=3             krtf_k3_N10_r0             n=    160 m=    2,558 |C|=     82 tau>=     80 (lp_relaxation) ratio in [1.0000, 1.0250] eps_cert=+0.9750 [0.1s+0.0s]
+  [tf] B KR-TF label size k=6             krtf_k6_N10_r0             n=    160 m=    1,549 |C|=     86 tau>=     78 (lp_relaxation) ratio in [1.0000, 1.1026] eps_cert=+0.8974 [0.1s+0.0s]
+  [tf] B KR-TF bias p=0.49 (near 1/2)     krtf_p049_N10_r0           n=    160 m=    1,737 |C|=     74 tau>=     73 (lp_relaxation) ratio in [1.0000, 1.0137] eps_cert=+0.9863 [0.1s+0.0s]
+  [tf] B KR-TF bias p=0.35                krtf_p035_N10_r0           n=    160 m=    2,809 |C|=     96 tau>=     80 (lp_relaxation) ratio in [1.0000, 1.2000] eps_cert=+0.8000 [0.1s+0.0s]
+  [tf] B KR-TF noise eta=0.1              krtf_eta01_N10_r0          n=    160 m=    2,294 |C|=     79 tau=     79 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.1s+0.0s]
+  [tf] B KR-TF constraint degree d=3      krtf_d3_N10_r0             n=    160 m=    1,894 |C|=     88 tau>=     80 (lp_relaxation) ratio in [1.0000, 1.1000] eps_cert=+0.9000 [0.1s+0.0s]
+  [tf] B KR-TF constraint degree d=8      krtf_d8_N10_r0             n=    160 m=    1,458 |C|=     74 tau>=     74 (lp_relaxation) ratio in [1.0000, 1.0000] eps_cert=+1.0000 [0.1s+0.0s]
+  [tf] B KR-TF linear UG Max-2-Lin(Z_k)   krtf_linear_N10_r0         n=    160 m=    2,105 |C|=     78 tau>=     78 (lp_relaxation) ratio in [1.0000, 1.0000] eps_cert=+1.0000 [0.1s+0.0s]
+  [tf] B random triangle-free process, av tfp_n100_d4_r0             n=     98 m=      200 |C|=     54 tau=     54 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.2s]
+  [tf] B random triangle-free process, av tfp_n100_d8_r0             n=    100 m=      400 |C|=     66 tau=     66 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+3.8s]
+  [tf] B random triangle-free process, av tfp_n100_d16_r0            n=    100 m=      800 |C|=     76 tau>=     69 (integer_program_du) ratio in [1.0000, 1.1014] eps_cert=+0.8986 [0.0s+15.0s]
+  [tf] B random triangle-free process, av tfp_n100_d32_r0            n=    100 m=      958 |C|=     74 tau=     74 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+6.9s]
+  [tf] B G(n,p) triangles destroyed, avg  gnp_tf_n100_d4_r0          n=     95 m=      176 |C|=     51 tau=     51 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.1s]
+  [tf] B G(n,p) triangles destroyed, avg  gnp_tf_n100_d8_r0          n=    100 m=      334 |C|=     62 tau=     62 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+1.9s]
+  [tf] B G(n,p) triangles destroyed, avg  gnp_tf_n100_d16_r0         n=    100 m=      433 |C|=     67 tau=     67 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+4.5s]
+  [tf] B random 3-regular, triangles swit reg_tf_n100_d3_r0          n=    100 m=      150 |C|=     55 tau=     55 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.3s]
+  [tf] B random 4-regular, triangles swit reg_tf_n100_d4_r0          n=    100 m=      200 |C|=     59 tau=     59 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+1.5s]
+  [tf] B random 6-regular, triangles swit reg_tf_n100_d6_r0          n=    100 m=      300 |C|=     65 tau=     64 (integer program (p) ratio=1.0156 eps_cert=+0.9844 [0.0s+3.8s]
+  [tf] B random 8-regular, triangles swit reg_tf_n100_d8_r0          n=    100 m=      400 |C|=     69 tau=     69 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.0s+14.3s]
+  [tf] B random 12-regular, triangles swi reg_tf_n100_d12_r0         n=    100 m=      600 |C|=     74 tau>=     66 (integer_program_du) ratio in [1.0000, 1.1212] eps_cert=+0.8788 [0.0s+15.0s]
+  [tf] B random bipartite (control, tau e bip_n100_r0                n=    100 m=      308 |C|=     50 tau=     50 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.0s+0.0s]
+  [tf] B random triangle-free process, av tfp_n200_d4_r0             n=    197 m=      400 |C|=    106 tau>=     99 (lp_relaxation) ratio in [1.0000, 1.0707] eps_cert=+0.9293 [0.1s+0.0s]
+  [tf] B random triangle-free process, av tfp_n200_d8_r0             n=    200 m=      800 |C|=    131 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.3100] eps_cert=+0.6900 [0.1s+0.0s]
+  [tf] B random triangle-free process, av tfp_n200_d16_r0            n=    200 m=    1,600 |C|=    154 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.5400] eps_cert=+0.4600 [0.1s+0.0s]
+  [tf] B random triangle-free process, av tfp_n200_d32_r0            n=    200 m=    2,798 |C|=    165 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.6500] eps_cert=+0.3500 [0.2s+0.0s]
+  [tf] B G(n,p) triangles destroyed, avg  gnp_tf_n200_d4_r0          n=    198 m=      394 |C|=    109 tau>=     99 (lp_relaxation) ratio in [1.0000, 1.1010] eps_cert=+0.8990 [0.1s+0.0s]
+  [tf] B G(n,p) triangles destroyed, avg  gnp_tf_n200_d8_r0          n=    200 m=      721 |C|=    128 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.2800] eps_cert=+0.7200 [0.1s+0.0s]
+  [tf] B G(n,p) triangles destroyed, avg  gnp_tf_n200_d16_r0         n=    200 m=    1,109 |C|=    142 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.4200] eps_cert=+0.5800 [0.1s+0.0s]
+  [tf] B random 3-regular, triangles swit reg_tf_n200_d3_r0          n=    200 m=      300 |C|=    112 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.1200] eps_cert=+0.8800 [0.0s+0.0s]
+  [tf] B random 4-regular, triangles swit reg_tf_n200_d4_r0          n=    200 m=      400 |C|=    120 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.2000] eps_cert=+0.8000 [0.1s+0.0s]
+  [tf] B random 6-regular, triangles swit reg_tf_n200_d6_r0          n=    200 m=      600 |C|=    133 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.3300] eps_cert=+0.6700 [0.1s+0.0s]
+  [tf] B random 8-regular, triangles swit reg_tf_n200_d8_r0          n=    200 m=      800 |C|=    138 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.3800] eps_cert=+0.6200 [0.1s+0.0s]
+  [tf] B random 12-regular, triangles swi reg_tf_n200_d12_r0         n=    200 m=    1,200 |C|=    151 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.5100] eps_cert=+0.4900 [0.1s+0.0s]
+  [tf] B random bipartite (control, tau e bip_n200_r0                n=    198 m=      584 |C|=     99 tau=     99 (bipartite-matching) ratio=1.0000 eps_cert=+1.0000 [0.1s+0.0s]
+  [tf] B large Mycielski graphs           mycielski_M8               n=    191 m=    2,360 |C|=     96 tau>=     96 (lp_relaxation) ratio in [1.0000, 1.0000] eps_cert=+1.0000 [0.2s+0.0s]
+  [tf] B large Andrasfai graphs           andrasfai_50               n=    149 m=    3,725 |C|=     99 tau=     99 (integer program (p) ratio=1.0000 eps_cert=+1.0000 [0.1s+1.8s]
+  [tf] B large middle-third circulants    midthird_200               n=    200 m=    6,700 |C|=    133 tau>=    100 (lp_relaxation) ratio in [1.0000, 1.3300] eps_cert=+0.6700 [0.2s+0.0s]
+
+Triangle-free graphs: ratio of Varela's final cover c7 (exact where tau is proved, else the certified interval)
+family                                              N exact  opt max exact   max ub  min eps  max lb vs plant  LP gap <=2-0.5  <=2-0.25 <=2-0.1  <=2-0.05 <=2-0.01
+------------------------------------------------------------------------------------------------------------------------------------------------------------------
+A Andrasfai graphs                                 10    10   10    1.0000   1.0000  +1.0000  1.0000        -  1.3125       10       10       10       10       10
+A Mycielski graphs                                  4     4    4    1.0000   1.0000  +1.0000  1.0000        -  1.2000        4        4        4        4        4
+A generalized Petersen GP(n,k)                     33    33   33    1.0000   1.0000  +1.0000  1.0000        -  1.2857       33       33       33       33       33
+A middle-third circulants                          10    10   10    1.0000   1.0000  +1.0000  1.0000        -  1.2973       10       10       10       10       10
+A named triangle-free graphs                       21    21   21    1.0000   1.0000  +1.0000  1.0000        -  1.4000       21       21       21       21       21
+A random triangle-free (n<=40)                     72    72   72    1.0000   1.0000  +1.0000  1.0000        -  1.2000       72       72       72       72       72
+A triangle-free Kneser graphs                       3     3    3    1.0000   1.0000  +1.0000  1.0000        -  1.2500        3        3        3        3        3
+B G(n,p) triangles destroyed, avg degree 16         2     1    1    1.0000   1.4200  +0.5800  1.0000        -  1.3400        2        2        2        2        2
+B G(n,p) triangles destroyed, avg degree 4          2     1    1    1.0000   1.1010  +0.8990  1.0000        -  1.0737        2        2        2        2        2
+B G(n,p) triangles destroyed, avg degree 8          2     1    1    1.0000   1.2800  +0.7200  1.0000        -  1.2400        2        2        2        2        2
+B KR-TF bias p=0.35                                 1     0    0         -   1.2000  +0.8000  1.0000   0.9412       -        1        1        1        1        1
+B KR-TF bias p=0.49 (near 1/2)                      1     0    0         -   1.0137  +0.9863  1.0000   0.8506       -        1        1        1        1        1
+B KR-TF constraint degree d=3                       1     0    0         -   1.1000  +0.9000  1.0000   0.9072       -        1        1        1        1        1
+B KR-TF constraint degree d=8                       1     0    0         -   1.0000  +1.0000  1.0000   0.8605       -        1        1        1        1        1
+B KR-TF label size k=3                              1     0    0         -   1.0250  +0.9750  1.0000   0.9213       -        1        1        1        1        1
+B KR-TF label size k=6                              1     0    0         -   1.1026  +0.8974  1.0000   0.9247       -        1        1        1        1        1
+B KR-TF linear UG Max-2-Lin(Z_k)                    1     0    0         -   1.0000  +1.0000  1.0000   0.8864       -        1        1        1        1        1
+B KR-TF noise eta=0.1                               1     1    1    1.0000   1.0000  +1.0000  1.0000   0.7383  1.0000        1        1        1        1        1
+B KR-TF permutation UG (k=4, p=0.45)                1     1    1    1.0000   1.0000  +1.0000  1.0000   0.8864  1.0000        1        1        1        1        1
+B large Andrasfai graphs                            1     1    1    1.0000   1.0000  +1.0000  1.0000        -  1.3289        1        1        1        1        1
+B large Mycielski graphs                            1     0    0         -   1.0000  +1.0000  1.0000        -       -        1        1        1        1        1
+B large middle-third circulants                     1     0    0         -   1.3300  +0.6700  1.0000        -       -        1        1        1        1        1
+B random 12-regular, triangles switched out         2     0    0         -   1.5100  +0.4900  1.0000        -       -        1        2        2        2        2
+B random 3-regular, triangles switched out          2     1    1    1.0000   1.1200  +0.8800  1.0000        -  1.1000        2        2        2        2        2
+B random 4-regular, triangles switched out          2     1    1    1.0000   1.2000  +0.8000  1.0000        -  1.1800        2        2        2        2        2
+B random 6-regular, triangles switched out          2     1    0    1.0156   1.3300  +0.6700  1.0156        -  1.2800        2        2        2        2        2
+B random 8-regular, triangles switched out          2     1    1    1.0000   1.3800  +0.6200  1.0000        -  1.3800        2        2        2        2        2
+B random bipartite (control, tau exact)             2     2    2    1.0000   1.0000  +1.0000  1.0000        -  1.0000        2        2        2        2        2
+B random triangle-free process, avg degree 16       2     0    0         -   1.5400  +0.4600  1.0000        -       -        1        2        2        2        2
+B random triangle-free process, avg degree 32       2     1    1    1.0000   1.6500  +0.3500  1.0000        -  1.4800        1        2        2        2        2
+B random triangle-free process, avg degree 4        2     1    1    1.0000   1.0707  +0.9293  1.0000        -  1.1020        2        2        2        2        2
+B random triangle-free process, avg degree 8        2     1    1    1.0000   1.3100  +0.6900  1.0000        -  1.3200        2        2        2        2        2
+H adversarial hill climb (exact)                    4     4    4    1.0000   1.0000  +1.0000  1.0000        -  1.0769        4        4        4        4        4
+ALL                                               195   172  171    1.0156   1.6500  +0.3500  1.0156   0.9412  1.4800      192      195      195      195      195
+
+Worst certified upper bound: 1.6500 on tfp_n200_d32_r0 (certified margin eps >= 0.3500 on every instance run).
+max ub   = largest |C| / tau_lower (certified upper bound on the ratio); min eps = 2 - max ub, the smallest certified margin below 2;
+max lb   = largest |C| / tau_upper (the true ratio is at least this); vs plant = |C| / planted cover (Khot-Regev YES instances);
+LP gap   = tau / LP optimum where tau is exact (how far these instances are from LP-easy).
+
+Caveat: these numbers certify the ratio on the instances above only. UGC-hardness of 2 - eps on triangle-free graphs is a worst-case statement over all such graphs; a finite experiment cannot show the barrier is broken, which under UGC would imply P = NP.
+=== triangle_free: ok in 83.9 s
+
+=== yes_instances: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_yes_instances.py --quick --max-n 200 --exact-max-n 150 --exact-time 15 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [yes] KR permutation UG (k=4, p=0.45, eta=0) kr_base_N10_r0           n=   160 m=   1,676 planted=    81 tau=     ? c7=    80 ratio/planted=0.9877   0.08s
+  [yes] KR label size k=3                      kr_k3_N10_r0             n=   160 m=   2,571 planted=    84 tau=     ? c7=    91 ratio/planted=1.0833   0.12s
+  [yes] KR label size k=6                      kr_k6_N10_r0             n=   160 m=   1,461 planted=    90 tau=     ? c7=    85 ratio/planted=0.9444   0.08s
+  [yes] KR bias p=0.35                         kr_p0.35_N10_r0          n=   160 m=   3,276 planted=   110 tau=     ? c7=   108 ratio/planted=0.9818   0.15s
+  [yes] KR bias p=0.49                         kr_p0.49_N10_r0          n=   160 m=   1,595 planted=    73 tau=     ? c7=    70 ratio/planted=0.9589   0.09s
+  [yes] KR noise eta=0.02                      kr_eta0.02_N10_r0        n=   160 m=   2,309 planted=    88 tau=     ? c7=    88 ratio/planted=1.0000   0.11s
+  [yes] KR noise eta=0.1                       kr_eta0.1_N10_r0         n=   160 m=   2,232 planted=    92 tau=     ? c7=    87 ratio/planted=0.9457   0.11s
+  [yes] KR constraint degree d=8               kr_d8_N10_r0             n=   160 m=   4,045 planted=    95 tau=     ? c7=    99 ratio/planted=1.0421   0.16s
+  [yes] KR linear UG Max-2-Lin(Z_k)            kr_linear_N10_r0         n=   160 m=   2,090 planted=    96 tau=     ? c7=    77 ratio/planted=0.8021   0.09s
+  [yes] KR permutation UG (k=4, p=0.45, eta=0) kr_base_N10_r1           n=   160 m=   2,332 planted=    93 tau=     ? c7=    88 ratio/planted=0.9462   0.12s
+  [yes] KR label size k=3                      kr_k3_N10_r1             n=   160 m=   2,460 planted=    88 tau=     ? c7=    84 ratio/planted=0.9545   0.13s
+  [yes] KR label size k=6                      kr_k6_N10_r1             n=   160 m=   1,054 planted=    87 tau=     ? c7=    78 ratio/planted=0.8966   0.08s
+  [yes] KR bias p=0.35                         kr_p0.35_N10_r1          n=   160 m=   2,868 planted=   104 tau=     ? c7=    96 ratio/planted=0.9231   0.13s
+  [yes] KR bias p=0.49                         kr_p0.49_N10_r1          n=   160 m=   1,659 planted=    79 tau=     ? c7=    77 ratio/planted=0.9747   0.08s
+  [yes] KR noise eta=0.02                      kr_eta0.02_N10_r1        n=   160 m=   2,308 planted=   102 tau=     ? c7=    84 ratio/planted=0.8235   0.10s
+  [yes] KR noise eta=0.1                       kr_eta0.1_N10_r1         n=   160 m=   1,791 planted=    98 tau=     ? c7=    85 ratio/planted=0.8673   0.09s
+  [yes] KR constraint degree d=8               kr_d8_N10_r1             n=   160 m=   4,483 planted=    87 tau=     ? c7=    97 ratio/planted=1.1149   0.18s
+  [yes] KR linear UG Max-2-Lin(Z_k)            kr_linear_N10_r1         n=   160 m=   1,865 planted=    93 tau=     ? c7=    79 ratio/planted=0.8495   0.10s
+
+Khot-Regev YES instances: final cover c7 against the planted cover and tau
+family                                      inst <=plant max/plant mean/plant  tau  opt  max/tau  attains |c7| (c0..c7)
+-----------------------------------------------------------------------------------------------------------------------
+KR bias p=0.35                                 2       2    0.9818     0.9524    0    0        -     2
+KR bias p=0.49                                 2       2    0.9747     0.9668    0    0        -     2
+KR constraint degree d=8                       2       0    1.1149     1.0785    0    0        -     2
+KR label size k=3                              2       1    1.0833     1.0189    0    0        -     2
+KR label size k=6                              2       2    0.9444     0.9205    0    0        -     2
+KR linear UG Max-2-Lin(Z_k)                    2       2    0.8495     0.8258    0    0        -     2
+KR noise eta=0.02                              2       2    1.0000     0.9118    0    0        -     2
+KR noise eta=0.1                               2       2    0.9457     0.9065    0    0        -     2
+KR permutation UG (k=4, p=0.45, eta=0)         2       2    0.9877     0.9669    0    0        -     2
+ALL                                           18      15    1.1149     0.9498    0    0        -    18
+
+ratio/planted = |c7| / |planted cover| is a lower bound on the true ratio |c7| / tau; it is exact when the planted cover is optimal.
+Legend: c0 = varela.algorithm.find_vertex_cover
+=== yes_instances: ok in 3.9 s
+
+=== mechanism: C:\Users\vegaf\AppData\Local\Programs\Python\Python312\python.exe D:\Work\NP\varela\car\car_mechanism.py --sizes 5,10 --exact-max-n 80 --exact-time 15 --matching-max-m 10000 --timeout 120.0
+[car] varela (repository: D:\Work\NP\varela\varela)
+  [mech] kr_sampled (k=4, p=0.45, s=16)     kr_sampled_N5_r0             n=    80 tau=    39 C=    39 ub=1.0000 auc=0.986 kernel=0.000 12swap=False 0.04s
+  [mech] kr_sampled (k=6, p=0.45, s=16)     kr_sampled_k6_N5_r0          n=    77 tau=    38 C=    38 ub=1.0000 auc=0.947 kernel=0.961 12swap=False 0.03s
+  [mech] kr_fixedweight (k=4, |x|=2, s=16)  kr_fixed_k4t2_N5_r0          n=    80 tau=    37 C=    37 ub=1.0000 auc=0.978 kernel=0.000 12swap=False 0.02s
+  [mech] kr_fixedweight (k=6, |x|=3, s=16)  kr_fixed_k6t3_N5_r0          n=    78 tau=    28 C=    28 ub=1.0000 auc=0.823 kernel=0.128 12swap=False 0.01s
+  [mech] kr_fixedweight (k=5, |x|=2, s=16)  kr_fixed_k5t2_N5_r0          n=    80 tau=    42 C=    42 ub=1.0000 auc=0.79 kernel=1.000 12swap=False 0.03s
+  [mech] planted_regular (alpha=0.45, d=6)  planted_reg_a045_d6_n80_r0   n=    80 tau=    44 C=    44 ub=1.0000 auc=0.534 kernel=1.000 12swap=False 0.02s
+  [mech] planted_regular (alpha=0.48, d=10) planted_reg_a048_d10_n80_r0  n=    80 tau=    42 C=    42 ub=1.0000 auc=0.619 kernel=1.000 12swap=False 0.02s
+  [mech] random_regular (d=3)               random_reg_d3_n80_r0         n=    80 tau=    44 C=    46 ub=1.0455 auc=0.5 kernel=1.000 12swap=False 0.01s
+  [mech] random_regular (d=6)               random_reg_d6_n80_r0         n=    80 tau=    52 C=    52 ub=1.0000 auc=0.5 kernel=1.000 12swap=False 0.02s
+  [mech] thinned_grid (70% edges)           thinned_grid_8_r0            n=    62 tau=    30 C=    30 ub=1.0000 auc=0.68 kernel=0.613 12swap=False 0.01s
+  [mech] kr_sampled (k=4, p=0.45, s=16)     kr_sampled_N5_r1             n=    80 tau=    35 C=    38 ub=1.0857 auc=0.821 kernel=0.000 12swap=False 0.03s
+  [mech] kr_sampled (k=6, p=0.45, s=16)     kr_sampled_k6_N5_r1          n=    80 tau=    45 C=    45 ub=1.0000 auc=0.849 kernel=0.938 12swap=False 0.03s
+  [mech] kr_fixedweight (k=4, |x|=2, s=16)  kr_fixed_k4t2_N5_r1          n=    80 tau=    38 C=    38 ub=1.0000 auc=0.773 kernel=0.675 12swap=False 0.02s
+  [mech] kr_fixedweight (k=6, |x|=3, s=16)  kr_fixed_k6t3_N5_r1          n=    74 tau=    32 C=    32 ub=1.0000 auc=0.804 kernel=0.324 12swap=False 0.01s
+  [mech] kr_fixedweight (k=5, |x|=2, s=16)  kr_fixed_k5t2_N5_r1          n=    80 tau=    49 C=    51 ub=1.0408 auc=0.868 kernel=1.000 12swap=False 0.03s
+  [mech] planted_regular (alpha=0.45, d=6)  planted_reg_a045_d6_n80_r1   n=    80 tau=    43 C=    43 ub=1.0000 auc=0.546 kernel=1.000 12swap=False 0.02s
+  [mech] planted_regular (alpha=0.48, d=10) planted_reg_a048_d10_n80_r1  n=    80 tau=    42 C=    42 ub=1.0000 auc=0.619 kernel=1.000 12swap=False 0.02s
+  [mech] random_regular (d=3)               random_reg_d3_n80_r1         n=    80 tau=    44 C=    44 ub=1.0000 auc=0.5 kernel=1.000 12swap=False 0.01s
+  [mech] random_regular (d=6)               random_reg_d6_n80_r1         n=    80 tau=    52 C=    52 ub=1.0000 auc=0.5 kernel=1.000 12swap=False 0.04s
+  [mech] thinned_grid (70% edges)           thinned_grid_8_r1            n=    60 tau=    29 C=    29 ub=1.0000 auc=0.648 kernel=0.367 12swap=False 0.02s
+  [mech] kr_sampled (k=4, p=0.45, s=16)     kr_sampled_N5_r2             n=    80 tau=    48 C=    48 ub=1.0000 auc=0.939 kernel=1.000 12swap=False 0.07s
+  [mech] kr_sampled (k=6, p=0.45, s=16)     kr_sampled_k6_N5_r2          n=    80 tau=    36 C=    36 ub=1.0000 auc=0.936 kernel=0.113 12swap=False 0.05s
+  [mech] kr_fixedweight (k=4, |x|=2, s=16)  kr_fixed_k4t2_N5_r2          n=    80 tau=    39 C=    39 ub=1.0000 auc=0.527 kernel=0.000 12swap=False 0.04s
+  [mech] kr_fixedweight (k=6, |x|=3, s=16)  kr_fixed_k6t3_N5_r2          n=    73 tau=    29 C=    29 ub=1.0000 auc=0.81 kernel=0.110 12swap=False 0.01s
+  [mech] kr_fixedweight (k=5, |x|=2, s=16)  kr_fixed_k5t2_N5_r2          n=    80 tau=    49 C=    49 ub=1.0000 auc=0.402 kernel=1.000 12swap=False 0.08s
+  [mech] planted_regular (alpha=0.45, d=6)  planted_reg_a045_d6_n80_r2   n=    80 tau=    44 C=    44 ub=1.0000 auc=0.558 kernel=1.000 12swap=False 0.04s
+  [mech] planted_regular (alpha=0.48, d=10) planted_reg_a048_d10_n80_r2  n=    80 tau=    42 C=    42 ub=1.0000 auc=0.631 kernel=1.000 12swap=False 0.03s
+  [mech] random_regular (d=3)               random_reg_d3_n80_r2         n=    80 tau=    45 C=    45 ub=1.0000 auc=0.5 kernel=1.000 12swap=False 0.02s
+  [mech] random_regular (d=6)               random_reg_d6_n80_r2         n=    80 tau=    52 C=    53 ub=1.0192 auc=0.5 kernel=1.000 12swap=False 0.05s
+  [mech] thinned_grid (70% edges)           thinned_grid_8_r2            n=    62 tau=    30 C=    30 ub=1.0000 auc=0.783 kernel=0.645 12swap=False 0.03s
+  [mech] kr_sampled (k=4, p=0.45, s=16)     kr_sampled_N10_r0            n=   160 tau=     ? C=    88 ub=1.1000 auc=0.687 kernel=1.000 12swap=False 0.22s
+  [mech] kr_sampled (k=6, p=0.45, s=16)     kr_sampled_k6_N10_r0         n=   159 tau=     ? C=    80 ub=1.0127 auc=0.659 kernel=0.956 12swap=False 0.11s
+  [mech] kr_fixedweight (k=4, |x|=2, s=16)  kr_fixed_k4t2_N10_r0         n=   160 tau=     ? C=    79 ub=1.0000 auc=0.475 kernel=0.188 12swap=False 0.11s
+  [mech] kr_fixedweight (k=6, |x|=3, s=16)  kr_fixed_k6t3_N10_r0         n=   153 tau=     ? C=    68 ub=1.0000 auc=0.451 kernel=0.405 12swap=False 0.07s
+  [mech] kr_fixedweight (k=5, |x|=2, s=16)  kr_fixed_k5t2_N10_r0         n=   160 tau=     ? C=   108 ub=1.3500 auc=0.309 kernel=1.000 12swap=False 0.21s
+  [mech] planted_regular (alpha=0.45, d=6)  planted_reg_a045_d6_n160_r0  n=   160 tau=     ? C=    87 ub=1.0875 auc=0.597 kernel=1.000 12swap=False 0.10s
+  [mech] planted_regular (alpha=0.48, d=10) planted_reg_a048_d10_n160_r0 n=   160 tau=     ? C=    84 ub=1.0500 auc=0.571 kernel=1.000 12swap=False 0.09s
+  [mech] random_regular (d=3)               random_reg_d3_n160_r0        n=   160 tau=     ? C=    90 ub=1.1250 auc=0.5 kernel=1.000 12swap=False 0.08s
+  [mech] random_regular (d=6)               random_reg_d6_n160_r0        n=   160 tau=     ? C=   106 ub=1.3250 auc=0.5 kernel=1.000 12swap=False 0.08s
+  [mech] thinned_grid (70% edges)           thinned_grid_12_r0           n=   140 tau=     ? C=    68 ub=1.0000 auc=0.586 kernel=0.643 12swap=False 0.06s
+  [mech] kr_sampled (k=4, p=0.45, s=16)     kr_sampled_N10_r1            n=   160 tau=     ? C=    90 ub=1.1250 auc=0.744 kernel=1.000 12swap=False 0.23s
+  [mech] kr_sampled (k=6, p=0.45, s=16)     kr_sampled_k6_N10_r1         n=   157 tau=     ? C=    75 ub=1.0135 auc=0.746 kernel=0.796 12swap=False 0.17s
+  [mech] kr_fixedweight (k=4, |x|=2, s=16)  kr_fixed_k4t2_N10_r1         n=   160 tau=     ? C=    76 ub=1.0000 auc=0.37 kernel=0.000 12swap=False 0.09s
+  [mech] kr_fixedweight (k=6, |x|=3, s=16)  kr_fixed_k6t3_N10_r1         n=   158 tau=     ? C=    66 ub=1.0000 auc=0.668 kernel=0.291 12swap=False 0.07s
+  [mech] kr_fixedweight (k=5, |x|=2, s=16)  kr_fixed_k5t2_N10_r1         n=   160 tau=     ? C=    96 ub=1.2000 auc=0.227 kernel=1.000 12swap=False 0.17s
+  [mech] planted_regular (alpha=0.45, d=6)  planted_reg_a045_d6_n160_r1  n=   160 tau=     ? C=    88 ub=1.1000 auc=0.591 kernel=1.000 12swap=False 0.08s
+  [mech] planted_regular (alpha=0.48, d=10) planted_reg_a048_d10_n160_r1 n=   160 tau=     ? C=    84 ub=1.0500 auc=0.643 kernel=1.000 12swap=False 0.11s
+  [mech] random_regular (d=3)               random_reg_d3_n160_r1        n=   160 tau=     ? C=    89 ub=1.1125 auc=0.5 kernel=1.000 12swap=False 0.07s
+  [mech] random_regular (d=6)               random_reg_d6_n160_r1        n=   160 tau=     ? C=   107 ub=1.3375 auc=0.5 kernel=1.000 12swap=False 0.12s
+  [mech] thinned_grid (70% edges)           thinned_grid_12_r1           n=   141 tau=     ? C=    70 ub=1.0000 auc=0.512 kernel=0.979 12swap=False 0.06s
+  [mech] kr_sampled (k=4, p=0.45, s=16)     kr_sampled_N10_r2            n=   160 tau=     ? C=    83 ub=1.0779 auc=0.699 kernel=0.781 12swap=False 0.18s
+  [mech] kr_sampled (k=6, p=0.45, s=16)     kr_sampled_k6_N10_r2         n=   160 tau=     ? C=    75 ub=1.0000 auc=0.782 kernel=0.138 12swap=False 0.15s
+  [mech] kr_fixedweight (k=4, |x|=2, s=16)  kr_fixed_k4t2_N10_r2         n=   160 tau=     ? C=    67 ub=1.0000 auc=0.773 kernel=0.000 12swap=False 0.08s
+  [mech] kr_fixedweight (k=6, |x|=3, s=16)  kr_fixed_k6t3_N10_r2         n=   159 tau=     ? C=    64 ub=1.0000 auc=0.672 kernel=0.201 12swap=False 0.05s
+  [mech] kr_fixedweight (k=5, |x|=2, s=16)  kr_fixed_k5t2_N10_r2         n=   160 tau=     ? C=    96 ub=1.2000 auc=0.473 kernel=1.000 12swap=False 0.15s
+  [mech] planted_regular (alpha=0.45, d=6)  planted_reg_a045_d6_n160_r2  n=   160 tau=     ? C=    86 ub=1.0750 auc=0.562 kernel=1.000 12swap=False 0.09s
+  [mech] planted_regular (alpha=0.48, d=10) planted_reg_a048_d10_n160_r2 n=   160 tau=     ? C=    84 ub=1.0500 auc=0.601 kernel=1.000 12swap=False 0.12s
+  [mech] random_regular (d=3)               random_reg_d3_n160_r2        n=   160 tau=     ? C=    90 ub=1.1250 auc=0.5 kernel=1.000 12swap=False 0.05s
+  [mech] random_regular (d=6)               random_reg_d6_n160_r2        n=   160 tau=     ? C=   107 ub=1.3375 auc=0.5 kernel=1.000 12swap=False 0.11s
+  [mech] thinned_grid (70% edges)           thinned_grid_12_r2           n=   141 tau=     ? C=    69 ub=1.0000 auc=0.564 kernel=0.128 12swap=False 0.05s
+
+Per family (exact ratios where an integer program proved tau)
+family                                 inst  tau  opt max ratio  max ub    auc kernel NTok 12sw greedy ex final ex
+------------------------------------------------------------------------------------------------------------------
+kr_fixedweight (k=4, |x|=2, s=16)         6    3    3    1.0000   1.000  0.649  0.144    6    0    0.0000   0.0000
+kr_fixedweight (k=5, |x|=2, s=16)         6    3    2    1.0408   1.350  0.512  1.000    6    0    0.0136   0.0136
+kr_fixedweight (k=6, |x|=3, s=16)         6    3    3    1.0000   1.000  0.705  0.243    6    0    0.0000   0.0000
+kr_sampled (k=4, p=0.45, s=16)            6    3    2    1.0857   1.125  0.813  0.630    5    0    0.0286   0.0286
+kr_sampled (k=6, p=0.45, s=16)            6    3    3    1.0000   1.014  0.820  0.650    6    0    0.0000   0.0000
+planted_regular (alpha=0.45, d=6)         6    3    3    1.0000   1.100  0.565  1.000    6    0    0.0000   0.0000
+planted_regular (alpha=0.48, d=10)        6    3    3    1.0000   1.050  0.614  1.000    6    0    0.0000   0.0000
+random_regular (d=3)                      6    3    2    1.0455   1.125  0.500  1.000    6    0    0.0152   0.0152
+random_regular (d=6)                      6    3    2    1.0192   1.337  0.500  1.000    6    0    0.0064   0.0064
+thinned_grid (70% edges)                  6    3    3    1.0000   1.000  0.629  0.562    6    0    0.0000   0.0000
+ALL                                      60   30   26    1.0857   1.350  0.631  0.723   59    0    0.0064   0.0064
+
+Hypothesis tests
+  H1 sampled long code         kr_sampled (k=4, p=0.45, s=16)           auc=0.813 mean excess=0.0286 max ratio=1.0857
+  H1 sampled long code         kr_sampled (k=6, p=0.45, s=16)           auc=0.820 mean excess=0.0000 max ratio=1.0000
+  H1 fixed-weight control      kr_fixedweight (k=4, |x|=2, s=16)        auc=0.649 mean excess=0.0000 max ratio=1.0000
+  H1 fixed-weight control      kr_fixedweight (k=5, |x|=2, s=16)        auc=0.512 mean excess=0.0136 max ratio=1.0408
+  H1 fixed-weight control      kr_fixedweight (k=6, |x|=3, s=16)        auc=0.705 mean excess=0.0000 max ratio=1.0000
+  H1 planted-regular control   planted_regular (alpha=0.45, d=6)        auc=0.565 mean excess=0.0000 max ratio=1.0000
+  H1 planted-regular control   planted_regular (alpha=0.48, d=10)       auc=0.614 mean excess=0.0000 max ratio=1.0000
+  H2 corr(excess, kernel fraction) over all exact instances: -0.124; persistency respected on 59/60
+  H1 corr(excess, degree AUC) over all exact instances:      0.053
+  H3 mean relative excess after the base strategies (best c0..c3): 0.0064; after the improvers (c7): 0.0064; (1,2)-swap left: 0
+
+  H4 scaling (mean exact ratio, or certified upper bound when tau is unknown)
+    kr_sampled (k=4, p=0.45, s=16)         n~80: 1.0286  n~160: 1.1010
+    kr_sampled (k=6, p=0.45, s=16)         n~80: 1.0000  n~160: 1.0087
+    kr_fixedweight (k=4, |x|=2, s=16)      n~80: 1.0000  n~160: 1.0000
+    kr_fixedweight (k=6, |x|=3, s=16)      n~80: 1.0000  n~160: 1.0000
+    kr_fixedweight (k=5, |x|=2, s=16)      n~80: 1.0136  n~160: 1.2500
+    planted_regular (alpha=0.45, d=6)      n~80: 1.0000  n~160: 1.0875
+    planted_regular (alpha=0.48, d=10)     n~80: 1.0000  n~160: 1.0500
+    random_regular (d=3)                   n~80: 1.0152  n~160: 1.1208
+    random_regular (d=6)                   n~80: 1.0064  n~160: 1.3333
+    thinned_grid (70% edges)               n~80: 1.0000  n~160: 1.0000
+=== mechanism: ok in 12.1 s
+
+Campaign manifest: D:\Work\NP\varela\car\run_all_results.json
+PS D:\Work\NP\varela>
