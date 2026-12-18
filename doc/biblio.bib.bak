@@ -1,0 +1,124 @@
+@incollection{Karp1972,
+  author    = {Karp, Richard M.},
+  title     = {Reducibility {A}mong {C}ombinatorial {P}roblems},
+  booktitle = {Complexity of Computer Computations},
+  editor    = {Miller, Raymond E. and Thatcher, James W.},
+  publisher = {Plenum Press},
+  address   = {New York},
+  year      = {1972},
+  pages     = {85--103},
+  doi       = {10.1007/978-1-4684-2001-2_9}
+}
+
+@article{KhotRegev2008,
+  author    = {Khot, Subhash and Regev, Oded},
+  title     = {Vertex cover might be hard to approximate to within $2 - \varepsilon$},
+  journal   = {Journal of Computer and System Sciences},
+  volume    = {74},
+  number    = {3},
+  pages     = {335--349},
+  year      = {2008},
+  doi       = {10.1016/j.jcss.2007.06.019}
+}
+
+@article{AvidorZwick2005,
+  author  = {Avidor, Adi and Zwick, Uri},
+  title   = {Approximating {MIN} 2-{SAT} and {MIN} 3-{SAT}},
+  journal = {Theory of Computing Systems},
+  volume  = {38},
+  number  = {3},
+  pages   = {329--345},
+  year    = {2005},
+  doi     = {10.1007/s00224-005-1140-7}
+}
+
+@article{GoemansWilliamson1995,
+  author  = {Goemans, Michel X. and Williamson, David P.},
+  title   = {Improved {A}pproximation {A}lgorithms for {M}aximum {C}ut and {S}atisfiability {P}roblems {U}sing {S}emidefinite {P}rogramming},
+  journal = {Journal of the ACM},
+  volume  = {42},
+  number  = {6},
+  pages   = {1115--1145},
+  year    = {1995},
+  doi     = {10.1145/227683.227684}
+}
+
+@article{HopcroftKarp1973,
+  author  = {Hopcroft, John E. and Karp, Richard M.},
+  title   = {An $n^{5/2}$ {A}lgorithm for {M}aximum {M}atchings in {B}ipartite {G}raphs},
+  journal = {SIAM Journal on Computing},
+  volume  = {2},
+  number  = {4},
+  pages   = {225--231},
+  year    = {1973},
+  doi     = {10.1137/0202019}
+}
+
+@article{NemhauserTrotter1975,
+  author  = {Nemhauser, George L. and Trotter, Leslie E.},
+  title   = {Vertex {P}ackings: {S}tructural {P}roperties and {A}lgorithms},
+  journal = {Mathematical Programming},
+  volume  = {8},
+  number  = {1},
+  pages   = {232--248},
+  year    = {1975},
+  doi     = {10.1007/BF01580444}
+}
+
+@article{BurerMonteiro2003,
+  author  = {Burer, Samuel and Monteiro, Renato D. C.},
+  title   = {A {N}onlinear {P}rogramming {A}lgorithm for {S}olving {S}emidefinite {P}rograms via {L}ow-{R}ank {F}actorization},
+  journal = {Mathematical Programming},
+  volume  = {95},
+  number  = {2},
+  pages   = {329--357},
+  year    = {2003},
+  doi     = {10.1007/s10107-002-0352-8}
+}
+
+@misc{Varela2026,
+  author = {Vega, Frank},
+  title  = {Varela: {A}pproximate {V}ertex {C}over {S}olver},
+  year   = {2026},
+  note   = {Version 0.3.7},
+  howpublished = {\url{https://pypi.org/project/varela}}
+}
+
+@inproceedings{BansalKhot2009,
+  author    = {Bansal, Nikhil and Khot, Subhash},
+  title     = {Optimal {L}ong {C}ode {T}est with {O}ne {F}ree {B}it},
+  booktitle = {Proceedings of the 50th Annual IEEE Symposium on Foundations of Computer Science (FOCS)},
+  pages     = {453--462},
+  year      = {2009}
+}
+
+@article{DinurSafra2005,
+  author  = {Dinur, Irit and Safra, Samuel},
+  title   = {On the {H}ardness of {A}pproximating {M}inimum {V}ertex {C}over},
+  journal = {Annals of Mathematics},
+  volume  = {162},
+  number  = {1},
+  pages   = {439--485},
+  year    = {2005},
+  doi     = {10.4007/annals.2005.162.439}
+}
+
+@misc{Salvador2026,
+  author = {Vega, Frank},
+  title  = {Salvador: {A}pproximate {V}ertex {C}over {S}olver},
+  year   = {2026},
+  note   = {Version 0.1.8},
+  howpublished = {\url{https://pypi.org/project/salvador}}
+}
+
+
+@article{Hvala2026,
+  author  = {Vega, Frank},
+  title   = {The {H}vala {A}lgorithm},
+  journal = {Gauge Freedom Journal},
+  volume  = {1},
+  number  = {i1-004},
+  year    = {2026},
+  doi     = {10.65323/gfj.2026.004},
+  note    = {PyPI package \texttt{hvala}}
+}

@@ -1,7 +1,7 @@
 version: v0.4
 project:
   name: "Abrazo: Varela bipartite layers and improvers"
-  description: "Formalizes the pruning step of the Varela 0.3.3 algorithm (strategy c9 + improvers), the minimal-cover ratio |C| ≤ 1.999999 · τ(G), and that the pruned output remains a vertex cover contained in the pre-prune cover."
+  description: "Executable Lean reference for Varela 0.3.8 with proofs of cover validity, minimality, size non-increase, the minimal-cover degree bound, the instance-wise matching certificate, and the minimum-weight exact 2-hitting set of strategy c10 (exactness, selection and optimality)."
   authors:
     - name: "Frank Vega"
       orcid: "0000-0001-8210-4126"
@@ -37,7 +37,71 @@ sources:
     relationship: background
     authors: ["John E. Hopcroft", "Richard M. Karp"]
     url: "https://doi.org/10.1137/0202019"
-  - title: "Varela: Approximate Vertex Cover Solver, version 0.3.3"
+  - title: "Varela: Approximate Vertex Cover Solver, version 0.3.8"
     relationship: background
     authors: ["Frank Vega"]
     url: "https://pypi.org/project/varela"
+
+automation:
+  methods:
+    - method: manual
+      notes: "The author states the theorems, writes and edits the paper (with the AI assistance described below), and reviews the formal statements in Challenge.lean."
+    - method: other
+      notes: "Claude (Anthropic) assisted in deriving the proofs, in writing the Lean 4 formalization and in preparing the manuscript; the author reviewed and edited the AI-assisted content. The Lean proofs are checked by the Lean kernel via lake build, and lake comparator verifies Solution.lean against Challenge.lean in GitHub Actions."
+
+review:
+  status: "self-assessed"
+  notes: "Checked by the author alone, not independently reviewed. The mechanical basis is the Lean kernel check (lake build) and the Comparator run of Solution.lean against Challenge.lean in GitHub Actions."
+
+repository:
+  role: substantive-development
+
+related_formalizations: []
+
+main_result:
+  name: referenceVarela_ratio_of_size
+  paper_theorem: thm:general
+  statement: The Varela reference solver returns a minimal vertex cover C with |C| + r <= 2 |D| for every cover D, where r is the number of connected components with an edge; hence 10^9 |C| <= 1999999999 |D| whenever |D| <= 10^9 r.
+  lean_modules: [Abrazo.Algorithm, Abrazo.MatchingBound, Abrazo.Strategies, Abrazo.Varela, Abrazo.Hitting]
+  cited_not_formalized: [Khot-Regev hardness of vertex cover]
+
+modules:
+  - name: Abrazo.Varela
+    path: Abrazo/Varela.lean
+    status: formalized
+    notes: "Covers, minimal covers, pruning (validity, size non-increase, minimality), maximal independent complement, and the degree bound |C| <= Delta |D|."
+
+  - name: Abrazo.Strategies
+    path: Abrazo/Strategies.lean
+    status: formalized
+    notes: "Cover acceptance, residual and layer graphs, swap search, reduce-and-search, consensus search, improver chain, matching lower bound and certified ratio."
+
+  - name: Abrazo.Bipartite
+    path: Abrazo/Bipartite.lean
+    status: formalized
+    notes: "Bounded bipartite matching, alternating covers and their validity."
+
+  - name: Abrazo.Reduction
+    path: Abrazo/Reduction.lean
+    status: formalized
+    notes: "Degree and fold reductions of reduce-and-search."
+
+  - name: Abrazo.MatchingBound
+    path: Abrazo/MatchingBound.lean
+    status: formalized
+    notes: "Minimal covers inside matching endpoints satisfy |C| + r <= 2 |D| per edge class and for connected components."
+
+  - name: Abrazo.Hitting
+    path: Abrazo/Hitting.lean
+    status: formalized
+    notes: "Strategy c10: indexings of the vertices, the integers (n+1) i_u + i_v, the weights 1 and 1/degree, the exact hitting set built from the vertices with leaf weight at least 1, its exactness, the membership of i_u exactly for the selected vertices, and its minimum weight among all exact hitting sets. The linear running time is not formalized."
+
+  - name: Abrazo.Algorithm
+    path: Abrazo/Algorithm.lean
+    status: formalized
+    notes: "Executable reference solver with the c9, c10 and matching candidates; validity, minimality, size bounds, component bound, size condition and certificate for the 1.999999999 target. No equivalence with the Python code and no running time is established."
+
+  - name: Abrazo.Hardness
+    path: Abrazo/Hardness.lean
+    status: axiomatized_as_hypotheses
+    notes: "The Khot-Regev implication is a premise of ugc_implication."

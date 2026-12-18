@@ -6,7 +6,13 @@
     "Abrazo.prune_subset",
     "Abrazo.prune_cover",
     "Abrazo.minimal_cover_ratio",
-    "Abrazo.varela_cover_ratio"
+    "Abrazo.varela_cover_ratio",
+    "Abrazo.idx_mem_hittingSet_iff",
+    "Abrazo.hittingSet_exact",
+    "Abrazo.hittingSet_optimal",
+    "Abrazo.leafWeight_regular",
+    "Abrazo.hittingSelected_regular",
+    "Abrazo.hittingSelected_completeBipartite"
   ],
   "definition_names": [],
   "permitted_axioms": [

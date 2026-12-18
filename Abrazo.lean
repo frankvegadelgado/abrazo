@@ -1,3 +1,4 @@
 module
 
-public import Abrazo.Varela
+public import Abrazo.Algorithm
+public import Abrazo.Hardness
