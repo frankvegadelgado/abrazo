@@ -1,7 +1,6 @@
 module
 
 public import Abrazo.Bipartite
-public import Abrazo.Hitting
 public import Abrazo.MatchingBound
 public import Abrazo.Reduction
 
@@ -188,25 +187,6 @@ def consensusSolver (vertices : List V) (foldBudget : ℕ) : ResidualSolver V :=
     let reduced := reductionCandidate G vertices foldBudget ∅
     acceptCover G (acceptCover G Finset.univ matched) reduced
 
-/-- Strategy c10 before pruning: the selected vertices of the exact 2-hitting set together with
-the endpoints of a greedy maximal matching of the edges they leave uncovered. -/
-def c10Repair (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (selected : Finset V) : Finset V :=
-  selected ∪ matchingEndpoints
-    (greedyMatching vertices fun u v => decide ((residualGraph G selected).Adj u v))
-
-/-- Strategy c10 before the improvers: the hitting-set cover, repaired and pruned. -/
-def c10Candidate (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V) : Finset V :=
-  prune G vertices (c10Repair G vertices (hittingSelected G))
-
-theorem c10Candidate_minimal (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) : IsMinimalCover G (c10Candidate G vertices) := by
-  unfold c10Candidate c10Repair
-  exact prune_isMinimalCover G vertices _
-    (residual_cover_union G _ _
-      (greedyMatching_spec (residualGraph G (hittingSelected G)) vertices complete).2)
-    (fun v _ => complete v)
-
 /-- Replace `current` by `candidate` when `candidate` is a smaller cover. -/
 def chooseSmaller (G : SimpleGraph V) [DecidableRel G.Adj] (current candidate : Finset V) :
     Finset V :=
@@ -222,17 +202,18 @@ theorem chooseSmaller_spec (G : SimpleGraph V) [DecidableRel G.Adj] (current can
   · exact ⟨hd, h.1.le, le_rfl⟩
   · exact ⟨hc, le_rfl, Nat.le_of_not_gt (fun lt => h ⟨lt, hd.1⟩)⟩
 
-/-- Executable reference pipeline for finite graphs. The input list fixes the
-tie-breaking order. Search budgets count tested triples and fold work. -/
-def referenceVarela (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (swapBudget foldBudget : ℕ) : Finset V :=
+/-- The result, matching and pruned matching cover of the Varela 0.3.8 reference run. -/
+def referenceVarelaRun (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
+    (swapBudget foldBudget : ℕ) : Finset V × Finset (V × V) × Finset V :=
   let M := greedyMatching vertices fun u v => decide (G.Adj u v)
   let improved := runImprovers G vertices (consensusSolver vertices foldBudget)
     (reductionCandidate G vertices foldBudget) (c9Candidate G vertices 8) swapBudget M.card
   let matched := prune G vertices (matchingEndpoints M)
-  let hitting := runImprovers G vertices (consensusSolver vertices foldBudget)
-    (reductionCandidate G vertices foldBudget) (c10Candidate G vertices) swapBudget M.card
-  chooseSmaller G (chooseSmaller G improved matched) hitting
+  (chooseSmaller G improved matched, M, matched)
+
+def referenceVarela (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
+    (swapBudget foldBudget : ℕ) : Finset V :=
+  (referenceVarelaRun G vertices swapBudget foldBudget).1
 
 private theorem referenceVarela_properties (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
     (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
@@ -240,22 +221,16 @@ private theorem referenceVarela_properties (G : SimpleGraph V) [DecidableRel G.A
     IsMinimalCover G (referenceVarela G vertices swapBudget foldBudget) ∧
       (referenceVarela G vertices swapBudget foldBudget).card ≤ (c9Candidate G vertices 8).card ∧
       (referenceVarela G vertices swapBudget foldBudget).card ≤
-        (prune G vertices (matchingEndpoints M)).card ∧
-      (referenceVarela G vertices swapBudget foldBudget).card ≤
-        (c10Candidate G vertices).card := by
+        (prune G vertices (matchingEndpoints M)).card := by
   let M := greedyMatching vertices fun u v => decide (G.Adj u v)
   have hImproved := runImprovers_spec G vertices complete (consensusSolver vertices foldBudget)
     (reductionCandidate G vertices foldBudget) (c9Candidate G vertices 8) swapBudget M.card
     (c9Candidate_cover G vertices 8)
   have hMatched := prune_isMinimalCover G vertices (matchingEndpoints M)
     (greedyMatching_spec G vertices complete).2 (fun v _ => complete v)
-  have hHitting := runImprovers_spec G vertices complete (consensusSolver vertices foldBudget)
-    (reductionCandidate G vertices foldBudget) (c10Candidate G vertices) swapBudget M.card
-    (c10Candidate_minimal G vertices complete).1
   have h1 := chooseSmaller_spec G _ _ hImproved.1 hMatched
-  have h2 := chooseSmaller_spec G _ _ h1.1 hHitting.1
-  simp only [referenceVarela]
-  exact ⟨h2.1, h2.2.1.trans (h1.2.1.trans hImproved.2), h2.2.1.trans h1.2.2, h2.2.2.trans hHitting.2⟩
+  simp only [referenceVarela, referenceVarelaRun]
+  exact ⟨h1.1, h1.2.1.trans hImproved.2, h1.2.2⟩
 
 theorem referenceVarela_spec (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
     (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
@@ -264,23 +239,45 @@ theorem referenceVarela_spec (G : SimpleGraph V) [DecidableRel G.Adj] (vertices 
   have h := referenceVarela_properties G vertices complete swapBudget foldBudget
   exact ⟨h.1, h.2.1⟩
 
-theorem referenceVarela_card_le_c10 (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
-    (referenceVarela G vertices swapBudget foldBudget).card ≤ (c10Candidate G vertices).card :=
-  (referenceVarela_properties G vertices complete swapBudget foldBudget).2.2.2
+theorem referenceVarela_class_certificate {I : Type} [Fintype I] [DecidableEq I] (G : SimpleGraph V)
+    [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
+    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) (part : V → I)
+    (respects : ∀ u v, G.Adj u v → part u = part v) :
+    let M := greedyMatching vertices fun u v => decide (G.Adj u v)
+    let z := unprunedClassCount M (prune G vertices (matchingEndpoints M)) part
+    M.card + z ≤ D.card ∧
+      (referenceVarela G vertices swapBudget foldBudget).card + edgeClassCount G part + z ≤
+        2 * D.card := by
+  let M := greedyMatching vertices fun u v => decide (G.Adj u v)
+  have hm := greedyMatching_spec G vertices complete
+  have hMatched := prune_isMinimalCover G vertices (matchingEndpoints M) hm.2
+    (fun v _ => complete v)
+  have certificate := minimalMatchingCover_class_certificate G M _ D hm.1 hMatched
+    (prune_subset_proof G vertices (matchingEndpoints M)) hD part respects
+  have hSize := (referenceVarela_properties G vertices complete swapBudget foldBudget).2.2
+  exact ⟨certificate.1, (Nat.add_le_add_right
+    (Nat.add_le_add_right hSize (edgeClassCount G part)) _).trans certificate.2⟩
 
 theorem referenceVarela_class_bound {I : Type} [Fintype I] [DecidableEq I] (G : SimpleGraph V)
     [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
     (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) (part : V → I)
     (respects : ∀ u v, G.Adj u v → part u = part v) :
-    (referenceVarela G vertices swapBudget foldBudget).card + edgeClassCount G part ≤ 2 * D.card := by
-  let M := greedyMatching vertices fun u v => decide (G.Adj u v)
-  have hm := greedyMatching_spec G vertices complete
-  have hMatched := prune_isMinimalCover G vertices (matchingEndpoints M) hm.2
-    (fun v _ => complete v)
-  exact (Nat.add_le_add_right (referenceVarela_properties G vertices complete swapBudget foldBudget).2.2.1 _).trans
-    (minimalMatchingCover_class_bound G M _ D hm.1 hMatched
-      (prune_subset_proof G vertices (matchingEndpoints M)) hD part respects)
+    (referenceVarela G vertices swapBudget foldBudget).card + edgeClassCount G part ≤ 2 * D.card :=
+  (Nat.le_add_right _ _).trans
+    (referenceVarela_class_certificate G vertices complete swapBudget foldBudget D hD part respects).2
+
+theorem referenceVarela_component_certificate (G : SimpleGraph V)
+    [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
+    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) :
+    let M := greedyMatching vertices fun u v => decide (G.Adj u v)
+    let z := unprunedComponentCount G M (prune G vertices (matchingEndpoints M))
+    M.card + z ≤ D.card ∧
+      (referenceVarela G vertices swapBudget foldBudget).card + edgeComponentCount G + z ≤
+        2 * D.card := by
+  classical
+  let _ : Fintype G.ConnectedComponent := Fintype.ofFinite _
+  exact referenceVarela_class_certificate G vertices complete swapBudget foldBudget D hD
+    G.connectedComponentMk (fun _ _ edge => SimpleGraph.ConnectedComponent.connectedComponentMk_eq_of_adj edge)
 
 theorem referenceVarela_component_bound (G : SimpleGraph V)
     [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
@@ -299,6 +296,17 @@ theorem referenceVarela_ratio_of_size (G : SimpleGraph V)
   target_ratio_of_class_bound
     (referenceVarela_component_bound G vertices complete swapBudget foldBudget D hD) size
 
+theorem referenceVarela_ratio_of_pruning_count (G : SimpleGraph V)
+    [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
+    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D)
+    (size :
+      let M := greedyMatching vertices fun u v => decide (G.Adj u v)
+      D.card ≤ 1000000000 * (edgeComponentCount G +
+        unprunedComponentCount G M (prune G vertices (matchingEndpoints M)))) :
+    1000000000 * (referenceVarela G vertices swapBudget foldBudget).card ≤ 1999999999 * D.card := by
+  have bound := (referenceVarela_component_certificate G vertices complete swapBudget foldBudget D hD).2
+  exact target_ratio_of_class_bound (by simpa only [Nat.add_assoc] using bound) size
+
 theorem referenceVarela_degree_bound (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
     (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) (D : Finset V)
     (hD : IsCover G D) (Δ : ℕ) (hΔ : ∀ v, G.degree v ≤ Δ) :
@@ -306,143 +314,52 @@ theorem referenceVarela_degree_bound (G : SimpleGraph V) [DecidableRel G.Adj] (v
   minimal_cover_ratio_proof G _ D Δ hΔ
     (referenceVarela_spec G vertices complete swapBudget foldBudget).1 hD
 
-/-- Check the target ratio using integer arithmetic and a validated matching. -/
-def referenceRatioCertified (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (C : Finset V) : Bool :=
-  decide (1000000000 * C.card ≤
-    1999999999 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card)
+structure MatchingInfo where
+  matchingSize : ℕ
+  matchingCoverSize : ℕ
+  r : ℕ
+  z : ℕ
 
-theorem referenceVarela_ratio_of_certificate (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D)
-    (certified : referenceRatioCertified G vertices (referenceVarela G vertices swapBudget foldBudget)
-      = true) :
+def MatchingInfo.lowerBound (report : MatchingInfo) : ℕ :=
+  report.matchingSize + report.z
+
+def MatchingInfo.ratioCertified (report : MatchingInfo) (coverSize : ℕ) : Bool :=
+  decide (1000000000 * coverSize ≤ 1999999999 * report.lowerBound)
+
+/-- The Varela 0.3.8 certificate for supplied component or partition labels. -/
+def matchingInfoOnPartition {I : Type} [Fintype I] [DecidableEq I]
+    (M : Finset (V × V)) (B : Finset V) (part : V → I) : MatchingInfo :=
+  ⟨M.card, B.card, (M.image (fun e => part e.1)).card, unprunedClassCount M B part⟩
+
+def referenceVarelaWithCertificate {I : Type} [Fintype I] [DecidableEq I]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
+    (swapBudget foldBudget : ℕ) (part : V → I) : Finset V × MatchingInfo :=
+  let (C, M, B) := referenceVarelaRun G vertices swapBudget foldBudget
+  (C, matchingInfoOnPartition M B part)
+
+theorem referenceVarelaWithCertificate_spec {I : Type} [Fintype I] [DecidableEq I]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
+    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) (part : V → I)
+    (respects : ∀ u v, G.Adj u v → part u = part v) :
+    let (C, report) := referenceVarelaWithCertificate G vertices swapBudget foldBudget part
+    report.lowerBound ≤ D.card ∧ C.card + report.r + report.z ≤ 2 * D.card := by
+  have matching := greedyMatching_spec G vertices complete
+  have count := card_matching_classes G _ part matching.1 matching.2 respects
+  have bounds := referenceVarela_class_certificate G vertices complete swapBudget foldBudget D hD part respects
+  simpa only [referenceVarelaWithCertificate, referenceVarela, referenceVarelaRun,
+    matchingInfoOnPartition, MatchingInfo.lowerBound, count] using bounds
+
+theorem referenceVarela_ratio_of_partition_certificate {I : Type} [Fintype I] [DecidableEq I]
+    (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
+    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) (part : V → I)
+    (respects : ∀ u v, G.Adj u v → part u = part v)
+    (certified :
+      let (C, report) := referenceVarelaWithCertificate G vertices swapBudget foldBudget part
+      report.ratioCertified C.card = true) :
     1000000000 * (referenceVarela G vertices swapBudget foldBudget).card ≤ 1999999999 * D.card :=
-  matching_certified_ratio G _ _ D (greedyMatching_valid G vertices) hD
-    (of_decide_eq_true certified)
+  (of_decide_eq_true certified).trans
+    (Nat.mul_le_mul_left _
+      (referenceVarelaWithCertificate_spec G vertices complete swapBudget foldBudget D hD part respects).1)
 
-/-! ### Strategy c11: the hitting set built on the edges of the matching only -/
-
-/-- Weight of the pair integers of `u` in the c11 instance: only the edges of `M` contribute, and
-the degrees are those of `G`. -/
-def c11Weight (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset (V × V)) (u : V) : ℚ :=
-  (∑ e ∈ M.filter (fun e => e.1 = u), 1 / (G.degree e.2 : ℚ)) +
-    ∑ e ∈ M.filter (fun e => e.2 = u), 1 / (G.degree e.1 : ℚ)
-
-/-- The vertices of `V(M)` whose element `i_u` is chosen (a tie keeps `i_u`). -/
-def c11Selected (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset (V × V)) : Finset V :=
-  (matchingEndpoints M).filter fun u => 1 ≤ c11Weight G M u
-
-theorem c11Selected_subset (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset (V × V)) :
-    c11Selected G M ⊆ matchingEndpoints M :=
-  Finset.filter_subset _ _
-
-/-- The selected vertices together with the vertices of `V(M)` that have an uncovered edge. -/
-def c11Repair (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset (V × V)) : Finset V :=
-  c11Selected G M ∪ (matchingEndpoints M).filter fun u =>
-    u ∉ c11Selected G M ∧ ¬ ∀ w, G.Adj u w → w ∈ c11Selected G M
-
-theorem c11Repair_subset (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset (V × V)) :
-    c11Repair G M ⊆ matchingEndpoints M :=
-  Finset.union_subset (c11Selected_subset G M) (Finset.filter_subset _ _)
-
-/-- When `V(M)` covers every edge, the repaired set is a cover. -/
-theorem c11Repair_cover (G : SimpleGraph V) [DecidableRel G.Adj] (M : Finset (V × V))
-    (hmax : IsCover G (matchingEndpoints M)) : IsCover G (c11Repair G M) := by
-  intro u v h
-  by_cases hu : u ∈ c11Selected G M
-  · exact Or.inl (Finset.mem_union_left _ hu)
-  by_cases hv : v ∈ c11Selected G M
-  · exact Or.inr (Finset.mem_union_left _ hv)
-  rcases hmax u v h with hm | hm
-  · refine Or.inl (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hm, hu, ?_⟩))
-    intro hall
-    exact hv (hall v h)
-  · refine Or.inr (Finset.mem_union_right _ (Finset.mem_filter.mpr ⟨hm, hv, ?_⟩))
-    intro hall
-    exact hu (hall u (G.adj_symm h))
-
-/-- Strategy c11 before the improvers: the repaired set, pruned, for the greedy matching. -/
-def c11Candidate (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V) : Finset V :=
-  prune G vertices
-    (c11Repair G (greedyMatching vertices fun u v => decide (G.Adj u v)))
-
-theorem card_matchingEndpoints_le (M : Finset (V × V)) :
-    (matchingEndpoints M).card ≤ 2 * M.card := by
-  unfold matchingEndpoints
-  calc _ ≤ (M.image Prod.fst).card + (M.image Prod.snd).card := Finset.card_union_le _ _
-    _ ≤ M.card + M.card := Nat.add_le_add Finset.card_image_le Finset.card_image_le
-    _ = 2 * M.card := by omega
-
-theorem c11Candidate_minimal (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) : IsMinimalCover G (c11Candidate G vertices) :=
-  prune_isMinimalCover G vertices _
-    (c11Repair_cover G _ (greedyMatching_spec G vertices complete).2) (fun v _ => complete v)
-
-theorem c11Candidate_subset (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V) :
-    c11Candidate G vertices ⊆
-      matchingEndpoints (greedyMatching vertices fun u v => decide (G.Adj u v)) :=
-  (prune_subset_proof G vertices _).trans (c11Repair_subset G _)
-
-/-- `c11Candidate` has at most `2 |M|` vertices. -/
-theorem c11Candidate_card_le (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V) :
-    (c11Candidate G vertices).card ≤
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card :=
-  (Finset.card_le_card (c11Candidate_subset G vertices)).trans (card_matchingEndpoints_le _)
-
-/-- Strategy c11 after the improvers of the reference pipeline. -/
-def c11Improved (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (swapBudget foldBudget : ℕ) : Finset V :=
-  runImprovers G vertices (consensusSolver vertices foldBudget)
-    (reductionCandidate G vertices foldBudget) (c11Candidate G vertices) swapBudget
-    (greedyMatching vertices fun u v => decide (G.Adj u v)).card
-
-theorem c11Improved_spec (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
-    IsMinimalCover G (c11Improved G vertices swapBudget foldBudget) ∧
-      (c11Improved G vertices swapBudget foldBudget).card ≤ (c11Candidate G vertices).card :=
-  runImprovers_spec G vertices complete (consensusSolver vertices foldBudget)
-    (reductionCandidate G vertices foldBudget) (c11Candidate G vertices) swapBudget _
-    (c11Candidate_minimal G vertices complete).1
-
-/-- `|c11_improved| ≤ 2 |M|` for the greedy matching `M` (Proposition `prop:cthirteen`). -/
-theorem c11Improved_card_le (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
-    (c11Improved G vertices swapBudget foldBudget).card ≤
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card :=
-  (c11Improved_spec G vertices complete swapBudget foldBudget).2.trans
-    (c11Candidate_card_le G vertices)
-
-/-- The reference pipeline with the c11 candidate appended to the comparison. -/
-def referenceVarelaC11 (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (swapBudget foldBudget : ℕ) : Finset V :=
-  chooseSmaller G (referenceVarela G vertices swapBudget foldBudget)
-    (c11Improved G vertices swapBudget foldBudget)
-
-theorem referenceVarelaC11_spec (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
-    IsMinimalCover G (referenceVarelaC11 G vertices swapBudget foldBudget) ∧
-      (referenceVarelaC11 G vertices swapBudget foldBudget).card ≤
-        (referenceVarela G vertices swapBudget foldBudget).card ∧
-      (referenceVarelaC11 G vertices swapBudget foldBudget).card ≤
-        (c11Improved G vertices swapBudget foldBudget).card :=
-  chooseSmaller_spec G _ _ (referenceVarela_spec G vertices complete swapBudget foldBudget).1
-    (c11Improved_spec G vertices complete swapBudget foldBudget).1
-
-/-- The final comparison with c11 preserves the unconditional component bound. -/
-theorem referenceVarelaC11_component_bound (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
-    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) :
-    (referenceVarelaC11 G vertices swapBudget foldBudget).card + edgeComponentCount G ≤
-      2 * D.card :=
-  (Nat.add_le_add_right
-    (referenceVarelaC11_spec G vertices complete swapBudget foldBudget).2.1 _).trans
-    (referenceVarela_component_bound G vertices complete swapBudget foldBudget D hD)
-
-theorem referenceVarelaC11_card_le_twice_matching (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
-    (referenceVarelaC11 G vertices swapBudget foldBudget).card ≤
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card :=
-  (referenceVarelaC11_spec G vertices complete swapBudget foldBudget).2.2.trans
-    (c11Improved_card_le G vertices complete swapBudget foldBudget)
 
 end Abrazo

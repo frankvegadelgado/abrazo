@@ -30,6 +30,28 @@ theorem matchingEndpoints_insert (M : Finset (V × V)) (u v : V) :
   ext x
   simp [matchingEndpoints, or_left_comm, or_comm]
 
+theorem card_matchingEndpoints_eq (G : SimpleGraph V) (M : Finset (V × V))
+    (hM : IsMatching G M) : (matchingEndpoints M).card = 2 * M.card := by
+  have h₁ : (M.image Prod.fst).card = M.card :=
+    Finset.card_image_of_injOn fun e he f hf h =>
+      hM.2 e he f hf e.1 (Or.inl rfl) (Or.inl h)
+  have h₂ : (M.image Prod.snd).card = M.card :=
+    Finset.card_image_of_injOn fun e he f hf h =>
+      hM.2 e he f hf e.2 (Or.inr rfl) (Or.inr h)
+  have disjoint : Disjoint (M.image Prod.fst) (M.image Prod.snd) := by
+    rw [Finset.disjoint_left]
+    intro a ha hb
+    obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp ha
+    obtain ⟨f, hf, hef⟩ := Finset.mem_image.mp hb
+    have hfe : f = e := hM.2 f hf e he e.1 (Or.inr hef.symm) (Or.inl rfl)
+    rw [hfe] at hef
+    have edge := hM.1 e he
+    rw [hef] at edge
+    exact G.irrefl edge
+  unfold matchingEndpoints
+  rw [Finset.card_union_of_disjoint disjoint, h₁, h₂]
+  omega
+
 theorem isMatching_insert (G : SimpleGraph V) (M : Finset (V × V)) (u v : V)
     (hM : IsMatching G M) (edge : G.Adj u v)
     (hu : u ∉ matchingEndpoints M) (hv : v ∉ matchingEndpoints M) :
@@ -59,12 +81,7 @@ theorem minimalMatchingCover_lt_two (G : SimpleGraph V) (M : Finset (V × V))
     (hsub : C ⊆ matchingEndpoints M) (hD : IsCover G D) (positive : 0 < D.card) :
     C.card + 1 ≤ 2 * D.card := by
   let endpoints := matchingEndpoints M
-  have hsize : endpoints.card ≤ 2 * M.card := by
-    unfold endpoints matchingEndpoints
-    exact (Finset.card_union_le _ _).trans (by
-      have h₁ := Finset.card_image_le (s := M) (f := Prod.fst)
-      have h₂ := Finset.card_image_le (s := M) (f := Prod.snd)
-      omega)
+  have hsize : endpoints.card = 2 * M.card := card_matchingEndpoints_eq G M hM
   have hbound := matching_lower_bound G M D hM hD
   have hcard : C.card ≤ endpoints.card := Finset.card_le_card hsub
   by_contra h
@@ -102,20 +119,55 @@ noncomputable def edgeClassCount (G : SimpleGraph V) (part : V → I) : ℕ := b
   classical
   exact (Finset.univ.filter fun i => ∃ u v, (graphOnClass G part i).Adj u v).card
 
-theorem minimalMatchingCover_class_bound (G : SimpleGraph V) (M : Finset (V × V))
+theorem card_matching_classes (G : SimpleGraph V) (M : Finset (V × V)) (part : V → I)
+    (hM : IsMatching G M) (maximal : IsCover G (matchingEndpoints M))
+    (respects : ∀ u v, G.Adj u v → part u = part v) :
+    (M.image (fun e => part e.1)).card = edgeClassCount G part := by
+  classical
+  unfold edgeClassCount
+  congr 1
+  ext i
+  constructor
+  · intro hi
+    obtain ⟨e, he, hp⟩ := Finset.mem_image.mp hi
+    have edge := hM.1 e he
+    exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, e.1, e.2, edge, hp,
+      (respects _ _ edge).symm.trans hp⟩
+  · intro hi
+    obtain ⟨u, v, edge, hu, hv⟩ := (Finset.mem_filter.mp hi).2
+    have endpoint (x : V) (hx : part x = i) (hmem : x ∈ matchingEndpoints M) :
+        i ∈ M.image (fun e => part e.1) := by
+      obtain ⟨e, he, rfl | rfl⟩ := mem_matchingEndpoints.mp hmem
+      · exact Finset.mem_image.mpr ⟨e, he, hx⟩
+      · exact Finset.mem_image.mpr ⟨e, he, (respects _ _ (hM.1 e he)).trans hx⟩
+    exact (maximal u v edge).elim (endpoint u hu) (endpoint v hv)
+
+/-- Count classes where a nonempty matching lost no endpoints during pruning. -/
+def unprunedClassCount (M : Finset (V × V)) (B : Finset V) (part : V → I) : ℕ :=
+  (Finset.univ.filter fun i =>
+    let edges := M.filter fun e => part e.1 = i
+    edges.Nonempty ∧ (B.filter fun v => part v = i).card = 2 * edges.card).card
+
+theorem minimalMatchingCover_class_certificate (G : SimpleGraph V) (M : Finset (V × V))
     (C D : Finset V) (hM : IsMatching G M) (hC : IsMinimalCover G C)
     (hsub : C ⊆ matchingEndpoints M) (hD : IsCover G D) (part : V → I)
     (respects : ∀ u v, G.Adj u v → part u = part v) :
-    C.card + edgeClassCount G part ≤ 2 * D.card := by
+    M.card + unprunedClassCount M C part ≤ D.card ∧
+      C.card + edgeClassCount G part + unprunedClassCount M C part ≤ 2 * D.card := by
   classical
   let cut := fun (S : Finset V) i => S.filter (fun v => part v = i)
   let counted := Finset.univ.filter fun i => ∃ u v, (graphOnClass G part i).Adj u v
+  let edges := fun i => M.filter fun e => part e.1 = i
+  let unpruned := Finset.univ.filter fun i =>
+    (edges i).Nonempty ∧ (cut C i).card = 2 * (edges i).card
   have perClass (i : I) :
-      (cut C i).card + (if i ∈ counted then 1 else 0) ≤ 2 * (cut D i).card := by
+      (edges i).card + (if i ∈ unpruned then 1 else 0) ≤ (cut D i).card ∧
+      (cut C i).card + (if i ∈ counted then 1 else 0) +
+        (if i ∈ unpruned then 1 else 0) ≤ 2 * (cut D i).card := by
     by_cases hi : i ∈ counted
     · rw [ite_eq_left hi]
       let G' := graphOnClass G part i
-      let M' := M.filter fun e => part e.1 = i
+      let M' := edges i
       have hm' : IsMatching G' M' := by
         refine ⟨?_, fun e he f hf v hv hv' =>
           hM.2 e (Finset.mem_filter.mp he).1 f (Finset.mem_filter.mp hf).1 v hv hv'⟩
@@ -148,7 +200,15 @@ theorem minimalMatchingCover_class_bound (G : SimpleGraph V) (M : Finset (V × V
       obtain ⟨u, v, edge⟩ := (Finset.mem_filter.mp hi).2
       have positive : 0 < (cut D i).card := Finset.card_pos.mpr
         ((hd' u v edge).elim (fun h => ⟨u, h⟩) (fun h => ⟨v, h⟩))
-      exact minimalMatchingCover_lt_two G' M' _ _ hm' hc' hsub' hd' positive
+      have strict := minimalMatchingCover_lt_two G' M' _ _ hm' hc' hsub' hd' positive
+      have lower := matching_lower_bound G' M' _ hm' hd'
+      by_cases hu : i ∈ unpruned
+      · have heq : (cut C i).card = 2 * (edges i).card := (Finset.mem_filter.mp hu).2.2
+        change (edges i).card ≤ (cut D i).card at lower
+        simp only [ite_eq_left hu]
+        omega
+      · simp only [ite_eq_right hu, Nat.add_zero]
+        exact ⟨lower, strict⟩
     · have hempty : cut C i = ∅ := by
         apply Finset.eq_empty_iff_forall_notMem.mpr
         intro v hv
@@ -156,21 +216,51 @@ theorem minimalMatchingCover_class_bound (G : SimpleGraph V) (M : Finset (V × V
         have hvp := (Finset.mem_filter.mp hv).2
         exact hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, v, w,
           hw, hvp, (respects _ _ hw).symm.trans hvp⟩)
-      simp [hi, hempty]
+      have hEdges : edges i = ∅ := by
+        apply Finset.eq_empty_iff_forall_notMem.mpr
+        intro e he
+        obtain ⟨heM, hp⟩ := Finset.mem_filter.mp he
+        have h := hM.1 e heM
+        exact hi (Finset.mem_filter.mpr ⟨Finset.mem_univ _, e.1, e.2, h, hp,
+          (respects _ _ h).symm.trans hp⟩)
+      have hu : i ∉ unpruned := fun h =>
+        (Finset.not_nonempty_empty (α := V × V)) (hEdges ▸ (Finset.mem_filter.mp h).2.1)
+      simp [hi, hempty, hEdges, hu]
   have counts (S : Finset V) : S.card = ∑ i : I, (cut S i).card :=
     Finset.card_eq_sum_card_fiberwise (f := part) (fun _ _ => Finset.mem_univ _)
-  have rcount : (∑ i : I, if i ∈ counted then 1 else 0) = counted.card := by
+  have indicator (s : Finset I) : (∑ i : I, if i ∈ s then 1 else 0) = s.card := by
     rw [← Finset.sum_filter]
     simp
-  have total := Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset I)) => perClass i)
-  change C.card + counted.card ≤ 2 * D.card
-  simpa only [two_mul, Finset.sum_add_distrib, ← counts, rcount] using total
+  have ecount : M.card = ∑ i : I, (edges i).card :=
+    Finset.card_eq_sum_card_fiberwise (f := fun e : V × V => part e.1)
+      (fun _ _ => Finset.mem_univ _)
+  change M.card + unpruned.card ≤ D.card ∧
+    C.card + counted.card + unpruned.card ≤ 2 * D.card
+  constructor
+  · have total := Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset I)) => (perClass i).1)
+    simpa only [Finset.sum_add_distrib, ← ecount, ← counts, indicator] using total
+  · have total := Finset.sum_le_sum (fun i (_ : i ∈ (Finset.univ : Finset I)) => (perClass i).2)
+    simpa only [two_mul, Finset.sum_add_distrib, ← counts, indicator] using total
+
+theorem minimalMatchingCover_class_bound (G : SimpleGraph V) (M : Finset (V × V))
+    (C D : Finset V) (hM : IsMatching G M) (hC : IsMinimalCover G C)
+    (hsub : C ⊆ matchingEndpoints M) (hD : IsCover G D) (part : V → I)
+    (respects : ∀ u v, G.Adj u v → part u = part v) :
+    C.card + edgeClassCount G part ≤ 2 * D.card :=
+  (Nat.le_add_right _ _).trans
+    (minimalMatchingCover_class_certificate G M C D hM hC hsub hD part respects).2
 
 /-- The number of connected components containing at least one edge. -/
 noncomputable def edgeComponentCount [Fintype V] (G : SimpleGraph V) : ℕ := by
   classical
   letI : Fintype G.ConnectedComponent := Fintype.ofFinite _
   exact edgeClassCount G G.connectedComponentMk
+
+noncomputable def unprunedComponentCount [Fintype V] (G : SimpleGraph V)
+    (M : Finset (V × V)) (B : Finset V) : ℕ := by
+  classical
+  letI : Fintype G.ConnectedComponent := Fintype.ofFinite _
+  exact unprunedClassCount M B G.connectedComponentMk
 
 theorem target_ratio_of_class_bound {c d r : ℕ}
     (bound : c + r ≤ 2 * d) (size : d ≤ 1000000000 * r) :

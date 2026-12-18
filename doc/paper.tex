@@ -10,24 +10,141 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\title{Subexponential Algorithms for Unique Games and Varela on Reduction Images}
+\title{A Matching Certificate for Varela 0.3.8}
 \author{Frank Vega}
 \address{Information Physics Institute, 840 W 67th St, Hialeah, FL 33012, USA}
 \email{vega.frank@gmail.com}
 \date{December 18, 2026}
 \subjclass[2020]{68W25, 68Q25, 05C69, 05C85}
-\keywords{Unique Games, Exponential Time Hypothesis, subexponential algorithms, vertex cover, bipartite layers, exact hitting set, approximation algorithm, local search, Lean 4}
+\keywords{vertex cover, maximal matching, approximation certificate, bipartite layers, Lean 4}
 \begin{document}
 \begin{abstract}
-We state the consequence of the subexponential Unique Games algorithm of Arora, Barak and Steurer for SAT under an explicit hypothesis on the size of a reduction, its form for sparse 3-SAT in relation to the Exponential Time Hypothesis, and the behaviour of Varela, an approximation algorithm for vertex cover, on the images of such a reduction. Varela returns in linear time a cover $C$ with $|C|\le 2\tau(G)-r$, where $r$ counts connected components with an edge. Lean~4 states the composition.
+Varela~0.3.8 compares the improved bipartite-layer cover with a pruned maximal-matching cover. Let $r$ count components containing an edge, and let $z$ count those in which pruning removes no matching endpoint. We prove that the output $C$ satisfies $|C|+r+z\le2\tau(G)$ and that the matching $M$ yields the lower bound $|M|+z\le\tau(G)$. We classify the connected triangle-free graphs on which the component bound certifies a factor of $\sqrt{2}$ and give a triangle-free family with NP-hard exact Vertex Cover on which the bound yields a factor of $5/4$.
 \end{abstract}
 \maketitle
 
 \section{Introduction}
 Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|$ vertices and $m=|E|$ edges. A set $C\subseteq V$ is a \emph{vertex cover} when every edge has an endpoint in $C$, and $\tau(G)$ denotes the minimum size of a vertex cover. Computing $\tau(G)$ is NP-hard~\cite{Karp1972}, and approximating it within any constant factor smaller than $2$ is hard under the Unique Games Conjecture~\cite{KhotRegev2008}.
 
-Varela~\cite{Varela2026} removes self-loops and isolated vertices before solving the resulting simple graph. The bounds in this paper refer to that graph.
+Varela~0.3.8~\cite{Varela2026} retains the c9 pipeline and three improvers from version~0.3.7. It adds a final comparison with a pruned maximal-matching cover and can report the resulting certificate. All bounds refer to the graph after removing self-loops and isolated vertices.
 
+\section{The algorithm}\label{sec:algorithm}
+Algorithm~\ref{alg:varela} uses Salvador's bipartite-layer strategy c9 and its three improvers~\cite{Salvador2026}. The bipartite solver starts from a greedy maximal matching, performs bounded Hopcroft--Karp phases~\cite{HopcroftKarp1973}, and constructs covers from alternating reachability. Each improver accepts a proposal when it is a valid cover no larger than its input. The two steps after the final c9 pruning add Salvador's maximal-matching candidate c2 and compare it with the improved cover.
+
+\begin{algorithm}[htbp]
+\caption{Varela 0.3.8}\label{alg:varela}
+\begin{algorithmic}[1]
+\Require Simple undirected graph $G=(V,E)$ without isolated vertices or self-loops
+\Ensure Vertex cover $C\subseteq V$
+\State $C_0 \gets \emptyset$
+\For{each connected component $K$ of $G$}
+  \If{$K$ is bipartite}
+    \State $C_0 \gets C_0 \cup \mathrm{BipartiteCover}(K)$
+    \Statex \hspace{\algorithmicindent}\textit{// matching + bounded HK phases + K\H{o}nig}
+  \Else
+    \State Build bipartite edge layers $L_0,\dots,L_{t-1}$ of $K$ by majority 2-colouring
+    \State Try up to $O(1)$ orders $\pi$ of the layers; for each order, solve layers
+    \Statex \hspace{\algorithmicindent}with vertices already selected discarded; keep the smallest cover of $K$
+    \State $C_0 \gets C_0 \cup$ (best layer-order cover of $K$)
+  \EndIf
+\EndFor
+\State $C_0 \gets \mathrm{Prune}(G, C_0)$
+\Statex \hspace{\algorithmicindent}\textit{// drop vertices whose neighbours all lie in the cover}
+\State $C \gets \mathrm{LocalSearch}(G, C_0)$ \Comment{budgeted $(1,2)$-swaps}
+\State $C \gets \mathrm{ReduceSearch}(G, C)$ \Comment{swaps + exact reductions / folds}
+\State $C \gets \mathrm{ConsensusForce}(G, C)$
+\Statex \hspace{\algorithmicindent}\textit{// force vertices agreed by the pool; re-solve residual}
+\State $C \gets \mathrm{Prune}(G,C)$
+\State $M \gets$ a greedy maximal matching of $G$
+\State $B \gets \mathrm{Prune}(G,V(M))$ \Comment{$V(M)$ is the set of endpoints}
+\State \Return the smaller of $C$ and $B$, retaining $C$ on ties
+\end{algorithmic}
+\end{algorithm}
+
+\section{Correctness and approximation ratio}\label{sec:ratio}
+\begin{theorem}\label{thm:general}
+Let $B$ be the pruned endpoint cover of the maximal matching $M$ used in the final comparison. Let $r$ count the connected components with an edge, and $z$ count those in which $B$ retains every matching endpoint. The returned cover $C$ is minimal, and
+\[
+ |M|+z\le \tau(G), \qquad |C|+r+z\le 2\tau(G).
+\]
+Its complement is a maximal independent set.
+\end{theorem}
+\begin{proof}
+The c9 cover meets each edge in the layer where it is processed or at a vertex selected earlier, and the improvers accept only valid covers no larger than their input. The maximal-matching endpoints cover every edge since an edge disjoint from those endpoints would extend the matching. Pruning removes a vertex only when its neighbours are already in the cover, so it preserves validity. Every retained vertex has a neighbour outside the cover when visited, and that neighbour stays outside. Thus each of the final candidates ($C$ and $B$) is a minimal cover and its complement is maximal independent.
+
+Fix an edge-containing component $K$. Write $m_K=|M\cap E(K)|$, $b_K=|B\cap V(K)|$, and let $z_K$ be one if $b_K=2m_K$ and zero otherwise. Every cover meets the matching, so $\tau(K)\ge m_K$. If $\tau(K)=m_K$, any optimum uses exactly one endpoint of each matching edge and contains no vertices outside the endpoint set. An endpoint omitted by the optimum has all its neighbours in the optimum. Pruning therefore removes a vertex in $K$: if every endpoint were retained, the omitted one could have been removed when visited. Thus $z_K=1$ implies $\tau(K)\ge m_K+1$.
+
+In all cases $\tau(K)\ge m_K+z_K$ and $b_K\le 2m_K-1+z_K$, so $b_K+1+z_K\le 2\tau(K)$. Sum over the edge-containing components and use $|C|\le |B|$.
+\end{proof}
+
+The quantity $|M|+z$ is an input-specific lower certificate. For example, on a disjoint union of $q$ triangles the matching has $q$ edges and pruning removes no endpoints. The certificate gives $\tau(G)\ge2q$, which matches the returned cover. The matching count alone gives only $\tau(G)\ge q$.
+
+When $\tau(G)>0$, the component bound gives the factor $2-(r+z)/\tau(G)$, so the factor is at most $1.999999999$ whenever $\tau(G)\le 10^9(r+z)$. A separate check using only observed sizes certifies that factor whenever $10^9|C|\le1999999999(|M|+z)$.
+
+The Python call \texttt{find\_vertex\_cover(graph, info=info)} returns $C$ and writes the certificate to the supplied dictionary. It reports the matching size $|M|$, the pruned matching-cover size $|B|$, the counts $r$ and $z$, the lower bound $|M|+z$, and the Boolean result of the integer ratio check above. Edgeless inputs report zero counts and pass the integer check.
+
+We ran Varela 0.3.8 on the $1245$ graphs with an edge in NetworkX's \texttt{graph\_atlas\_g} and checked both inequalities against exact optima. The lower certificate $|M|+z$ strictly improved on $|M|$ for $148$ graphs, reaching the optimum on $64$ of those.
+
+\section{Triangle-free graphs}\label{sec:triangle-free}
+
+An edgeless connected graph has optimum zero and Varela returns the empty cover. On a connected graph with an edge, $r=1$. Write $S$ for the endpoints of the maximal matching $M$. The certificate bit $z$ is one exactly when $S$ is already a minimal cover. Indeed, pruning only deletes vertices and finishes with a minimal cover. The inequality $(2-\sqrt{2})\tau(G)\le 1+z$ suffices for the component bound to certify $|C|\le\sqrt{2}\,\tau(G)$.
+
+\begin{theorem}\label{thm:triangle-free-classification}
+Let $G$ be connected and triangle-free with at least one edge, and fix the maximal matching $M$. Then $(2-\sqrt{2})\tau(G)\le 1+z$ holds exactly in the following cases.
+\begin{enumerate}
+\item $G$ is a star, including a single edge.
+\item $G$ is a double star with a leaf at each of its two centres, and $M$ consists of the edge joining the centres.
+\item $M$ has two edges, $S$ is a minimal cover, and two distinct nonadjacent vertices of $S$ have the same singleton neighbourhood outside $S$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Since $4/3\le\sqrt{2}<3/2$ and $\tau(G)$ is an integer, the numerical condition is equivalent to $\tau(G)\le1$ when $z=0$ and to $\tau(G)\le3$ when $z=1$. In the first case, a one-vertex cover contains the centre of a star: every other vertex must be adjacent to it by connectivity.
+
+For $z=1$, Theorem~\ref{thm:general} gives $1\le |M|\le\tau(G)-1\le2$. If $M=\{ab\}$, then $\{a,b\}$ is a minimal cover, so each centre has a neighbour outside $\{a,b\}$. Every outside vertex is adjacent to at least one centre by connectivity and to at most one by triangle-freeness. This gives case~2. If $|M|=2$, then $\tau(G)=3$ and $|S|=4$. A minimum cover intersects $S$ in at least two vertices to meet the matching, and it cannot lie inside $S$ because $S$ is minimal. It therefore contains two vertices of $S$ and one vertex $w$ outside $S$. The omitted endpoints are nonadjacent. Each has an outside neighbour by minimality of $S$, and all its outside neighbours must equal $w$.
+
+Conversely, a star has a cover of size one. In case~2 the centre pair is a minimal cover of size two. In case~3, removing the two given endpoints from $S$ and adding their common outside neighbour produces a cover of size three. The size and the bit $z$ in each case give the required numerical condition.
+\end{proof}
+
+\begin{theorem}\label{thm:padded-hardness}
+There is a polynomial-time transformation from arbitrary Vertex Cover instances to a family of triangle-free graphs on which exact Vertex Cover is NP-hard and Varela 0.3.8 has approximation factor at most $5/4$.
+\end{theorem}
+\begin{proof}
+Given a graph $F$ with $m$ edges, form $H$ by replacing each edge $uv$ by a path $u,a_{uv},b_{uv},v$ with private internal vertices. This graph is triangle-free. Fix a set $S$ of original vertices. For each path, covering it requires at least one internal vertex for the middle edge, and requires both internal vertices if neither original endpoint lies in $S$. These requirements are sufficient: if an original endpoint is missing, choose the internal vertex next to it, and if both original endpoints are in $S$, choose either internal vertex. Thus a cover of $F$ extends to one of $H$ with $m$ additional vertices. Conversely, from a cover of $H$ keep its original vertices, and add one endpoint of each original edge missed by them. Each such edge has already incurred a second internal vertex in the cover of $H$. Consequently $\tau(H)=m+\tau(F)$.
+
+Let $N=|V(H)|$ and let $G$ be the disjoint union of $H$ with $3N$ independent copies of $K_2$. The padding preserves triangle-freeness and contributes $3N$ to the optimum. The decision reduction sends $(F,k)$ to $(G,k+m+3N)$ and preserves the answer in both directions. The construction has linear size in the vertex and edge lists, so the exact hardness follows from Vertex Cover's NP-completeness~\cite{Karp1972}.
+
+Each padding edge contributes one to $r$. Theorem~\ref{thm:general} and $\tau(H)\le N$ give
+\[
+ |C|+3N\le 2\tau(G),\qquad
+ \tau(G)=\tau(H)+3N\le4N,\qquad
+ 4|C|\le 5\tau(G).
+\]
+The last inequality includes the empty input without requiring a ratio with zero denominator.
+\end{proof}
+
+The reduction preserves a one-unit difference in optimum values. At the positive padded threshold $k'=k+m+3N$, the separation between $k'$ and $k'+1$ is only the factor $1+1/k'$, which can approach one as the family grows. The complexity conclusion concerns deciding an exact threshold on the padded family. A hardness-of-approximation conclusion would require a reduction with a suitable multiplicative gap. The family-specific $5/4$ guarantee leaves the unrestricted Unique Games barrier intact.
+
+\section{Running time}\label{sec:time}
+The added matching computation, pruning pass, and component counts use $O(n+m)$ operations with constant-time adjacency lookups and updates. Varela 0.3.7 uses comparison sorting for degree-ordered pruning. Under the fixed-budget analysis of c9 and its improvers, the combined implementation has an $O(m+n\log(n+1))$ operation bound including those sorts.
+
+\section{Lean formalization}\label{sec:lean}
+The Lean reference solver implements the two-candidate comparison in Algorithm~\ref{alg:varela}. Its theorem \texttt{referenceVarela\_component\_certificate} proves both inequalities of Theorem~\ref{thm:general} against every vertex cover $D$. The executable certificate takes component labels as input. Lean also proves the bounds for any supplied partition whose labels agree across every edge. Python computes the connected components internally. The reference and Python implementations can choose different maximal matchings and pruning orders.
+
+The module \texttt{Abrazo.TriangleFreeCases} verifies both directions of Theorem~\ref{thm:triangle-free-classification} using the pruning test for $z$. The module \texttt{Abrazo.PaddedHardness} verifies triangle-freeness, the output vertex count, both directions of the exact-threshold equivalence, and the $5/4$ bound for the reference solver. The proof of Theorem~\ref{thm:padded-hardness} supplies the construction time and invokes the classical NP-completeness of Vertex Cover.
+
+The Challenge and Solution also contain two separate statements about Unique Games.
+\begin{itemize}
+\item \texttt{ugc\_implies\_np\_subexp} composes the hardness reduction with a subexponential Unique Games solver (Proposition~\ref{prop:subexp}); the size hypothesis, the hardness implication and the existence of the solver are premises.
+\item \texttt{ugc\_implies\_sparse\_3sat\_subexp} derives the conclusion of Proposition~\ref{prop:eth} from that of Proposition~\ref{prop:subexp}.
+\end{itemize}
+The module \texttt{Abrazo.Hardness} also contains the following statements on the Lean reference implementation of Varela.
+\begin{itemize}
+\item \texttt{varelaAlgorithm\_minimal}: the output is a minimal vertex cover.
+\item \texttt{varelaAlgorithm\_bound}: $|C|+r\le2|D|$ for every vertex cover $D$, with $r$ the number of connected components containing an edge (Theorem~\ref{thm:general}).
+\item \texttt{varela\_above\_threshold\_on\_images}: on the images of a reduction, the output exceeds the threshold whenever every cover of the image does (Proposition~\ref{prop:varelaimage}).
+\end{itemize}
+
+\appendix
 \section{State of the art}\label{sec:soa}
 \begin{itemize}
 \item The size-blowup hypothesis of Section~\ref{sec:subexp} is not established. Arora, Barak and Steurer state that their results stop short of refuting the Unique Games Conjecture and only suggest that Unique Games is easier than NP-hard problems such as 3-SAT~\cite{AroraBarakSteurer2015}. Steurer's thesis states that hardness results based on the Unique Games Conjecture do not rule out subexponential algorithms~\cite{Steurer2010}.
@@ -57,10 +174,10 @@ A formula of this kind has size $N=O(n\log n)$. Apply Proposition~\ref{prop:sube
 \end{proof}
 
 \begin{proposition}[Varela on the images of $R$]\label{prop:varelaimage}
-Assume $H(\gamma)$. On the graph $G_\varphi$ (after the removal of self-loops and isolated vertices) Varela runs in time $O(N^{2\gamma})$, returns a vertex cover $C$ with $|C|+r\le2\tau(G_\varphi)$, and for every $t$ with $\tau(G_\varphi)>tn$ the output satisfies $|C|>tn$.
+Assume $H(\gamma)$. On the graph $G_\varphi$ after cleanup, Varela with the matching comparison runs in time $O(N^{2\gamma})$ and returns a cover $C$ with $|C|+r+z\le2\tau(G_\varphi)$. If $\tau(G_\varphi)>tn$, then $|C|>tn$.
 \end{proposition}
 \begin{proof}
-The graph has at most $N^{\gamma}$ vertices and at most $N^{2\gamma}$ edges, so $O(n+m)\le O(N^{2\gamma})$ by Section~\ref{sec:time}. Theorem~\ref{thm:general} gives the cover and the bound. If $\tau(G_\varphi)>tn$, every vertex cover has more than $tn$ vertices, in particular $C$.
+The graph has at most $N^{\gamma}$ vertices and at most $N^{2\gamma}$ edges, so the bound of Section~\ref{sec:time} is $O(N^{2\gamma})$. Theorem~\ref{thm:general} gives the cover and the bound. If $\tau(G_\varphi)>tn$, every vertex cover has more than $tn$ vertices, including $C$.
 \end{proof}
 
 \begin{proposition}\label{prop:varelasub}
@@ -72,133 +189,6 @@ The reduction and Varela take polynomial time by Proposition~\ref{prop:varelaima
 
 Lean states the composition in \texttt{ugc\_implies\_np\_subexp}.
 
-
-\section{Reduction of 3-SAT to vertex cover}\label{sec:sat}
-A 3-CNF formula $\varphi$ has $m$ clauses, and the $i$-th literal of clause $c$ is $\varphi(c,i)$ for $i\in\{0,1,2\}$.
-The graph $G_\varphi$ has vertex set $\{0,\dots,m-1\}\times\{0,1,2\}$, where $(c,i)$ is the occurrence of the $i$-th literal of clause $c$.
-Two distinct vertices are adjacent if they lie in the same clause, or if their literals are on the same variable with opposite signs.
-
-\begin{theorem}\label{thm:sat}
-$\varphi$ is satisfiable if and only if $G_\varphi$ has a vertex cover with at most $2m$ vertices.
-\end{theorem}
-\begin{proof}
-Let $\sigma$ satisfy $\varphi$, and choose for every clause $c$ an index $p(c)$ whose literal is true under $\sigma$. Let $C$ be the set of vertices $(c,i)$ with $i\ne p(c)$; then $|C|=2m$. Let $uv$ be an edge with both ends outside $C$, so $u=(c,p(c))$ and $v=(c',p(c'))$ are distinct. They are not in the same clause, since each clause has one vertex outside $C$. Hence their literals are on the same variable with opposite signs, but both are true under $\sigma$, a contradiction. So $C$ is a vertex cover.
-
-Conversely, let $C$ be a vertex cover with $|C|\le2m$. The three vertices of a clause are pairwise adjacent, so $C$ contains at least two of them. These bounds sum to $2m$, so $C$ contains exactly two vertices of every clause, and exactly one vertex $(c,i_c)$ of every clause is outside $C$. Define $\sigma(v)=\mathrm{true}$ if some $c$ has $\varphi(c,i_c)=(v,\mathrm{true})$, and $\sigma(v)=\mathrm{false}$ otherwise. If $\varphi(c,i_c)=(v,\mathrm{true})$, the literal is true. Suppose $\varphi(c,i_c)=(v,\mathrm{false})$ and $\sigma(v)=\mathrm{true}$. Then some $c'$ has $\varphi(c',i_{c'})=(v,\mathrm{true})$, and $(c,i_c)\ne(c',i_{c'})$ are adjacent with both ends outside $C$, a contradiction. So $\sigma$ makes the chosen literal of every clause true.
-\end{proof}
-
-Lean states the equivalence in \texttt{satisfiable\_iff\_cover}.
-
-\section{The algorithm}\label{sec:algorithm}
-Algorithm~\ref{alg:varela} uses Salvador's bipartite-layer strategy c9 and its three improvers~\cite{Salvador2026}. The bipartite solver starts from a greedy maximal matching, performs bounded Hopcroft--Karp phases~\cite{HopcroftKarp1973}, and constructs covers from alternating reachability. Each improver accepts a proposal when it is a valid cover no larger than its input. Strategy c10 (Section~\ref{sec:hitting}) selects vertices through a minimum-weight exact $2$-hitting set. Strategy c11 (Section~\ref{sec:cthirteen}) runs the same selection on the edges of the matching only. The final comparison uses Salvador's pruned maximal-matching candidate c2 and the improved c10 and c11 covers.
-
-\begin{algorithm}[htbp]
-\caption{Varela}\label{alg:varela}
-\begin{algorithmic}[1]
-\Require Simple undirected graph $G=(V,E)$ without isolated vertices or self-loops
-\Ensure Vertex cover $C\subseteq V$
-\State $C_0 \gets \emptyset$
-\For{each connected component $K$ of $G$}
-  \If{$K$ is bipartite}
-    \State $C_0 \gets C_0 \cup \mathrm{BipartiteCover}(K)$
-    \Statex \hspace{\algorithmicindent}\textit{// matching + bounded HK phases + K\H{o}nig}
-  \Else
-    \State Build bipartite edge layers $L_0,\dots,L_{t-1}$ of $K$ by majority 2-colouring
-    \State Try up to $O(1)$ orders $\pi$ of the layers; for each order, solve layers
-    \Statex \hspace{\algorithmicindent}with vertices already selected discarded; keep the smallest cover of $K$
-    \State $C_0 \gets C_0 \cup$ (best layer-order cover of $K$)
-  \EndIf
-\EndFor
-\State $C_0 \gets \mathrm{Prune}(G, C_0)$
-\Statex \hspace{\algorithmicindent}\textit{// drop vertices whose neighbours all lie in the cover}
-\State $C \gets \mathrm{LocalSearch}(G, C_0)$ \Comment{budgeted $(1,2)$-swaps}
-\State $C \gets \mathrm{ReduceSearch}(G, C)$ \Comment{swaps + exact reductions / folds}
-\State $C \gets \mathrm{ConsensusForce}(G, C)$
-\Statex \hspace{\algorithmicindent}\textit{// force vertices agreed by the pool; re-solve residual}
-\State $C \gets \mathrm{Prune}(G,C)$
-\State $S \gets \mathrm{HittingSelect}(G)$ \Comment{strategy c10, Section~\ref{sec:hitting}}
-\State $M_S \gets$ a greedy maximal matching of the edges of $G$ with no endpoint in $S$
-\State $C_{10} \gets \mathrm{Prune}(G,S\cup V(M_S))$
-\State $C_{10} \gets \mathrm{ConsensusForce}(G,\mathrm{ReduceSearch}(G,\mathrm{LocalSearch}(G,C_{10})))$, then $\mathrm{Prune}(G,C_{10})$
-\State $M \gets$ a greedy maximal matching of $G$
-\State $B \gets \mathrm{Prune}(G,V(M))$ \Comment{$V(M)$ is the set of endpoints}
-\State $C_{11} \gets$ the cover of Section~\ref{sec:cthirteen} built on the edges of $M$, then improved as $C_{10}$
-\State \Return the smallest of $C$, $B$, $C_{10}$ and $C_{11}$, retaining $C$, then $B$, then $C_{10}$, on ties
-\end{algorithmic}
-\end{algorithm}
-
-\section{Correctness and approximation ratio}\label{sec:ratio}
-\begin{theorem}\label{thm:general}
-Let $r$ be the number of connected components of $G$ that contain an edge. Varela returns a minimal vertex cover $C$ with $|C|\le 2\tau(G)-r$. Its complement is a maximal independent set.
-\end{theorem}
-\begin{proof}
-The c9 cover meets each edge in the layer where it is processed or at a vertex selected earlier. The maximal-matching endpoints cover every edge since an edge disjoint from those endpoints would extend the matching. The set $S\cup V(M_S)$ covers every edge for the same reason: an edge missed by $S$ and by $V(M_S)$ would extend $M_S$, and the improvers of $C_{10}$ accept only valid covers no larger than their input. Pruning removes a vertex only when its neighbours are already in the cover, so it preserves validity. Every retained vertex has a neighbour outside the cover when visited, and that neighbour stays outside. Thus each of the final candidates ($C$, $B$ and $C_{10}$) is a minimal cover and its complement is maximal independent.
-
-For each edge-containing component $K$, write $\tau_K=\tau(K)$ and let $M_K$ be the restriction of the matching to $K$. Every cover meets each edge of $M_K$ at a distinct vertex, so $|M_K|\le\tau_K$. If $|M_K|<\tau_K$, the endpoint set has at most $2\tau_K-2$ vertices. Otherwise a minimum cover of $K$ uses exactly one endpoint of each matching edge and contains no vertex outside the endpoint set. Take a matching endpoint outside this minimum cover. Every neighbour of that vertex belongs to the minimum cover and hence lies among the matching endpoints. If the pruning pass removed no vertex in $K$, this endpoint could be removed when visited, a contradiction. Thus $B$ contains at most $2\tau_K-1$ vertices from $K$.
-
-Summing over components gives $|B|\le 2\tau(G)-r$. The algorithm returns a cover no larger than $B$, whatever the sizes of $C_{10}$ and $C_{11}$.
-\end{proof}
-
-\section{The hitting-set strategy c10}\label{sec:hitting}
-Let $G=(V,E)$ be a simple graph without isolated vertices, $n=|V|$, and fix an indexing $u\mapsto i_u$ of the vertices by distinct integers in $\{1,\dots,n\}$. For an edge $\{u,v\}$ form the two sets of positive integers
-\[
-\bigl((n+1)\,i_u+i_v,\; i_u\bigr)\qquad\text{and}\qquad\bigl((n+1)\,i_v+i_u,\; i_v\bigr).
-\]
-Each element $i_u$ has weight $1$, and each element $(n+1)\,i_a+i_b$ has weight $1/\deg(b)$. Since $1\le i_b\le n$, the integer $(n+1)\,i_a+i_b$ determines the pair $(i_a,i_b)$, and it exceeds $n$, so it differs from every index. A set $H$ of integers is an \emph{exact hitting set} when $|H\cap S|=1$ for every set $S$ of the instance. Strategy c10 computes a minimum-weight exact hitting set $H$ and selects the vertices $u$ with $i_u\in H$.
-
-\begin{theorem}\label{thm:exact}
-Let $\mathcal S$ be a family of sets with at most two elements over a universe $U$ with weights $w\colon U\to\mathbb{Q}_{>0}$. A minimum-weight hitting set $H$ with $|H\cap S|=1$ for all $S\in\mathcal S$, or a proof that none exists, is computed in $O(|U|+|\mathcal S|)$ operations.
-\end{theorem}
-\begin{proof}
-A set $\{u\}$ forces $u\in H$. A set $\{u,v\}$ forces exactly one of $u,v$ into $H$, which is an edge $uv$ of a $2$-colouring problem. Consider the graph on $U$ whose edges are the two-element sets. Breadth-first search $2$-colours each connected component; an odd cycle shows that no $H$ exists. In a bipartite component $K$ with sides $(A_K,B_K)$, the constraints of the edges propagate along every path, so a valid $H$ contains all of $A_K$ and none of $B_K$, or all of $B_K$ and none of $A_K$. A forced element excludes the side that does not contain it, and forced elements on both sides show that no $H$ exists. Distinct components share no set, so the choices are independent, and an optimal $H$ takes in every component the allowed side of smaller weight. The search and the summation of the side weights take $O(|U|+|\mathcal S|)$ operations.
-\end{proof}
-
-Write $L_u=\sum_{v\in N(u)}1/\deg(v)$ for the total weight of the elements $(n+1)\,i_u+i_v$, $v$ a neighbour of $u$.
-
-\begin{theorem}\label{thm:hitting}
-Every exact hitting set $H$ of the instance has, for each vertex $u$, either $i_u\in H$ and no element $(n+1)\,i_u+i_v$ in $H$, or $i_u\notin H$ and all of the elements $(n+1)\,i_u+i_v$, $v\in N(u)$, in $H$. The minimum weight of an exact hitting set is $\sum_{u}\min(1,L_u)$. It is attained by the set that contains $i_u$ for the vertices $u$ with $L_u\ge1$ and the elements $(n+1)\,i_u+i_v$, $v\in N(u)$, for the vertices $u$ with $L_u<1$. The selected vertices are exactly those with $L_u\ge1$.
-\end{theorem}
-\begin{proof}
-The element $(n+1)\,i_u+i_v$ occurs only in the set $\{(n+1)\,i_u+i_v,\,i_u\}$. Hence each component of the graph of Theorem~\ref{thm:exact} is the star with centre $i_u$ and leaves $(n+1)\,i_u+i_v$, $v\in N(u)$. A valid $H$ takes the centre, of weight $1$, or all leaves, of weight $L_u$. The stars are independent, and the lighter side has weight $\min(1,L_u)$. The centre is taken when $1\le L_u$, which is the tie rule. The instance is feasible because every star is bipartite and no set has one element.
-\end{proof}
-
-\begin{proposition}\label{prop:c10}
-Let $S=\{u: L_u\ge1\}$ and let $M_S$ be a maximal matching of the edges of $G$ with no endpoint in $S$. Then $S\cup V(M_S)$ is a vertex cover, and so is the result of pruning it.
-\end{proposition}
-\begin{proof}
-An edge with an endpoint in $S$ is covered. Every other edge is covered by $V(M_S)$, as in the proof of Theorem~\ref{thm:general}. Pruning preserves validity.
-\end{proof}
-
-The set $S$ need not be a vertex cover, so the repair of Proposition~\ref{prop:c10} is part of the strategy. The pruned set $S\cup V(M_S)$ then passes through the same three improvers as the c9 cover, which gives the candidate $C_{10}$. By Theorem~\ref{thm:hitting} the computation of $S$ takes $O(n+m)$ arithmetic operations on the sums $L_u$, and the matching and the pruning pass take $O(n+m)$ operations.
-
-\section{The matching-restricted strategy c11}\label{sec:cthirteen}
-Let $M$ be NetworkX's \texttt{min\_maximal\_matching} of $G$, the matching of candidate c2. Strategy c11 builds the instance of Section~\ref{sec:hitting} from the edges $(u,v)$ of $M$ only: each such edge gives the sets $\{(n+1)\,i_u+i_v,\;i_u\}$ and $\{(n+1)\,i_v+i_u,\;i_v\}$, with the weights of Section~\ref{sec:hitting} computed with the degrees of $G$. Let $S_{11}\subseteq V(M)$ be the vertices $u$ with $i_u$ in a minimum-weight exact hitting set of this instance. Every edge $(a,b)$ of $G$ with $a,b\notin S_{11}$ receives one endpoint of $V(M)$ (the endpoint of larger degree if both lie in $V(M)$). The pruned result is $C_{11}'$, and $C_{11}$ is obtained from it by the three improvers.
-
-\begin{proposition}\label{prop:cthirteen}
-$C_{11}$ is a vertex cover with $C_{11}\subseteq V(M)$, and $|C_{11}|\le|C_{11}'|\le2|M|$. The returned cover $C$ satisfies $|C|\le|C_{11}|\le2|M|$.
-\end{proposition}
-\begin{proof}
-The set $M$ is maximal, so every edge of $G$ has an endpoint in $V(M)$. The edges of $M$ are the only edges that produce sets, so $S_{11}\subseteq V(M)$. An edge with both endpoints outside $S_{11}$ receives an endpoint in $V(M)$, so the set before pruning is a vertex cover contained in $V(M)$. Pruning removes vertices and keeps a cover, and each improver accepts a proposal only when it is a valid cover no larger than its input, so $C_{11}\subseteq V(M)$ is a cover with $|C_{11}|\le|C_{11}'|\le|V(M)|=2|M|$. The returned cover is no larger than $C_{11}$.
-\end{proof}
-
-\section{Running time}\label{sec:time}
-For the fixed budgets, the layer construction, bounded bipartite solves, and improver work use $O(n+m)$ operations with constant-time adjacency lookups and updates. The matching candidate adds a greedy edge scan and one pruning pass. The pruning pass visits the vertices of a candidate in nondecreasing degree order, which is obtained by a bucket sort: the vertices are placed in buckets indexed by their degree, an array of size at most the maximum degree plus one, and the buckets are read in order. The bucket sort takes $O(n+m)$ operations, so no sorting step remains. Strategy c10 and its improvers take $O(n+m)$ operations by Section~\ref{sec:hitting} and the fixed budgets, and strategy c11 builds an instance with $2|M|$ sets and scans the edges once, so it takes the same bound, in the model where an arithmetic operation on rational numbers takes constant time. The overall bound is $O(n+m)$ under the same lookup and update assumptions.
-
-\section{Lean formalization}\label{sec:lean}
-The Challenge states the following theorems and the Solution proves them; the Lean files have not been built.
-\begin{itemize}
-\item \texttt{ugc\_implies\_np\_subexp} composes the hardness reduction with a subexponential Unique Games solver (Proposition~\ref{prop:subexp}); the size hypothesis, the hardness implication and the existence of the solver are premises.
-\item \texttt{ugc\_implies\_sparse\_3sat\_subexp} derives the conclusion of Proposition~\ref{prop:eth} from that of Proposition~\ref{prop:subexp}.
-\item \texttt{satisfiable\_iff\_cover} (module \texttt{Abrazo.Sat}): Theorem~\ref{thm:sat}.
-\item \texttt{output\_above\_threshold}: a vertex cover has more than $k$ vertices whenever every vertex cover of the graph does (Proposition~\ref{prop:varelaimage}).
-\end{itemize}
-The module \texttt{Abrazo.Hardness} also contains the following statements on the Lean reference implementation of Varela.
-\begin{itemize}
-\item \texttt{varelaAlgorithm\_minimal}: the output is a minimal vertex cover.
-\item \texttt{varelaAlgorithm\_bound}: $|C|+r\le2|D|$ for every vertex cover $D$, with $r$ the number of connected components containing an edge (Theorem~\ref{thm:general}).
-\item \texttt{varela\_above\_threshold\_on\_images}: on the images of a reduction, the output exceeds the threshold whenever every cover of the image does.
-\end{itemize}
-The reference implementation is a Lean model of Varela. No equivalence with the Python code and no running time is established in Lean.
 
 \bibliographystyle{plainurl}
 \bibliography{biblio}

@@ -33,17 +33,17 @@ theorem output_above_threshold_proof {n : ℕ} (G : SimpleGraph (Fin n)) (C : Fi
     (hC : IsCover G C) (k : ℕ) (hno : ∀ D, IsCover G D → k < D.card) : k < C.card :=
   hno C hC
 
-/-- Varela as a function on graphs on `Fin n`: the reference pipeline with the c11 candidate
-and the canonical vertex enumeration. -/
+/-- Varela as a function on graphs on `Fin n`: the reference pipeline (improved c9 cover and
+maximal-matching candidate) with the canonical vertex enumeration. -/
 noncomputable def varelaAlgorithm (swapBudget foldBudget : ℕ → ℕ) : VertexCoverAlgorithm := by
   classical
-  exact fun n G => referenceVarelaC11 G (List.finRange n) (swapBudget n) (foldBudget n)
+  exact fun n G => referenceVarela G (List.finRange n) (swapBudget n) (foldBudget n)
 
 /-- Varela returns a minimal vertex cover. -/
 theorem varelaAlgorithm_minimal (swapBudget foldBudget : ℕ → ℕ) (n : ℕ)
     (G : SimpleGraph (Fin n)) : IsMinimalCover G (varelaAlgorithm swapBudget foldBudget n G) := by
   classical
-  exact (referenceVarelaC11_spec G (List.finRange n) (fun v => List.mem_finRange v)
+  exact (referenceVarela_spec G (List.finRange n) (fun v => List.mem_finRange v)
     (swapBudget n) (foldBudget n)).1
 
 /-- Varela satisfies `|C| + r ≤ 2 |D|` for every vertex cover `D`, where `r` is the number of
@@ -52,11 +52,8 @@ theorem varelaAlgorithm_bound (swapBudget foldBudget : ℕ → ℕ) (n : ℕ)
     (G : SimpleGraph (Fin n)) (D : Finset (Fin n)) (hD : IsCover G D) :
     (varelaAlgorithm swapBudget foldBudget n G).card + edgeComponentCount G ≤ 2 * D.card := by
   classical
-  have h := referenceVarelaC11_spec G (List.finRange n) (fun v => List.mem_finRange v)
-    (swapBudget n) (foldBudget n)
-  have h2 := referenceVarela_component_bound G (List.finRange n) (fun v => List.mem_finRange v)
+  exact referenceVarela_component_bound G (List.finRange n) (fun v => List.mem_finRange v)
     (swapBudget n) (foldBudget n) D hD
-  exact (Nat.add_le_add_right h.2.1 _).trans h2
 
 /-- On the images of a reduction, Varela's output exceeds the threshold `k x` whenever every
 cover of the image does. -/

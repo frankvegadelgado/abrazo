@@ -3,9 +3,7 @@
   "solution_module": "Solution",
   "theorem_names": [
     "Abrazo.ugc_implies_np_subexp",
-    "Abrazo.ugc_implies_sparse_3sat_subexp",
-    "Abrazo.output_above_threshold",
-    "Abrazo.satisfiable_iff_cover"
+    "Abrazo.ugc_implies_sparse_3sat_subexp"
   ],
   "definition_names": [],
   "permitted_axioms": [
