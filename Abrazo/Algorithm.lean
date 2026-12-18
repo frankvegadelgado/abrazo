@@ -320,35 +320,6 @@ theorem referenceVarela_ratio_of_certificate (G : SimpleGraph V) [DecidableRel G
   matching_certified_ratio G _ _ D (greedyMatching_valid G vertices) hD
     (of_decide_eq_true certified)
 
-theorem referenceVarela_independent_bound (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ)
-    (B : Finset V) (hB : ∀ u ∈ B, ∀ v ∈ B, ¬ G.Adj u v) :
-    (referenceVarela G vertices swapBudget foldBudget).card + edgeComponentCount G ≤
-      2 * (Fintype.card V - B.card) := by
-  have hD : IsCover G (Finset.univ \ B) := by
-    intro u v h
-    by_contra hc
-    simp only [not_or, Finset.mem_sdiff, Finset.mem_univ, true_and, not_not] at hc
-    exact hB u hc.1 v hc.2 h
-  have := referenceVarela_component_bound G vertices complete swapBudget foldBudget _ hD
-  rwa [Finset.card_univ_diff] at this
-
-/-- Two disjoint independent sets `A`, `B` with `|A| ≤ |B|` and remainder `X`:
-the cover has at most `2 (|A| + |X|)` vertices. -/
-theorem referenceVarela_almostBipartite_bound (G : SimpleGraph V)
-    [DecidableRel G.Adj] (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
-    (swapBudget foldBudget : ℕ) (A B : Finset V) (hdisj : Disjoint A B)
-    (hB : ∀ u ∈ B, ∀ v ∈ B, ¬ G.Adj u v) (hAB : A.card ≤ B.card) :
-    (referenceVarela G vertices swapBudget foldBudget).card ≤
-      2 * (A.card + (Finset.univ \ (A ∪ B)).card) := by
-  have h := referenceVarela_independent_bound G vertices complete swapBudget foldBudget B hB
-  have h1 : (A ∪ B).card = A.card + B.card := Finset.card_union_of_disjoint hdisj
-  have h2 : (Finset.univ \ (A ∪ B)).card = Fintype.card V - (A ∪ B).card :=
-    Finset.card_univ_diff _
-  have h3 : (A ∪ B).card ≤ Fintype.card V := Finset.card_le_univ _
-  omega
-
-
 /-! ### Strategy c11: the hitting set built on the edges of the matching only -/
 
 /-- Weight of the pair integers of `u` in the c11 instance: only the edges of `M` contribute, and
@@ -457,228 +428,21 @@ theorem referenceVarelaC11_spec (G : SimpleGraph V) [DecidableRel G.Adj] (vertic
   chooseSmaller_spec G _ _ (referenceVarela_spec G vertices complete swapBudget foldBudget).1
     (c11Improved_spec G vertices complete swapBudget foldBudget).1
 
+/-- The final comparison with c11 preserves the unconditional component bound. -/
+theorem referenceVarelaC11_component_bound (G : SimpleGraph V) [DecidableRel G.Adj]
+    (vertices : List V) (complete : ∀ v : V, v ∈ vertices)
+    (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D) :
+    (referenceVarelaC11 G vertices swapBudget foldBudget).card + edgeComponentCount G ≤
+      2 * D.card :=
+  (Nat.add_le_add_right
+    (referenceVarelaC11_spec G vertices complete swapBudget foldBudget).2.1 _).trans
+    (referenceVarela_component_bound G vertices complete swapBudget foldBudget D hD)
+
 theorem referenceVarelaC11_card_le_twice_matching (G : SimpleGraph V) [DecidableRel G.Adj]
     (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ) :
     (referenceVarelaC11 G vertices swapBudget foldBudget).card ≤
       2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card :=
   (referenceVarelaC11_spec G vertices complete swapBudget foldBudget).2.2.trans
     (c11Improved_card_le G vertices complete swapBudget foldBudget)
-
-/-- For `1 ≤ |M| ≤ 10^9` and `|C| ≤ 2|M|`, the certificate `1.999999999 |M| ≥ |C|` holds exactly
-when `|C| ≠ 2|M|`. -/
-theorem certificate_iff_ne_twice (c k : ℕ) (hk : 1 ≤ k) (hbig : k ≤ 1000000000) (hc : c ≤ 2 * k) :
-    1000000000 * c ≤ 1999999999 * k ↔ c ≠ 2 * k := by
-  constructor
-  · intro h heq
-    omega
-  · intro h
-    omega
-
-theorem c11Improved_certificate_iff (G : SimpleGraph V) [DecidableRel G.Adj] (vertices : List V)
-    (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ)
-    (hk : 1 ≤ (greedyMatching vertices fun u v => decide (G.Adj u v)).card)
-    (hbig : (greedyMatching vertices fun u v => decide (G.Adj u v)).card ≤ 1000000000) :
-    1000000000 * (c11Improved G vertices swapBudget foldBudget).card ≤
-        1999999999 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card ↔
-      (c11Improved G vertices swapBudget foldBudget).card ≠
-        2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card :=
-  certificate_iff_ne_twice _ _ hk hbig (c11Improved_card_le G vertices complete swapBudget foldBudget)
-
-/-- The certificate for `c11_improved` bounds its size against every cover. -/
-theorem c11Improved_ratio_of_certificate (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (swapBudget foldBudget : ℕ) (D : Finset V) (hD : IsCover G D)
-    (certificate : 1000000000 * (c11Improved G vertices swapBudget foldBudget).card ≤
-      1999999999 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card) :
-    1000000000 * (c11Improved G vertices swapBudget foldBudget).card ≤ 1999999999 * D.card :=
-  matching_certified_ratio G _ _ D (greedyMatching_valid G vertices) hD certificate
-
-private def triangleGraph : SimpleGraph (Fin 3) where
-  Adj u v := u ≠ v
-  symm := ⟨fun _ _ h => h.symm⟩
-  loopless := ⟨fun _ h => h rfl⟩
-
-private instance : DecidableRel triangleGraph.Adj := fun u v =>
-  inferInstanceAs (Decidable (u ≠ v))
-
-/-- On the triangle, every cover has at least two vertices, so the certificate with `|M| = 1`
-fails for every cover: `1.999999999 |M| ≥ |C|` is not true for every graph. -/
-theorem triangle_certificate_fails :
-    ∀ D : Finset (Fin 3), IsCover triangleGraph D →
-      ¬ 1000000000 * D.card ≤ 1999999999 * 1 := by
-  unfold IsCover
-  decide
-
-
-/-! ### When does `c11_improved` stay below `2 |M|`?
-
-The cover `V(M)` has `2 |M|` vertices, so `τ ≤ 2 |M|`. The theorems below prove what is true about
-`τ < 2 |M|` and isolate what is not proved. -/
-
-theorem cover_of_independent (G : SimpleGraph V) (J : Finset V)
-    (hJ : ∀ u ∈ J, ∀ v ∈ J, ¬ G.Adj u v) : IsCover G (Finset.univ \ J) := by
-  intro u v h
-  by_contra hc
-  simp only [not_or, Finset.mem_sdiff, Finset.mem_univ, true_and, not_not] at hc
-  exact hJ u hc.1 v hc.2 h
-
-theorem independent_of_cover (G : SimpleGraph V) (D : Finset V) (hD : IsCover G D) :
-    ∀ u ∈ Finset.univ \ D, ∀ v ∈ Finset.univ \ D, ¬ G.Adj u v := by
-  intro u hu v hv h
-  rcases hD u v h with a | a
-  · exact (Finset.mem_sdiff.mp hu).2 a
-  · exact (Finset.mem_sdiff.mp hv).2 a
-
-/-- A cover `S` is beaten by a smaller cover exactly when its complement is beaten by a larger
-independent set. -/
-theorem exists_smaller_cover_iff (G : SimpleGraph V) (S : Finset V) :
-    (∃ D, IsCover G D ∧ D.card < S.card) ↔
-      ∃ J : Finset V, (∀ u ∈ J, ∀ v ∈ J, ¬ G.Adj u v) ∧ (Finset.univ \ S).card < J.card := by
-  constructor
-  · rintro ⟨D, hD, hlt⟩
-    refine ⟨Finset.univ \ D, independent_of_cover G D hD, ?_⟩
-    have h1 : (Finset.univ \ S).card = Fintype.card V - S.card := Finset.card_univ_diff _
-    have h2 : (Finset.univ \ D).card = Fintype.card V - D.card := Finset.card_univ_diff _
-    have h3 : S.card ≤ Fintype.card V := Finset.card_le_univ _
-    omega
-  · rintro ⟨J, hJ, hlt⟩
-    refine ⟨Finset.univ \ J, cover_of_independent G J hJ, ?_⟩
-    have h1 : (Finset.univ \ S).card = Fintype.card V - S.card := Finset.card_univ_diff _
-    have h2 : (Finset.univ \ J).card = Fintype.card V - J.card := Finset.card_univ_diff _
-    have h3 : J.card ≤ Fintype.card V := Finset.card_le_univ _
-    have h4 : S.card ≤ Fintype.card V := Finset.card_le_univ _
-    omega
-
-/-- For a matching, `V(M)` has exactly `2 |M|` vertices. -/
-theorem card_matchingEndpoints_eq (G : SimpleGraph V) (M : Finset (V × V)) (hM : IsMatching G M) :
-    (matchingEndpoints M).card = 2 * M.card := by
-  have h1 : (M.image Prod.fst).card = M.card :=
-    Finset.card_image_of_injOn fun e he f hf h =>
-      hM.2 e he f hf e.1 (Or.inl rfl) (Or.inl h)
-  have h2 : (M.image Prod.snd).card = M.card :=
-    Finset.card_image_of_injOn fun e he f hf h =>
-      hM.2 e he f hf e.2 (Or.inr rfl) (Or.inr h)
-  have hd : Disjoint (M.image Prod.fst) (M.image Prod.snd) := by
-    rw [Finset.disjoint_left]
-    intro a ha hb
-    obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp ha
-    obtain ⟨f, hf, hef⟩ := Finset.mem_image.mp hb
-    have hfe : f = e := hM.2 f hf e he e.1 (Or.inr hef.symm) (Or.inl rfl)
-    rw [hfe] at hef
-    have hadj := hM.1 e he
-    rw [hef] at hadj
-    exact G.irrefl hadj
-  unfold matchingEndpoints
-  rw [Finset.card_union_of_disjoint hd, h1, h2]
-  omega
-
-/-- A cover with fewer than `2 |M|` vertices exists exactly when the unmatched vertices are not a
-maximum independent set. -/
-theorem exists_cover_lt_twice_matching_iff (G : SimpleGraph V) (M : Finset (V × V))
-    (hM : IsMatching G M) :
-    (∃ D, IsCover G D ∧ D.card < 2 * M.card) ↔
-      ∃ J : Finset V, (∀ u ∈ J, ∀ v ∈ J, ¬ G.Adj u v) ∧
-        (Finset.univ \ matchingEndpoints M).card < J.card := by
-  rw [← card_matchingEndpoints_eq G M hM]
-  exact exists_smaller_cover_iff G _
-
-/-- The certificate in terms of the gap `2k - c`: for `c ≤ 2k`, `10^9 c ≤ 1999999999 k` holds
-exactly when `k ≤ 10^9 (2k - c)`. -/
-theorem certificate_iff_gap (c k : ℕ) (hc : c ≤ 2 * k) :
-    1000000000 * c ≤ 1999999999 * k ↔ k ≤ 1000000000 * (2 * k - c) := by
-  omega
-
-/-- A gap of at most `g` below `2k` cannot pass the certificate once `k > 10^9 g`. -/
-theorem certificate_fails_of_small_gap (c k g : ℕ) (hgap : 2 * k ≤ c + g)
-    (hk : 1000000000 * g < k) : ¬ 1000000000 * c ≤ 1999999999 * k := by
-  omega
-
-/-- Every cover of a graph with `τ ≥ 2k - g` and `k > 10^9 g` fails the certificate: a graph can
-have `τ < 2|M|` and still fail `1.999999999 |M| ≥ |C|` for every cover. -/
-theorem certificate_fails_for_all_covers (G : SimpleGraph V) (M : Finset (V × V)) (g : ℕ)
-    (hτ : ∀ D, IsCover G D → 2 * M.card ≤ D.card + g) (hk : 1000000000 * g < M.card) :
-    ∀ D, IsCover G D → ¬ 1000000000 * D.card ≤ 1999999999 * M.card :=
-  fun D hD => certificate_fails_of_small_gap D.card M.card g (hτ D hD) hk
-
-/-- Conditional form of the open implication. The hypothesis `hcomplete` says that the improver
-chain, started from `c11Candidate`, returns a strictly smaller cover whenever one exists. It is not
-proved here. Under it, `τ < 2 |M|` gives `|c11_improved| < 2 |M|`. -/
-theorem c11Improved_lt_twice_of_complete (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ)
-    (hcomplete : (∃ D, IsCover G D ∧ D.card < (c11Candidate G vertices).card) →
-      (c11Improved G vertices swapBudget foldBudget).card < (c11Candidate G vertices).card)
-    (D : Finset V) (hD : IsCover G D)
-    (hlt : D.card < 2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card) :
-    (c11Improved G vertices swapBudget foldBudget).card <
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card := by
-  have hle := c11Candidate_card_le G vertices
-  have himp := (c11Improved_spec G vertices complete swapBudget foldBudget).2
-  by_cases h : (c11Candidate G vertices).card < 2 *
-      (greedyMatching vertices fun u v => decide (G.Adj u v)).card
-  · omega
-  · have heq : (c11Candidate G vertices).card =
-        2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card := by omega
-    have := hcomplete ⟨D, hD, by omega⟩
-    omega
-
-
-/-- If the pruned c11 candidate already has fewer than `2 |M|` vertices, so has `c11_improved`;
-no hypothesis on the improvers is needed. -/
-theorem c11Improved_lt_twice_of_candidate_lt (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ)
-    (h : (c11Candidate G vertices).card <
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card) :
-    (c11Improved G vertices swapBudget foldBudget).card <
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card :=
-  lt_of_le_of_lt (c11Improved_spec G vertices complete swapBudget foldBudget).2 h
-
-/-- If `c11_improved` is not below `2 |M|`, then `c11` is exactly `V(M)` in size. -/
-theorem c11Candidate_card_eq_of_improved_not_lt (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ)
-    (h : ¬ (c11Improved G vertices swapBudget foldBudget).card <
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card) :
-    (c11Candidate G vertices).card =
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card := by
-  have h1 := c11Candidate_card_le G vertices
-  by_contra hne
-  exact h (c11Improved_lt_twice_of_candidate_lt G vertices complete swapBudget foldBudget
-    (lt_of_le_of_ne h1 hne))
-
-/-- Five vertices: the matched pairs `{0,1}` and `{2,3}`, and a vertex `4` adjacent to all four. -/
-private def hubGraph : SimpleGraph (Fin 5) where
-  Adj u v := u ≠ v ∧ (u = 4 ∨ v = 4 ∨ (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0) ∨
-    (u = 2 ∧ v = 3) ∨ (u = 3 ∧ v = 2))
-  symm := ⟨fun u v h => ⟨h.1.symm, by tauto⟩⟩
-  loopless := ⟨fun v h => h.1 rfl⟩
-
-private instance : DecidableRel hubGraph.Adj := fun u v =>
-  inferInstanceAs (Decidable (u ≠ v ∧ (u = 4 ∨ v = 4 ∨ (u = 0 ∧ v = 1) ∨ (u = 1 ∧ v = 0) ∨
-    (u = 2 ∧ v = 3) ∨ (u = 3 ∧ v = 2))))
-
-/-- The computed instances on which `c11` equals `V(M)` although `τ < 2|M|` (the hub graphs of
-`car_c11`, smallest case): `{(0,1),(2,3)}` is a maximal matching, `V(M)` is a minimal cover with
-`2|M| = 4` vertices, and `{0,2,4}` is a cover with three. -/
-theorem hub_example :
-    IsMatching hubGraph ({(0, 1), (2, 3)} : Finset (Fin 5 × Fin 5)) ∧
-      IsCover hubGraph (matchingEndpoints ({(0, 1), (2, 3)} : Finset (Fin 5 × Fin 5))) ∧
-      matchingEndpoints ({(0, 1), (2, 3)} : Finset (Fin 5 × Fin 5)) = {0, 1, 2, 3} ∧
-      IsMinimalCover hubGraph ({0, 1, 2, 3} : Finset (Fin 5)) ∧
-      IsCover hubGraph ({0, 2, 4} : Finset (Fin 5)) ∧
-      ({0, 2, 4} : Finset (Fin 5)).card < 2 * ({(0, 1), (2, 3)} : Finset (Fin 5 × Fin 5)).card := by
-  unfold IsMatching IsMinimalCover IsCover matchingEndpoints
-  decide
-
-/-- OPEN, not proved. The unconditional statement: if some cover has fewer than `2 |M|` vertices,
-then `c11_improved` does too. The hypothesis `hcomplete` above is exactly what is missing; for small
-budgets the statement may be false, and for large instances deciding whether such a cover exists is
-the question whether the unmatched vertices are a maximum independent set
-(`exists_cover_lt_twice_matching_iff`). -/
-theorem c11Improved_lt_twice_of_smaller_cover (G : SimpleGraph V) [DecidableRel G.Adj]
-    (vertices : List V) (complete : ∀ v : V, v ∈ vertices) (swapBudget foldBudget : ℕ)
-    (D : Finset V) (hD : IsCover G D)
-    (hlt : D.card < 2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card) :
-    (c11Improved G vertices swapBudget foldBudget).card <
-      2 * (greedyMatching vertices fun u v => decide (G.Adj u v)).card := by
-  sorry
-
 
 end Abrazo

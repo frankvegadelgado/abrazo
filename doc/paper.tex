@@ -10,16 +10,16 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\title{Varela: bipartite layers and improvers for vertex cover}
+\title{Subexponential Algorithms for Unique Games and Varela on Reduction Images}
 \author{Frank Vega}
 \address{Information Physics Institute, 840 W 67th St, Hialeah, FL 33012, USA}
 \email{vega.frank@gmail.com}
 \date{December 18, 2026}
 \subjclass[2020]{68W25, 68Q25, 05C69, 05C85}
-\keywords{vertex cover, bipartite layers, exact hitting set, approximation algorithm, local search, Lean 4}
+\keywords{Unique Games, Exponential Time Hypothesis, subexponential algorithms, vertex cover, bipartite layers, exact hitting set, approximation algorithm, local search, Lean 4}
 \begin{document}
 \begin{abstract}
-Varela combines bipartite layers, local improvement, a minimum-weight exact $2$-hitting-set strategy, and a pruned maximal-matching candidate for Minimum Vertex Cover. We prove that it returns a minimal vertex cover of size at most $2\tau(G)-r$, where $r$ counts connected components with an edge. This gives a factor of at most $1.999999999$ when $\tau(G)\le 10^9r$. The whole algorithm runs in $O(n+m)$ operations for the fixed budgets, with the pruning order produced by bucket sort. We formalize the bound, the size condition and the hitting-set strategy in Lean~4.
+We state the consequence of the subexponential Unique Games algorithm of Arora, Barak and Steurer for SAT under an explicit hypothesis on the size of a reduction, its form for sparse 3-SAT in relation to the Exponential Time Hypothesis, and the behaviour of Varela, an approximation algorithm for vertex cover, on the images of such a reduction. Varela returns in linear time a cover $C$ with $|C|\le 2\tau(G)-r$, where $r$ counts connected components with an edge. Lean~4 states the composition.
 \end{abstract}
 \maketitle
 
@@ -27,6 +27,67 @@ Varela combines bipartite layers, local improvement, a minimum-weight exact $2$-
 Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|$ vertices and $m=|E|$ edges. A set $C\subseteq V$ is a \emph{vertex cover} when every edge has an endpoint in $C$, and $\tau(G)$ denotes the minimum size of a vertex cover. Computing $\tau(G)$ is NP-hard~\cite{Karp1972}, and approximating it within any constant factor smaller than $2$ is hard under the Unique Games Conjecture~\cite{KhotRegev2008}.
 
 Varela~\cite{Varela2026} removes self-loops and isolated vertices before solving the resulting simple graph. The bounds in this paper refer to that graph.
+
+\section{State of the art}\label{sec:soa}
+\begin{itemize}
+\item The size-blowup hypothesis of Section~\ref{sec:subexp} is not established. Arora, Barak and Steurer state that their results stop short of refuting the Unique Games Conjecture and only suggest that Unique Games is easier than NP-hard problems such as 3-SAT~\cite{AroraBarakSteurer2015}. Steurer's thesis states that hardness results based on the Unique Games Conjecture do not rule out subexponential algorithms~\cite{Steurer2010}.
+\item Vertex cover is not known to be equivalent to Unique Games. If it were, the algorithm of Arora, Barak and Steurer would extend to it~\cite{ManurangsiTrevisan2018}.
+\item The best subexponential-type results for vertex cover are mildly exponential. Bansal et al.\ obtain a $(2-1/O(r))$-approximation in time $\exp(n/r^{r})\,n^{O(1)}$~\cite{Bansal2019}, improved to $\exp(n/2^{r^{2}})\,n^{O(1)}$~\cite{ManurangsiTrevisan2018}. These running times are not subexponential, and these results do not subsume the best polynomial-time algorithm.
+\item The Exponential Time Hypothesis states that 3-SAT is not solvable in time $2^{o(n)}$. OpenAI states a proof that it is false~\cite{OpenAI2026}, and a manuscript of Claude (Anthropic) gives a $2^{o(n)}$-time algorithm for 3-SAT~\cite{Claude2026}.
+\item No reference claiming $\mathrm{UGC}\Rightarrow\mathrm{P}=\mathrm{NP}$ or $\mathrm{UGC}\Rightarrow\mathrm{NP}\subseteq\mathrm{SUBEXP}$ is known to the author.
+\end{itemize}
+
+\section{Subexponential Unique Games and Varela}\label{sec:subexp}
+Arora, Barak and Steurer~\cite{AroraBarakSteurer2015} give, for every $\varepsilon>0$, an algorithm that solves the gap version of Unique Games at a parameter $\eta(\varepsilon)>0$ in time $\exp(m^{\varepsilon})$ on instances of size $m$.
+
+Let $R$ be a polynomial-time reduction that maps a SAT formula of size $N$ to a graph $G_\varphi$ with $n$ vertices and $m$ edges. For $\gamma\ge1$ write $H(\gamma)$ for the statement $n\le N^{\gamma}$ on every formula.
+
+\begin{proposition}\label{prop:subexp}
+Assume $\mathrm{UGC}$. Assume that for every $\varepsilon>0$ there exist a constant $\gamma\ge1$ and a polynomial-time reduction from SAT to the gap version of Unique Games at the parameter $\eta(\varepsilon/\gamma)$ whose output on a formula of size $N$ has size at most $N^{\gamma}$. Then SAT is decidable in time $\exp(N^{\varepsilon})$ plus a polynomial, for every $\varepsilon>0$.
+\end{proposition}
+\begin{proof}
+Fix $\varepsilon>0$ and take $\gamma$ and the reduction of the hypothesis. The reduction outputs an instance of size $m\le N^{\gamma}$ in polynomial time. The algorithm of~\cite{AroraBarakSteurer2015} with parameter $\varepsilon/\gamma$ decides the gap instance in time $\exp(m^{\varepsilon/\gamma})\le\exp(N^{\varepsilon})$.
+\end{proof}
+
+\begin{proposition}[Sparse 3-SAT]\label{prop:eth}
+Under the hypotheses of Proposition~\ref{prop:subexp}, for every $\varepsilon>0$ and every constant $c$, satisfiability of 3-CNF formulas with $n$ variables and at most $cn$ clauses is decidable in time $\exp(n^{\varepsilon})$ plus a polynomial. In particular it is decidable in time $2^{o(n)}$.
+\end{proposition}
+\begin{proof}
+A formula of this kind has size $N=O(n\log n)$. Apply Proposition~\ref{prop:subexp} with $\varepsilon/2$: the time is $\exp(N^{\varepsilon/2})\le\exp(n^{\varepsilon})$ for all large $n$, and the finitely many remaining sizes take constant time. For every $\varepsilon>0$ the bound $\exp(n^{\varepsilon})$ is $2^{o(n)}$.
+\end{proof}
+
+\begin{proposition}[Varela on the images of $R$]\label{prop:varelaimage}
+Assume $H(\gamma)$. On the graph $G_\varphi$ (after the removal of self-loops and isolated vertices) Varela runs in time $O(N^{2\gamma})$, returns a vertex cover $C$ with $|C|+r\le2\tau(G_\varphi)$, and for every $t$ with $\tau(G_\varphi)>tn$ the output satisfies $|C|>tn$.
+\end{proposition}
+\begin{proof}
+The graph has at most $N^{\gamma}$ vertices and at most $N^{2\gamma}$ edges, so $O(n+m)\le O(N^{2\gamma})$ by Section~\ref{sec:time}. Theorem~\ref{thm:general} gives the cover and the bound. If $\tau(G_\varphi)>tn$, every vertex cover has more than $tn$ vertices, in particular $C$.
+\end{proof}
+
+\begin{proposition}\label{prop:varelasub}
+Assume the hypotheses of Proposition~\ref{prop:subexp}. For every $\varepsilon>0$ the procedure that applies the reduction, runs Varela on the image, and then runs the algorithm of~\cite{AroraBarakSteurer2015} on the Unique Games instance takes time $\exp(N^{\varepsilon})$ plus a polynomial, and the cover returned by Varela is computed within the polynomial part.
+\end{proposition}
+\begin{proof}
+The reduction and Varela take polynomial time by Proposition~\ref{prop:varelaimage}, and the second algorithm takes $\exp(N^{\varepsilon})$ by Proposition~\ref{prop:subexp}.
+\end{proof}
+
+Lean states the composition in \texttt{ugc\_implies\_np\_subexp}.
+
+
+\section{Reduction of 3-SAT to vertex cover}\label{sec:sat}
+A 3-CNF formula $\varphi$ has $m$ clauses, and the $i$-th literal of clause $c$ is $\varphi(c,i)$ for $i\in\{0,1,2\}$.
+The graph $G_\varphi$ has vertex set $\{0,\dots,m-1\}\times\{0,1,2\}$, where $(c,i)$ is the occurrence of the $i$-th literal of clause $c$.
+Two distinct vertices are adjacent if they lie in the same clause, or if their literals are on the same variable with opposite signs.
+
+\begin{theorem}\label{thm:sat}
+$\varphi$ is satisfiable if and only if $G_\varphi$ has a vertex cover with at most $2m$ vertices.
+\end{theorem}
+\begin{proof}
+Let $\sigma$ satisfy $\varphi$, and choose for every clause $c$ an index $p(c)$ whose literal is true under $\sigma$. Let $C$ be the set of vertices $(c,i)$ with $i\ne p(c)$; then $|C|=2m$. Let $uv$ be an edge with both ends outside $C$, so $u=(c,p(c))$ and $v=(c',p(c'))$ are distinct. They are not in the same clause, since each clause has one vertex outside $C$. Hence their literals are on the same variable with opposite signs, but both are true under $\sigma$, a contradiction. So $C$ is a vertex cover.
+
+Conversely, let $C$ be a vertex cover with $|C|\le2m$. The three vertices of a clause are pairwise adjacent, so $C$ contains at least two of them. These bounds sum to $2m$, so $C$ contains exactly two vertices of every clause, and exactly one vertex $(c,i_c)$ of every clause is outside $C$. Define $\sigma(v)=\mathrm{true}$ if some $c$ has $\varphi(c,i_c)=(v,\mathrm{true})$, and $\sigma(v)=\mathrm{false}$ otherwise. If $\varphi(c,i_c)=(v,\mathrm{true})$, the literal is true. Suppose $\varphi(c,i_c)=(v,\mathrm{false})$ and $\sigma(v)=\mathrm{true}$. Then some $c'$ has $\varphi(c',i_{c'})=(v,\mathrm{true})$, and $(c,i_c)\ne(c',i_{c'})$ are adjacent with both ends outside $C$, a contradiction. So $\sigma$ makes the chosen literal of every clause true.
+\end{proof}
+
+Lean states the equivalence in \texttt{satisfiable\_iff\_cover}.
 
 \section{The algorithm}\label{sec:algorithm}
 Algorithm~\ref{alg:varela} uses Salvador's bipartite-layer strategy c9 and its three improvers~\cite{Salvador2026}. The bipartite solver starts from a greedy maximal matching, performs bounded Hopcroft--Karp phases~\cite{HopcroftKarp1973}, and constructs covers from alternating reachability. Each improver accepts a proposal when it is a valid cover no larger than its input. Strategy c10 (Section~\ref{sec:hitting}) selects vertices through a minimum-weight exact $2$-hitting set. Strategy c11 (Section~\ref{sec:cthirteen}) runs the same selection on the edges of the matching only. The final comparison uses Salvador's pruned maximal-matching candidate c2 and the improved c10 and c11 covers.
@@ -78,15 +139,6 @@ For each edge-containing component $K$, write $\tau_K=\tau(K)$ and let $M_K$ be 
 Summing over components gives $|B|\le 2\tau(G)-r$. The algorithm returns a cover no larger than $B$, whatever the sizes of $C_{10}$ and $C_{11}$.
 \end{proof}
 
-\begin{proposition}[Size condition for the target]\label{prop:target}
-If $\tau(G)\le 10^9r$, then $10^9|C|\le 1999999999\,\tau(G)$.
-\end{proposition}
-\begin{proof}
-Multiply $|C|+r\le2\tau(G)$ by $10^9$ and use $10^9r\ge \tau(G)$.
-\end{proof}
-
-For $\tau(G)>0$, the general ratio is $2-r/\tau(G)$. This bound alone allows ratios above the target when $\tau(G)>10^9r$. An individual input can also be certified by a matching $N$ satisfying $10^9|C|\le 1999999999|N|$, since $|N|\le \tau(G)$. A universal polynomial-time guarantee at the target factor would imply $\mathrm{P}=\mathrm{NP}$ or the failure of the Unique Games Conjecture~\cite{KhotRegev2008}.
-
 \section{The hitting-set strategy c10}\label{sec:hitting}
 Let $G=(V,E)$ be a simple graph without isolated vertices, $n=|V|$, and fix an indexing $u\mapsto i_u$ of the vertices by distinct integers in $\{1,\dots,n\}$. For an edge $\{u,v\}$ form the two sets of positive integers
 \[
@@ -123,243 +175,30 @@ The set $S$ need not be a vertex cover, so the repair of Proposition~\ref{prop:c
 Let $M$ be NetworkX's \texttt{min\_maximal\_matching} of $G$, the matching of candidate c2. Strategy c11 builds the instance of Section~\ref{sec:hitting} from the edges $(u,v)$ of $M$ only: each such edge gives the sets $\{(n+1)\,i_u+i_v,\;i_u\}$ and $\{(n+1)\,i_v+i_u,\;i_v\}$, with the weights of Section~\ref{sec:hitting} computed with the degrees of $G$. Let $S_{11}\subseteq V(M)$ be the vertices $u$ with $i_u$ in a minimum-weight exact hitting set of this instance. Every edge $(a,b)$ of $G$ with $a,b\notin S_{11}$ receives one endpoint of $V(M)$ (the endpoint of larger degree if both lie in $V(M)$). The pruned result is $C_{11}'$, and $C_{11}$ is obtained from it by the three improvers.
 
 \begin{proposition}\label{prop:cthirteen}
-$C_{11}$ is a vertex cover with $C_{11}\subseteq V(M)$ and $|C_{11}|\le|C_{11}'|\le2|M|$. Hence $|C_{11}|\le 2|M|$, and $|C|\le|C_{11}|\le2|M|$ for the returned cover $C$. For $1\le|M|\le10^9$, the inequality $1.999999999\,|M|\ge|C_{11}|$ holds if and only if $|C_{11}|\ne2|M|$, and then $|C_{11}|\le1.999999999\,\tau(G)$.
+$C_{11}$ is a vertex cover with $C_{11}\subseteq V(M)$, and $|C_{11}|\le|C_{11}'|\le2|M|$. The returned cover $C$ satisfies $|C|\le|C_{11}|\le2|M|$.
 \end{proposition}
 \begin{proof}
-The set $M$ is maximal, so every edge of $G$ has an endpoint in $V(M)$. The edges of $M$ are the only edges that produce sets, so $S_{11}\subseteq V(M)$. An edge with both endpoints outside $S_{11}$ receives an endpoint in $V(M)$, so the set before pruning is a vertex cover contained in $V(M)$. Pruning removes vertices and keeps a cover, and each improver accepts a proposal only when it is a valid cover no larger than its input, so $C_{11}\subseteq V(M)$ is a cover with $|C_{11}|\le|C_{11}'|\le|V(M)|=2|M|$. The returned cover is no larger than $C_{11}$. The equivalence is the computation of Proposition~\ref{prop:matchcert} with $|C_{11}|$ in place of $|C|$, and $\tau(G)\ge|M|$ gives the last claim.
+The set $M$ is maximal, so every edge of $G$ has an endpoint in $V(M)$. The edges of $M$ are the only edges that produce sets, so $S_{11}\subseteq V(M)$. An edge with both endpoints outside $S_{11}$ receives an endpoint in $V(M)$, so the set before pruning is a vertex cover contained in $V(M)$. Pruning removes vertices and keeps a cover, and each improver accepts a proposal only when it is a valid cover no larger than its input, so $C_{11}\subseteq V(M)$ is a cover with $|C_{11}|\le|C_{11}'|\le|V(M)|=2|M|$. The returned cover is no larger than $C_{11}$.
 \end{proof}
-
-\begin{proposition}\label{prop:cthirteenfail}
-The inequality $1.999999999\,|M|\ge|C_{11}|$ does not hold for every graph: on the triangle $K_3$, $|M|=1$ and every vertex cover has at least $2$ vertices.
-\end{proposition}
-\begin{proof}
-A cover of $K_3$ misses no edge, so it contains at least two vertices, and $2>1.999999999=1.999999999\,|M|$.
-\end{proof}
-
-\begin{proposition}\label{prop:smallercover}
-Let $M$ be a maximal matching of $G$ and $I=V\setminus V(M)$. Then $\tau(G)\le2|M|$, and $\tau(G)<2|M|$ if and only if $G$ has an independent set with more than $|I|$ vertices.
-\end{proposition}
-\begin{proof}
-The set $V(M)$ is a vertex cover with $2|M|$ vertices, so $\tau(G)\le2|M|$. A set $D$ is a vertex cover if and only if $V\setminus D$ is independent. A cover $D$ with $|D|<2|M|=|V(M)|$ gives the independent set $V\setminus D$ with $n-|D|>n-|V(M)|=|I|$ vertices. An independent set $J$ with $|J|>|I|$ gives the cover $V\setminus J$ with $n-|J|<n-|I|=2|M|$ vertices.
-\end{proof}
-
-\begin{proposition}\label{prop:gap}
-Let $c\le2k$. Then $10^9c\le1999999999\,k$ if and only if $k\le10^9(2k-c)$. If every vertex cover $D$ of $G$ satisfies $|D|+g\ge2|M|$ and $|M|>10^9g$, then $1.999999999\,|M|<|D|$ for every vertex cover $D$.
-\end{proposition}
-\begin{proof}
-For $c\le2k$, $10^9c\le1999999999\,k$ is equivalent to $k\le2\cdot10^9k-10^9c$. For the second claim, $10^9|D|\le1999999999\,|M|$ would give $|M|\le10^9(2|M|-|D|)\le10^9g$.
-\end{proof}
-
-\begin{proposition}\label{prop:largefail}
-For every $k$ with $k+1>10^9$, the disjoint union $G_k$ of $k$ triangles and one path with three vertices satisfies $\tau(G_k)=2k+1<2|M|$ for every maximal matching $M$, and $1.999999999\,|M|<|D|$ for every vertex cover $D$ of $G_k$.
-\end{proposition}
-\begin{proof}
-A maximal matching has exactly one edge in each triangle and one edge in the path, so $|M|=k+1$. A cover has at least two vertices in each triangle and at least one in the path, and $\tau(G_k)=2k+1=2|M|-1$. Proposition~\ref{prop:gap} with $g=1$ applies since $|M|>10^9$.
-\end{proof}
-
-Proposition~\ref{prop:largefail} shows that $\tau(G)\ne2|M|$ does not imply $|C|\le1.999999999\,|M|$ for large graphs, whatever the cover $C$.
-
-\begin{proposition}\label{prop:conditional}
-Let $M$ be the matching of c2 with $1\le|M|\le10^9$. Suppose the improvers of strategy c11 return a cover with fewer vertices than $C_{11}'$ whenever such a cover exists. If $\tau(G)<2|M|$, then $|C_{11}|<2|M|$ and $1.999999999\,|M|\ge|C_{11}|$.
-\end{proposition}
-\begin{proof}
-If $|C_{11}'|<2|M|$, then $|C_{11}|\le|C_{11}'|<2|M|$. Otherwise $|C_{11}'|=2|M|$ by Proposition~\ref{prop:cthirteen}, a cover $D$ with $|D|=\tau(G)<|C_{11}'|$ exists, and the hypothesis gives $|C_{11}|<|C_{11}'|=2|M|$. Proposition~\ref{prop:cthirteen} gives the certificate.
-\end{proof}
-
-The hypothesis of Proposition~\ref{prop:conditional} is not proved for the improvers of Section~\ref{sec:algorithm}.
 
 \section{Running time}\label{sec:time}
 For the fixed budgets, the layer construction, bounded bipartite solves, and improver work use $O(n+m)$ operations with constant-time adjacency lookups and updates. The matching candidate adds a greedy edge scan and one pruning pass. The pruning pass visits the vertices of a candidate in nondecreasing degree order, which is obtained by a bucket sort: the vertices are placed in buckets indexed by their degree, an array of size at most the maximum degree plus one, and the buckets are read in order. The bucket sort takes $O(n+m)$ operations, so no sorting step remains. Strategy c10 and its improvers take $O(n+m)$ operations by Section~\ref{sec:hitting} and the fixed budgets, and strategy c11 builds an instance with $2|M|$ sets and scans the edges once, so it takes the same bound, in the model where an arithmetic operation on rational numbers takes constant time. The overall bound is $O(n+m)$ under the same lookup and update assumptions.
 
-\section{Computed data}\label{sec:data}
-The data of this section were produced by \texttt{car/run\_all.py} (medium profile, per-instance time limit $120$\,s) with Varela 0.3.8 on Windows. Every reported cover was verified to be a vertex cover.
-
-Table~\ref{tab:small} summarizes the exact ratios on $298$ small instances with known optimum: the maximum ratio was $1$ (every instance optimal). Table~\ref{tab:large} gives certified upper bounds $|C|/\mathrm{LB}$ on $24$ graphs with up to $200$ vertices; the largest bound was $1.1692$ on a random $12$-regular graph with $n=100$. Double stars with a bridge were solved optimally ($|C|=\tau(G)=2$). Table~\ref{tab:scaling} reports log-log slopes of wall-clock seconds against $n+m$ (three sizes per family); the slopes lie between $0.702$ and $1.326$. Table~\ref{tab:other} aggregates the remaining studies from the same campaign (bipartite, triangle-free, mechanism, and related drivers).
-
-\begin{table}[htbp]
-\centering\small
-\caption{Exact ratios on small instances (Part A of \texttt{car\_ratio.py}).}\label{tab:small}
-\begin{tabular}{lrrr}
-\toprule
-Group & Instances & Mean ratio & Max ratio \\
-\midrule
-All (exact optimum) & 298 & $1.0000$ & $1.0000$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[htbp]
-\centering\small
-\caption{Certified upper bounds on the ratio, graphs with up to $200$ vertices.}\label{tab:large}
-\begin{tabular}{lrrrr}
-\toprule
-Group & Instances & Max bound & Notes \\
-\midrule
-Complete bipartite / crown & 4 & $1.0000$ & exact matching LB \\
-Double star with a bridge & 2 & $1.0000$ & $\tau=2$, $|C|=2$ \\
-Random $3$-regular & 3 & $1.0769$ & spectral LB \\
-Random $6$-regular & 3 & $1.1282$ & spectral LB \\
-Random $12$-regular & 3 & $1.1692$ & worst: $n=100$ \\
-Barab\'asi--Albert & 3 & $1.0800$ & \\
-Erd\H{o}s--R\'enyi (avg.\ deg.\ $4$) & 3 & $1.1250$ & \\
-Watts--Strogatz & 3 & $1.0597$ & \\
-\midrule
-All & 24 & $1.1692$ & overall max bound \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\begin{table}[htbp]
-\centering\small
-\caption{Running time against $n+m$; three sizes per family (\texttt{car\_scaling.py}, medium).}\label{tab:scaling}
-\setlength{\tabcolsep}{4pt}
-\resizebox{\linewidth}{!}{%
-\begin{tabular}{lrrrr}
-\toprule
-Family & Max $n$ & Slope & $R^2$ & $\mu$s/$(n+m)$ first/last \\
-\midrule
-Random $3$-regular & $200$ & $0.875$ & $0.993$ & $244.88$ / $205.90$ \\
-Random $6$-regular & $200$ & $1.240$ & $0.986$ & $130.26$ / $181.59$ \\
-Random $12$-regular & $200$ & $1.326$ & $0.997$ & $109.29$ / $171.73$ \\
-Erd\H{o}s--R\'enyi, avg.\ degree $4$ & $196$ & $1.008$ & $0.954$ & $199.38$ / $198.70$ \\
-Erd\H{o}s--R\'enyi, avg.\ degree $16$ & $200$ & $1.200$ & $0.991$ & $104.03$ / $135.75$ \\
-Barab\'asi--Albert, $3$ edges/vertex & $200$ & $1.228$ & $0.993$ & $140.37$ / $194.06$ \\
-Watts--Strogatz, $k=6$, $p=0.1$ & $200$ & $1.168$ & $0.992$ & $135.57$ / $171.20$ \\
-$2$D grid & $196$ & $0.820$ & $0.900$ & $251.50$ / $195.81$ \\
-Random tree & $200$ & $0.702$ & $0.817$ & $355.63$ / $234.88$ \\
-Random bipartite, avg.\ degree $6$ & $200$ & $1.103$ & $0.984$ & $141.15$ / $162.92$ \\
-Triangle-free process, avg.\ degree $4$ & $195$ & $0.963$ & $0.954$ & $205.63$ / $195.67$ \\
-\bottomrule
-\end{tabular}%
-}
-\end{table}
-
-\begin{table}[htbp]
-\centering\small
-\caption{Totals from the remaining studies in the same \texttt{run\_all} campaign.}\label{tab:other}
-\begin{tabular}{lrrr}
-\toprule
-Study & Instances & Max exact ratio / bound & Notes \\
-\midrule
-\texttt{car\_ratio} Part A & $298$ & $1.0000$ & all optimal \\
-\texttt{car\_ratio} Part B & $24$ & $1.1692$ (UB) & adversarial families \\
-\texttt{car\_bipartite} & $25$ & $1.0000$ & all optimal \\
-\texttt{car\_regular} & $24$ & $1.0000$ exact; $1.1570$ (UB) & $12$ bipartite, $12$ general \\
-\texttt{car\_near\_bipartite} & $93$ & $1.0000$ exact; $1.1386$ (UB) & T1--T3: no violation \\
-\texttt{car\_tripartite} & $123$ & $1.0000$ exact; $1.1000$ (UB) & $\tau$ proved on $117$ \\
-\texttt{car\_triangle\_free} & $195$ & $1.0156$ exact; $1.6200$ (UB) & $\tau$ proved on $171$ \\
-\texttt{car\_mechanism} & $60$ & $1.0857$ exact; $1.3250$ (UB) & $\tau$ proved on $30$ \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-On the mechanism suite, $27$ of $30$ instances with known $\tau$ were optimal.
-
-\section{Theorems of the campaign}\label{sec:campaign}
-Two statements of this section are proved from Theorem~\ref{thm:hitting}. The others state the values printed by \texttt{car/run\_all.py} (medium profile) with Varela 0.3.8 on the generators and seeds of Section~\ref{sec:data}; their proofs are the printed output. The candidates are c9, c2, c10 and c11 (base covers), c9\_improved, c10\_improved and c11\_improved, and the final cover.
-
-\begin{theorem}\label{thm:kab}
-Let $G$ be a complete bipartite graph $K_{a,b}$ with $1\le a<b$, a star $K_{1,k}$ with $k\ge2$, or a double star with a bridge whose two centres have at least one leaf each. The set $S=\{u:L_u\ge1\}$ of Section~\ref{sec:hitting} is a minimum vertex cover, namely the side with $a$ vertices, the centre, and the two centres, respectively. The c10 cover equals $S$.
-\end{theorem}
-\begin{proof}
-In $K_{a,b}$ a vertex $u$ of the side of size $a$ has $b$ neighbours of degree $a$, so $L_u=b/a>1$; a vertex $v$ of the side of size $b$ has $a$ neighbours of degree $b$, so $L_v=a/b<1$. Hence $S$ is the side of size $a$, a vertex cover, and $\tau(G)=a$ because a matching saturating the side of size $a$ has $a$ pairwise disjoint edges. In the star the centre has $k$ neighbours of degree $1$, so $L=k\ge1$, and each leaf has $L=1/k<1$; $S$ is the centre and $\tau=1$. In the double star with centres $c_1,c_2$ having $k_1,k_2\ge1$ leaves, $L_{c_i}\ge k_i\ge1$ and each leaf of $c_i$ has $L=1/(k_i+1)<1$; $S=\{c_1,c_2\}$ is a vertex cover, and two edges to leaves of different centres are disjoint, so $\tau=2$. In each case $S$ is a minimum cover, so the repair adds no vertex and the pruning removes none.
-\end{proof}
-
-\begin{theorem}\label{thm:regular}
-Let $G$ be a $d$-regular graph with $d\ge1$ and $n$ vertices. Then $L_u=1$ for every $u$, $S=V$, and the c10 cover has $n-|I|$ vertices for a maximal independent set $I$. On the cycle $C_n$ its size lies between $\lceil n/2\rceil$ and $n-\lceil n/3\rceil$.
-\end{theorem}
-\begin{proof}
-Each vertex has $d$ neighbours of degree $d$, so $L_u=d\cdot(1/d)=1\ge1$ and $S=V$. The pruned set is a minimal vertex cover, and the complement of a minimal vertex cover is a maximal independent set $I$. A maximal independent set of $C_n$ has between $\lceil n/3\rceil$ and $\lfloor n/2\rfloor$ vertices, so the cover has between $n-\lfloor n/2\rfloor=\lceil n/2\rceil$ and $n-\lceil n/3\rceil$ vertices.
-\end{proof}
-
-\begin{theorem}\label{thm:validity}
-In \texttt{car\_ratio} all $322$ reported covers are vertex covers. In \texttt{car\_near\_bipartite} the final cover is a vertex cover (T1), is minimal (T2), and the bound $\tau(G)\le n-\max(|A|,|B|)$ holds (T3), on all $93$ instances without a violation.
-\end{theorem}
-
-\begin{theorem}\label{thm:ratios}
-In \texttt{car\_ratio} Part~A the final cover is optimal on all $298$ instances. In Part~B the largest certified bound is $1.1692$ (\texttt{regular\_n100\_d12}), and the complete bipartite graphs, the crown graphs and the double stars with a bridge have ratio $1.0000$. The final cover is optimal on all $25$ instances of \texttt{car\_bipartite} and on all $12$ bipartite regular graphs of \texttt{car\_regular}, and on $27$ of the $30$ instances of \texttt{car\_mechanism} with known $\tau$ (largest exact ratio $1.0857$). The largest certified upper bound on $|C|/\tau$ over \texttt{car\_ratio}, \texttt{car\_regular}, \texttt{car\_near\_bipartite}, \texttt{car\_tripartite}, \texttt{car\_triangle\_free} and \texttt{car\_mechanism} is $1.6200$ (\texttt{tfp\_n200\_d32\_r0}), so every certified ratio is below $1.999999999$.
-\end{theorem}
-
-\begin{theorem}\label{thm:tripartite}
-On the $123$ instances of \texttt{car\_tripartite}, $\tau$ is proved on $117$ and the final cover is optimal on all $117$; on the remaining six the certified bound is at most $1.1000$. The final cover equals the best cover known on all $123$ instances; c9\_improved attains it on $117$, c10\_improved on $115$ and c11\_improved on $114$. On the $195$ instances of \texttt{car\_triangle\_free}, $\tau$ is proved on $171$, the final cover is optimal on $170$ of them (largest exact ratio $1.0156$, \texttt{reg\_tf\_n100\_d6\_r0}), and the largest certified bound over all $195$ is $1.6200$. On the $18$ instances of \texttt{car\_yes\_instances}, the final cover has at most the planted cover's size on $17$, and $|C|$ divided by the planted size is at most $1.1149$.
-\end{theorem}
-
-\begin{theorem}\label{thm:strategies}
-In \texttt{car\_strategies} ($310$ instances; Part~B has $24$) c9\_improved is strictly smaller than c9 on $17$ instances, saving $50$ vertices, c10\_improved is strictly smaller than c10 on $35$, saving $101$, and c11\_improved is strictly smaller than c11 on $54$, saving $141$. On Part~B these numbers are $13$, $16$ and $17$ of the $24$ instances. Among the base candidates c9, c2, c10 and c11 the sole winner is c9 on $12$ instances, c10 on $2$, c2 on $1$ and c11 on none. The final cover has the size of c11\_improved on $307$ instances, of c9\_improved on $306$, of c10\_improved on $305$ and of c2 on $254$. One candidate is strictly smallest among c9\_improved, c2, c10\_improved and c11\_improved on exactly five instances: c9\_improved on \texttt{regular\_n100\_d3}, c10\_improved on \texttt{regular\_n50\_d12} and \texttt{regular\_n200\_d3}, c11\_improved on \texttt{regular\_n100\_d6} and \texttt{regular\_n200\_d6}, each by exactly one vertex over the smallest of the other three; c2 is never strictly smallest. The size of c11\_improved is at most $2|M|$ on all $310$ instances, and $1.999999999\,|M|\ge|{\rm c11\_improved}|$ holds on $292$ of them.
-\end{theorem}
-
-\begin{theorem}\label{thm:nearweak}
-Let $A,B$ be disjoint independent sets of $G$ with $|A|\le|B|$ and $X=V\setminus(A\cup B)$. The cover $C$ returned by Varela satisfies $|C|+r\le 2\,(|A|+|X|)$, where $r$ is the number of components of $G$ that contain an edge.
-\end{theorem}
-\begin{proof}
-Since $B$ is independent, $V\setminus B$ is a vertex cover, so $\tau(G)\le n-|B|=|A|+|X|$. By Theorem~\ref{thm:general}, $|C|+r\le2\tau(G)\le2(|A|+|X|)$.
-\end{proof}
-
-\begin{theorem}\label{thm:nearugc}
-Assume the Unique Games Conjecture. Suppose a polynomial-time algorithm returns, for every graph and every pair of disjoint independent sets $A,B$ with $X=V\setminus(A\cup B)$, a vertex cover of at most $\min(|A|,|B|)+2|X|$ vertices. Then $\mathrm{P}=\mathrm{NP}$. The same conclusion holds if the algorithm returns a cover of at most $3n/4$ vertices whenever $|X|\le n/20$.
-\end{theorem}
-\begin{proof}
-Under the Unique Games Conjecture, for every $\varepsilon>0$ and $\delta>0$ it is NP-hard to distinguish, on $(\tfrac12-\varepsilon)$-almost-bipartite graphs, an independent set of size at least $(\tfrac12-\varepsilon)n$ from one of size at most $\delta n$~\cite{BansalKhot2009}. In the first case $\tau(G)\le(\tfrac12+\varepsilon)n$, and a pair $A,B$ with $|X|\le\varepsilon n$ exists. The cover bound then gives $|C|\le\min(|A|,|B|)+2|X|\le(\tfrac12+\tfrac32\varepsilon)n$. In the second case every cover has at least $(1-\delta)n$ vertices, so the algorithm's output decides the gap. For the $3n/4$ form, $\min(|A|,|B|)\le(n-|X|)/2$ gives $|C|\le n/2+\tfrac32|X|\le 0.575\,n\le3n/4$ when $|X|\le n/20$, and the second case has $|C|\ge(1-\delta)n>3n/4$ for $\delta<1/4$.
-\end{proof}
-
-\begin{theorem}\label{thm:scaling}
-In \texttt{car\_scaling} the log-log slopes of the running time against $n+m$ lie between $0.702$ (random tree) and $1.326$ (random $12$-regular), and $\mu$s$/(n+m)$ at the largest size lies between $135.75$ (Erd\H{o}s--R\'enyi, average degree $16$) and $234.88$ (random tree) (Table~\ref{tab:scaling}).
-\end{theorem}
-
-\begin{proposition}\label{prop:matchcert}
-Let $M$ be the greedy maximal matching of Algorithm~\ref{alg:varela} (NetworkX's \texttt{min\_maximal\_matching}) and $C$ the returned cover. Then $|C|\le2|M|$. If $1\le|M|\le10^9$, then $1.999999999\,|M|\ge|C|$ if and only if $|C|\ne2|M|$. In that case $|C|\le1.999999999\,\tau(G)$.
-\end{proposition}
-\begin{proof}
-The cover $C$ is no larger than $B=\mathrm{Prune}(G,V(M))$, and $|V(M)|=2|M|$. If $|C|\le2|M|-1$ and $|M|\le10^9$, then $10^9|C|\le2\cdot10^9|M|-10^9\le1999999999\,|M|$. If $|C|=2|M|$, then $1.999999999\,|M|<|C|$. Since $\tau(G)\ge|M|$, the inequality $1.999999999\,|M|\ge|C|$ gives $|C|\le1.999999999\,\tau(G)$.
-\end{proof}
-
-\begin{theorem}\label{thm:matchdata}
-Let $M$ be NetworkX's \texttt{min\_maximal\_matching} of the input graph. The inequality $1.999999999\,|M|\ge|C|$ holds on all $24$ instances of \texttt{car\_regular}, all $25$ of \texttt{car\_bipartite}, all $93$ of \texttt{car\_near\_bipartite}, all $18$ of \texttt{car\_yes\_instances}, all $60$ of \texttt{car\_mechanism}, all $24$ of Part~B of \texttt{car\_ratio}, on $280$ of the $298$ instances of Part~A of \texttt{car\_ratio}, on $193$ of the $195$ of \texttt{car\_triangle\_free}, and on $85$ of the $123$ of \texttt{car\_tripartite}. The largest values of $|C|/|M|$ on the instances where it holds are $1.2500$ (\texttt{car\_bipartite}), $1.5217$ (\texttt{car\_regular}), $1.5441$ (\texttt{car\_mechanism}), $1.6364$ (\texttt{car\_yes\_instances}), $1.6667$ (\texttt{car\_ratio}), $1.8000$ (\texttt{car\_near\_bipartite}), $1.9800$ (\texttt{car\_tripartite}) and $1.9851$ (\texttt{car\_triangle\_free}). It fails on $58$ instances: $18$ graphs of the atlas in Part~A of \texttt{car\_ratio}, \texttt{kneser\_5\_2} and \texttt{kneser\_7\_3} in \texttt{car\_triangle\_free}, and $38$ instances of \texttt{car\_tripartite} (the families \texttt{hidden\_triangles}, \texttt{latin\_triangles}, \texttt{K3\_minus\_triangles} and \texttt{reg\_tri} with $k=4$). On each of them $|C|=2|M|$. On $56$ of them $\tau$ is proved and $|C|=\tau$; on \texttt{reg\_tri\_n150\_k4\_r1} and \texttt{reg\_tri\_n150\_k4\_r2}, $|C|=100$ and $95\le\tau\le100$. The $18$ atlas graphs are the same in \texttt{car\_strategies}.
-\end{theorem}
-
-\begin{theorem}\label{thm:c11data}
-In \texttt{car\_c11} ($392$ instances: $202$ graphs of the atlas, $60$ random graphs with shuffled edge order, $30$ random graphs with $n\le12$, $25$ random bipartite graphs, $20$ disjoint unions of cliques and stars, $16$ grids, $14$ hub graphs, $12$ relabelled graphs, $12$ graphs of $k\le12$ triangles plus a path with three vertices, and the bipartite obstruction; $\tau$ is computed on all of them) the following hold. The size of c11\_improved equals $\tau$ on all $392$. A cover with fewer than $2|M|$ vertices exists on $370$ instances, and on all $370$ $|{\rm c11\_improved}|<2|M|$; on the other $22$ (the $18$ atlas graphs and four unions of cliques and stars) $\tau=2|M|=|{\rm c11\_improved}|$. The cover c11 before the improvers has $2|M|$ vertices on $39$ instances, $17$ of them with $\tau<2|M|$, and c11\_improved is strictly smaller than c11 on $65$ instances, which are all instances with a cover smaller than c11. The equivalence of Proposition~\ref{prop:smallercover} holds on all $391$ instances with $n\le36$ ($|V\setminus V(M)|<\alpha(G)$ if and only if $\tau<2|M|$), the equivalence of Proposition~\ref{prop:gap} on all $392$, and $|V(M)|=2|M|$ on all $392$. The certificate $1.999999999\,|M|\ge|{\rm c11\_improved}|$ holds on $370$ instances, namely those with $\tau<2|M|$. On $k=1,\dots,12$ triangles plus a path, $|M|=k+1$, $\tau=2k+1$ and $2|M|-|{\rm c11\_improved}|=1$.
-\end{theorem}
-
 \section{Lean formalization}\label{sec:lean}
-The Lean reference solver includes the matching comparison and the c10 candidate. The Lean files have not been built. The formalization contains the following.
+The Challenge states the following theorems and the Solution proves them; the Lean files have not been built.
 \begin{itemize}
-\item \textbf{Hitting set of strategy c10.} For every indexing, Lean proves that the set of Section~\ref{sec:hitting} is an exact hitting set (\texttt{hittingSet\_exact}), that the element $i_u$ lies in it exactly for the selected vertices (\texttt{idx\_mem\_hittingSet\_iff}), and that its weight is at most the weight of every exact hitting set (\texttt{hittingSet\_optimal}).
-\item \textbf{The c10 cover.} The pruned c10 cover is a minimal cover (\texttt{c10Candidate\_minimal}); it passes through the improvers like the c9 cover, and the reference solver returns a cover no larger than it (\texttt{referenceVarela\_card\_le\_c10}).
-\item \textbf{Almost-bipartite graphs.}
-  \begin{itemize}
-  \item Lean proves $|C|\le2(|A|+|X|)$ for disjoint independent sets $A,B$ with $|A|\le|B|$ (\texttt{referenceVarela\_almostBipartite\_bound}, Theorem~\ref{thm:nearweak}).
-  \item It derives $4|C|\le3n$ from the bound $\min(|A|,|B|)+2|X|$ when $20|X|\le n$ (\texttt{threeQuarters\_of\_almostBipartiteBound}).
-  \item It states Theorem~\ref{thm:nearugc} with the Bansal--Khot hardness as a hypothesis (\texttt{ugc\_implication\_almostBipartite}).
-  \end{itemize}
-\item \textbf{Regular and complete bipartite graphs.} On a $d$-regular graph with $d\ge1$ every $L_u$ equals $1$ and the selected set is $V$ (\texttt{hittingSelected\_regular}, first part of Theorem~\ref{thm:regular}). For a complete bipartite graph with parts $A,B$ and $1\le|A|<|B|$ the selected set is $A$ (\texttt{hittingSelected\_completeBipartite}, selection part of Theorem~\ref{thm:kab}).
-\item \textbf{Strategy c11} (Section~\ref{sec:cthirteen}).
-  \begin{itemize}
-  \item The selected set $S_{11}$ lies in $V(M)$ (\texttt{c11Selected\_subset}), and the repaired set is a cover inside $V(M)$ (\texttt{c11Repair\_cover}, \texttt{c11Repair\_subset}).
-  \item The pruned candidate is a minimal cover with at most $2|M|$ vertices (\texttt{c11Candidate\_minimal}, \texttt{c11Candidate\_card\_le}).
-  \item The improved candidate is a minimal cover no larger than it (\texttt{c11Improved\_spec}), hence $|C_{11}|\le2|M|$ (\texttt{c11Improved\_card\_le}, Proposition~\ref{prop:cthirteen}).
-  \item The pipeline that compares it with the other candidates returns a cover of at most $2|M|$ vertices (\texttt{referenceVarelaC11\_card\_le\_twice\_matching}).
-  \item The Lean repair adds every vertex of $V(M)\setminus S_{11}$ that has a neighbour outside $S_{11}$; the proofs use only that the repaired set is a cover inside $V(M)$.
-  \end{itemize}
-\item \textbf{The matching certificate.}
-  \begin{itemize}
-  \item For $1\le|M|\le10^9$ and $|C|\le2|M|$, Lean proves $10^9|C|\le1999999999|M|$ if and only if $|C|\ne2|M|$ (\texttt{certificate\_iff\_ne\_twice}, \texttt{c11Improved\_certificate\_iff}).
-  \item It derives the bound against every cover from the certificate (\texttt{c11Improved\_ratio\_of\_certificate}).
-  \item It proves that no cover of the triangle satisfies the certificate with $|M|=1$ (\texttt{triangle\_certificate\_fails}, Proposition~\ref{prop:cthirteenfail}).
-  \end{itemize}
-\item \textbf{Smaller covers and gaps.}
-  \begin{itemize}
-  \item Proposition~\ref{prop:smallercover} (\texttt{exists\_cover\_lt\_twice\_matching\_iff}, with \texttt{card\_matchingEndpoints\_eq}).
-  \item Proposition~\ref{prop:gap} (\texttt{certificate\_iff\_gap}, \texttt{certificate\_fails\_of\_small\_gap}, \texttt{certificate\_fails\_for\_all\_covers}).
-  \item Proposition~\ref{prop:conditional} (\texttt{c11Improved\_lt\_twice\_of\_complete}).
-  \item $|C_{11}|<2|M|$ whenever the candidate before the improvers has fewer than $2|M|$ vertices (\texttt{c11Improved\_lt\_twice\_of\_candidate\_lt}); as a consequence, $|C_{11}|\ge2|M|$ forces the candidate to have exactly $2|M|$ vertices (\texttt{c11Candidate\_card\_eq\_of\_improved\_not\_lt}).
-  \item For five explicit vertices, $\{(0,1),(2,3)\}$ is a maximal matching, $V(M)$ is a minimal cover with $2|M|=4$ vertices, and a cover with three vertices exists (\texttt{hub\_example}), the smallest hub graph of Theorem~\ref{thm:c11data}.
-  \end{itemize}
-\item \textbf{Matching and ratio.} Lean verifies the greedy matching and its endpoint cover, proves the component bound for partitions respected by adjacency, and derives Proposition~\ref{prop:target} with exact integer arithmetic.
-\item \textbf{Stated with \texttt{sorry}.} The unconditional implication from $\tau(G)<2|M|$ to $|C_{11}|<2|M|$ (\texttt{c11Improved\_lt\_twice\_of\_smaller\_cover}).
-\item \textbf{Not formalized.} The family of Proposition~\ref{prop:largefail}; the minimality of $A$, the star and double star cases, the cycle bounds and the computed theorems of Section~\ref{sec:campaign}.
-\item \textbf{Model of the executable reference.} It uses shortest-path enumeration and a deterministic swap pass. The Python running-time bound is a separate analysis.
+\item \texttt{ugc\_implies\_np\_subexp} composes the hardness reduction with a subexponential Unique Games solver (Proposition~\ref{prop:subexp}); the size hypothesis, the hardness implication and the existence of the solver are premises.
+\item \texttt{ugc\_implies\_sparse\_3sat\_subexp} derives the conclusion of Proposition~\ref{prop:eth} from that of Proposition~\ref{prop:subexp}.
+\item \texttt{satisfiable\_iff\_cover} (module \texttt{Abrazo.Sat}): Theorem~\ref{thm:sat}.
+\item \texttt{output\_above\_threshold}: a vertex cover has more than $k$ vertices whenever every vertex cover of the graph does (Proposition~\ref{prop:varelaimage}).
 \end{itemize}
+The module \texttt{Abrazo.Hardness} also contains the following statements on the Lean reference implementation of Varela.
+\begin{itemize}
+\item \texttt{varelaAlgorithm\_minimal}: the output is a minimal vertex cover.
+\item \texttt{varelaAlgorithm\_bound}: $|C|+r\le2|D|$ for every vertex cover $D$, with $r$ the number of connected components containing an edge (Theorem~\ref{thm:general}).
+\item \texttt{varela\_above\_threshold\_on\_images}: on the images of a reduction, the output exceeds the threshold whenever every cover of the image does.
+\end{itemize}
+The reference implementation is a Lean model of Varela. No equivalence with the Python code and no running time is established in Lean.
 
 \bibliographystyle{plainurl}
 \bibliography{biblio}

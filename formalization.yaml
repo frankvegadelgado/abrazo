@@ -1,7 +1,7 @@
 version: v0.4
 project:
-  name: "Abrazo: Varela bipartite layers and improvers"
-  description: "Executable Lean reference for Varela 0.3.8 with proofs of cover validity, minimality, size non-increase, the minimal-cover degree bound, the instance-wise matching certificate, and the minimum-weight exact 2-hitting set of strategy c10 (exactness, selection and optimality)."
+  name: "Subexponential Algorithms for Unique Games and Varela on Reduction Images"
+  description: "Lean statements of the composition of the hardness reduction with a subexponential Unique Games solver (with an explicit size hypothesis on the reduction), its form for sparse 3-SAT, and the behaviour of the Lean reference implementation of Varela 0.3.8 on reduction images: minimal cover, |C| + r <= 2|D|, and rejection above a threshold."
   authors:
     - name: "Frank Vega"
       orcid: "0000-0001-8210-4126"
@@ -21,7 +21,7 @@ paper: doc/paper.tex
 lean_toolchain_file: lean-toolchain
 
 sources:
-  - title: "Varela: bipartite layers and improvers for vertex cover"
+  - title: "Subexponential Algorithms for Unique Games and Varela on Reduction Images"
     type: manuscript
     relationship: formalizes
     authors: ["Frank Vega"]
@@ -59,10 +59,13 @@ repository:
 related_formalizations: []
 
 main_result:
-  name: referenceVarela_ratio_of_size
-  paper_theorem: thm:general
-  statement: The Varela reference solver returns a minimal vertex cover C with |C| + r <= 2 |D| for every cover D, where r is the number of connected components with an edge; hence 10^9 |C| <= 1999999999 |D| whenever |D| <= 10^9 r.
-  lean_modules: [Abrazo.Algorithm, Abrazo.MatchingBound, Abrazo.Strategies, Abrazo.Varela, Abrazo.Hitting]
+  name: ugc_implies_np_subexp
+  paper_theorem: prop:subexp
+  statement: Assuming UGC, the size hypothesis on the reduction, the hardness implication and a subexponential Unique Games solver, SAT is decidable in subexponential time; the form for sparse 3-SAT is ugc_implies_sparse_3sat_subexp.
+  lean_modules: [Abrazo.Hardness, Abrazo.Algorithm, Abrazo.MatchingBound, Abrazo.Strategies, Abrazo.Varela, Abrazo.Hitting, Abrazo.Sat]
+  cited_not_formalized: [Arora-Barak-Steurer subexponential Unique Games algorithm, Khot-Regev hardness of vertex cover]
+
+modules: [Abrazo.Algorithm, Abrazo.MatchingBound, Abrazo.Strategies, Abrazo.Varela, Abrazo.Hitting]
   cited_not_formalized: [Khot-Regev hardness of vertex cover]
 
 modules:
@@ -96,12 +99,17 @@ modules:
     status: formalized
     notes: "Strategy c10: indexings of the vertices, the integers (n+1) i_u + i_v, the weights 1 and 1/degree, the exact hitting set built from the vertices with leaf weight at least 1, its exactness, the membership of i_u exactly for the selected vertices, and its minimum weight among all exact hitting sets. The linear running time is not formalized."
 
+  - name: Abrazo.Sat
+    path: Abrazo/Sat.lean
+    status: formalized
+    notes: "Reduction from 3-SAT to vertex cover: a triangle per clause and an edge between occurrences of opposite literals; the formula is satisfiable if and only if the graph has a vertex cover with at most 2m vertices."
+
   - name: Abrazo.Algorithm
     path: Abrazo/Algorithm.lean
     status: formalized
-    notes: "Executable reference solver with the c9, c10 and matching candidates; validity, minimality, size bounds, component bound, size condition and certificate for the 1.999999999 target. No equivalence with the Python code and no running time is established."
+    notes: "Executable reference solver with the c9, c10, c11 and matching candidates; validity, minimality, size bounds and the component bound. No equivalence with the Python code and no running time is established."
 
   - name: Abrazo.Hardness
     path: Abrazo/Hardness.lean
     status: axiomatized_as_hypotheses
-    notes: "The Khot-Regev implication is a premise of ugc_implication."
+    notes: "Composition with a subexponential Unique Games solver (the size hypothesis, the hardness implication and the solver are premises), its form for sparse 3-SAT, the threshold rejection lemma, and the minimality and |C| + r <= 2|D| bounds for the Lean reference implementation of Varela."

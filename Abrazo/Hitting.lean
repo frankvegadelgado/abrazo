@@ -2,7 +2,9 @@ module
 
 public import Abrazo.Varela
 public import Mathlib.Algebra.Order.Field.Rat
+public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
+public import Mathlib.Tactic.FieldSimp
 
 @[expose] public section
 

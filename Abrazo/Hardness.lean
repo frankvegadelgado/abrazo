@@ -1,6 +1,6 @@
 module
 
-public import Abrazo.Varela
+public import Abrazo.Algorithm
 
 @[expose] public section
 
@@ -8,52 +8,65 @@ namespace Abrazo
 
 abbrev VertexCoverAlgorithm := (n : ℕ) → SimpleGraph (Fin n) → Finset (Fin n)
 
-/-- The guarantee compares against every cover, equivalently against an optimum. -/
-def HasApproximationRatio (solve : VertexCoverAlgorithm) (numerator denominator : ℕ) : Prop :=
-  ∀ n G, IsCover G (solve n G) ∧
-    ∀ D, IsCover G D → denominator * (solve n G).card ≤ numerator * D.card
+/-- Composition of the hardness reduction with a subexponential Unique Games solver
+(Arora–Barak–Steurer). The reduction-size hypothesis `SizeBlowup` and the existence of the
+solver are premises; the conclusion is subexponential time for SAT. -/
+theorem ugc_implies_np_subexp_proof (UGC SizeBlowup NPSubexp : Prop) {Solver : Type}
+    (SubexpUG : Solver → Prop)
+    (hardness : UGC → SizeBlowup → ∀ s, SubexpUG s → NPSubexp)
+    (solver : ∃ s, SubexpUG s) :
+    UGC → SizeBlowup → NPSubexp := by
+  intro ugc blowup
+  obtain ⟨s, hs⟩ := solver
+  exact hardness ugc blowup s hs
 
-/-- Specialize the Khot–Regev hardness implication to 1999999999/1000000000.
-The complexity predicates and the hardness implication are premises. -/
-theorem ugc_implication (UGC PEqualsNP : Prop) (PolynomialTime : VertexCoverAlgorithm → Prop)
-    (hardness : UGC → ∀ (solve : VertexCoverAlgorithm) (p q : ℕ),
-      0 < q → p < 2 * q → PolynomialTime solve → HasApproximationRatio solve p q → PEqualsNP)
-    (solve : VertexCoverAlgorithm) (fast : PolynomialTime solve)
-    (guarantee : HasApproximationRatio solve 1999999999 1000000000) :
-    UGC → PEqualsNP := by
-  intro ugc
-  exact hardness ugc solve 1999999999 1000000000 (by decide) (by decide) fast guarantee
+/-- The conclusion for sparse 3-SAT (formulas with a linear number of clauses), given that the
+subexponential bound for SAT yields it. -/
+theorem ugc_implies_sparse_3sat_subexp_proof (UGC SizeBlowup NPSubexp Sparse3SatSubexp : Prop)
+    (consequence : NPSubexp → Sparse3SatSubexp)
+    (h : UGC → SizeBlowup → NPSubexp) :
+    UGC → SizeBlowup → Sparse3SatSubexp :=
+  fun ugc blowup => consequence (h ugc blowup)
 
-/-- The size bound `|C| ≤ min(|A|,|B|) + 2|X|` for every pair of disjoint independent
-sets `A`, `B`, with `X` the remaining vertices. -/
-def AlmostBipartiteBound (solve : VertexCoverAlgorithm) : Prop :=
-  ∀ n (G : SimpleGraph (Fin n)) (A B : Finset (Fin n)), Disjoint A B →
-    (∀ u ∈ A, ∀ v ∈ A, ¬ G.Adj u v) → (∀ u ∈ B, ∀ v ∈ B, ¬ G.Adj u v) →
-    (solve n G).card ≤ min A.card B.card + 2 * (n - A.card - B.card)
+/-- A vertex cover is above the threshold `k` whenever every vertex cover is. -/
+theorem output_above_threshold_proof {n : ℕ} (G : SimpleGraph (Fin n)) (C : Finset (Fin n))
+    (hC : IsCover G C) (k : ℕ) (hno : ∀ D, IsCover G D → k < D.card) : k < C.card :=
+  hno C hC
 
-/-- The bound `|C| ≤ min(|A|,|B|) + 2|X|` implies `|C| ≤ 3n/4` whenever `|X| ≤ n/20`. -/
-theorem threeQuarters_of_almostBipartiteBound (solve : VertexCoverAlgorithm)
-    (h : AlmostBipartiteBound solve) (n : ℕ) (G : SimpleGraph (Fin n)) (A B : Finset (Fin n))
-    (hdisj : Disjoint A B) (hA : ∀ u ∈ A, ∀ v ∈ A, ¬ G.Adj u v)
-    (hB : ∀ u ∈ B, ∀ v ∈ B, ¬ G.Adj u v) (hX : 20 * (n - A.card - B.card) ≤ n) :
-    4 * (solve n G).card ≤ 3 * n := by
-  have h1 := h n G A B hdisj hA hB
-  have h2 : (A ∪ B).card = A.card + B.card := Finset.card_union_of_disjoint hdisj
-  have h3 : (A ∪ B).card ≤ n := by simpa using Finset.card_le_univ (A ∪ B)
-  have h4 := min_le_left A.card B.card
-  have h5 := min_le_right A.card B.card
-  omega
+/-- Varela as a function on graphs on `Fin n`: the reference pipeline with the c11 candidate
+and the canonical vertex enumeration. -/
+noncomputable def varelaAlgorithm (swapBudget foldBudget : ℕ → ℕ) : VertexCoverAlgorithm := by
+  classical
+  exact fun n G => referenceVarelaC11 G (List.finRange n) (swapBudget n) (foldBudget n)
 
-/-- Conditional on the Bansal–Khot hardness for almost-bipartite graphs (a premise), a
-polynomial-time algorithm that returns covers obeying the size bound on every such graph
-gives `PEqualsNP` from UGC. -/
-theorem ugc_implication_almostBipartite (UGC PEqualsNP : Prop)
-    (PolynomialTime : VertexCoverAlgorithm → Prop)
-    (hardness : UGC → ∀ solve : VertexCoverAlgorithm, PolynomialTime solve →
-      (∀ n G, IsCover G (solve n G)) → AlmostBipartiteBound solve → PEqualsNP)
-    (solve : VertexCoverAlgorithm) (fast : PolynomialTime solve)
-    (valid : ∀ n G, IsCover G (solve n G)) (bound : AlmostBipartiteBound solve) :
-    UGC → PEqualsNP :=
-  fun ugc => hardness ugc solve fast valid bound
+/-- Varela returns a minimal vertex cover. -/
+theorem varelaAlgorithm_minimal (swapBudget foldBudget : ℕ → ℕ) (n : ℕ)
+    (G : SimpleGraph (Fin n)) : IsMinimalCover G (varelaAlgorithm swapBudget foldBudget n G) := by
+  classical
+  exact (referenceVarelaC11_spec G (List.finRange n) (fun v => List.mem_finRange v)
+    (swapBudget n) (foldBudget n)).1
+
+/-- Varela satisfies `|C| + r ≤ 2 |D|` for every vertex cover `D`, where `r` is the number of
+connected components containing an edge. -/
+theorem varelaAlgorithm_bound (swapBudget foldBudget : ℕ → ℕ) (n : ℕ)
+    (G : SimpleGraph (Fin n)) (D : Finset (Fin n)) (hD : IsCover G D) :
+    (varelaAlgorithm swapBudget foldBudget n G).card + edgeComponentCount G ≤ 2 * D.card := by
+  classical
+  have h := referenceVarelaC11_spec G (List.finRange n) (fun v => List.mem_finRange v)
+    (swapBudget n) (foldBudget n)
+  have h2 := referenceVarela_component_bound G (List.finRange n) (fun v => List.mem_finRange v)
+    (swapBudget n) (foldBudget n) D hD
+  exact (Nat.add_le_add_right h.2.1 _).trans h2
+
+/-- On the images of a reduction, Varela's output exceeds the threshold `k x` whenever every
+cover of the image does. -/
+theorem varela_above_threshold_on_images {Instance : Type} (Yes : Instance → Prop)
+    (size : Instance → ℕ) (graph : (x : Instance) → SimpleGraph (Fin (size x)))
+    (k : Instance → ℕ) (swapBudget foldBudget : ℕ → ℕ)
+    (hno : ∀ x, ¬ Yes x → ∀ D, IsCover (graph x) D → k x < D.card) :
+    ∀ x, ¬ Yes x → k x < (varelaAlgorithm swapBudget foldBudget (size x) (graph x)).card :=
+  fun x hx =>
+    output_above_threshold_proof (graph x) _
+      (varelaAlgorithm_minimal swapBudget foldBudget (size x) (graph x)).1 (k x) (hno x hx)
 
 end Abrazo

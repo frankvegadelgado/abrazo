@@ -2,17 +2,10 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Abrazo.cover_compl_independent",
-    "Abrazo.prune_subset",
-    "Abrazo.prune_cover",
-    "Abrazo.minimal_cover_ratio",
-    "Abrazo.varela_cover_ratio",
-    "Abrazo.idx_mem_hittingSet_iff",
-    "Abrazo.hittingSet_exact",
-    "Abrazo.hittingSet_optimal",
-    "Abrazo.leafWeight_regular",
-    "Abrazo.hittingSelected_regular",
-    "Abrazo.hittingSelected_completeBipartite"
+    "Abrazo.ugc_implies_np_subexp",
+    "Abrazo.ugc_implies_sparse_3sat_subexp",
+    "Abrazo.output_above_threshold",
+    "Abrazo.satisfiable_iff_cover"
   ],
   "definition_names": [],
   "permitted_axioms": [
